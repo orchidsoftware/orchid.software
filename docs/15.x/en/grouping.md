@@ -67,11 +67,10 @@ Layout::split([
 This will create a `Split` layout with a `40/60` ratio, and the order of the sections will be reversed on mobile
 devices.
 
-## Sortable
+## Manual ordering
 
-Sortable in the Orchid platform simplifies managing the order of elements in your application. You will be able to
-easily change the order of items in your list and create interactive user interfaces through a simple drag and drop
-function. This significantly facilitates working with ordered elements in the user interface.
+Use `HasManualOrder` to store each record's position in a database column. Use `Layout::sortable()` to let users
+change those positions by dragging items in a list.
 
 ### Preparing the Database
 
@@ -108,32 +107,30 @@ for the column by replacing `'order'` with the preferred name.
 
 ### Preparing the Eloquent Model
 
-After setting up the database and migrations, add the `Sortable` trait to your model:
+After setting up the database and migrations, add the `HasManualOrder` trait to your model:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
-use Orchid\Platform\Concerns\Sortable;
+use Orchid\Platform\Concerns\HasManualOrder;
 
 class Idea extends Model
 {
-    use Sortable;
+    use HasManualOrder;
 
     //...
 }
 ```
-
-> Note: Make sure to import the Eloquent model class and then use the `Sortable` trait.
 
 If the column name is different from `order`, you can add a `getSortColumnName()` method to your model to explicitly
 specify the column name:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
-use Orchid\Platform\Concerns\Sortable;
+use Orchid\Platform\Concerns\HasManualOrder;
 
 class Idea extends Model
 {
-    use Sortable;
+    use HasManualOrder;
 
     //...
 
@@ -166,8 +163,7 @@ public function query(): array
 }
 ```
 
-Here, we use the `sorted()` method provided by the `Sortable` trait to get a sorted list of models. It also has an
-optional argument for sorting direction (ASC - ascending, DESC - descending). By default, the value is set to ASC.
+The `sorted()` scope uses ascending position order. Pass `'desc'` to reverse it.
 
 In the `layout()` method of your screen, add the graphical interface using the `Layout::sortable()` layer:
 
