@@ -120,6 +120,11 @@ protected function published(Builder $query): void
 
 A child overriding an Orchid scope must keep `#[Scope]` and call the corresponding unprefixed parent method.
 
+## Manual ordering
+
+Replace the `Orchid\Platform\Concerns\Sortable` import with `Orchid\Platform\Concerns\HasManualOrder`.
+In the model, replace `use Sortable;` with `use HasManualOrder;`. See [manual ordering](/en/docs/grouping#manual-ordering).
+
 ## Model casts and permission values
 
 User, Role, and Attachment declare casts through `casts()`. Extend them with `parent::casts()`:

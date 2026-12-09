@@ -120,6 +120,11 @@ protected function published(Builder $query): void
 
 При переопределении scope Orchid сохраняйте `#[Scope]` и вызывайте метод родителя без префикса `scope`.
 
+## Ручной порядок
+
+Замените импорт `Orchid\Platform\Concerns\Sortable` на `Orchid\Platform\Concerns\HasManualOrder`.
+В модели замените `use Sortable;` на `use HasManualOrder;`. См. [ручной порядок](/ru/docs/grouping#rucnoi-poriadok).
+
 ## Преобразования моделей и значения прав
 
 User, Role и Attachment объявляют преобразования в `casts()`. Дополняйте их через `parent::casts()`:
