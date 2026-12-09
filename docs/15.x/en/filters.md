@@ -479,6 +479,9 @@ http://example.com/demo?sort=-created_at
 $model->orderBy('created_at', 'desc');
 ```
 
+Use `sort[]` to sort by multiple fields in order. If a field appears more than once, it keeps its first position
+and uses the last direction. For example, `?sort[]=-rating&sort[]=id&sort[]=rating` sorts by `rating ASC, id ASC`.
+
 #### Sort by a nested JSON field
 
 Declare the field with Laravel's JSON selector syntax. Use a dot-separated path in the HTTP request.
@@ -518,6 +521,36 @@ final class TitleSort implements Sort
 }
 ```
 
+#### Sort by a related model's field
+
+Declare a custom sorter on the `User` model for the field on its `profile()` relationship.
+
+```php
+#[SortableBy(['profile.city' => ProfileCitySort::class])]
+```
+
+With [Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins) installed, implement
+the sorter using `orderByPowerJoins()`.
+
+```php
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Sort;
+
+final class ProfileCitySort implements Sort
+{
+    /** @param 'asc'|'desc' $direction */
+    public function __invoke(Builder $query, string $property, string $direction): void
+    {
+        $query->orderByPowerJoins($property, $direction);
+    }
+}
+```
+
+Call `User::filters()->paginate()` with `?sort=-profile.city` to sort users by city in descending order.
+Use `orderByLeftPowerJoins()` to include users without a profile.
+
+To filter by a related field, use a custom `Filter` with Eloquent's `whereHas()`.
+
 ### Default Sorting
 
 If you want to specify a default sorting order for your data, you can use the `defaultSort` method. This method allows
@@ -533,21 +566,6 @@ You can also specify the sort direction as a second parameter. For instance:
 ```php
 Post::filters()->defaultSort('id', 'desc')->paginate();
 ```
-
-Automatic sorting and filtering of HTTP requests will not work with fields of models obtained through relationships. If
-you need sorting or filtering based on such fields, you can use third-party packages, such as
-[Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins). This package can help you solve
-this issue:
-
-```php
-User::orderByPowerJoins('profile.city');
-User::orderByPowerJoins('profile.city', 'desc');
-```
-
-However, you will need to manually handle the HTTP parameters `sort` and `filter`, as the package does not automatically
-recognize that the `-` sign before the field name indicates descending order for sorting, and also how to apply filters.
-You can do this using a "Filter." Additionally, you should only use the package methods for sorting or filtering based
-on fields accessible through relationships.
 
 ## Attribute inheritance
 

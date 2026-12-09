@@ -176,9 +176,6 @@ class Post extends Model
 Post::filters()->defaultSort('id')->paginate();
 ```
 
-> **Примечание.** Автоматические HTTP фильтры не будут работать с отношениями. Если вас это интересует, вы можете
-> использовать классический фильтр, описанный выше.
-
 Как будет реагировать сортировка на HTTP параметры:
 
 ```php
@@ -198,20 +195,9 @@ use Orchid\Screen\TD;
 TD::make('name')->sort();
 ```
 
-Автоматическая сортировка и фильтрация HTTP запросов не будут работать с полями моделей, полученными через связи. Если
-вам необходима сортировка или фильтрация по таким полям, вы можете воспользоваться сторонними пакетами, например
-[Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins). С его помощью можно решить эту
-проблему:
-
-```php
-User::orderByPowerJoins('profile.city');
-User::orderByPowerJoins('profile.city', 'desc');
-```
-
-Однако вам потребуется самостоятельно написать обработчик для HTTP-параметров sort и filter, так как пакет не
-автоматически распознает, что знак `-` перед названием поля означает порядок сортировки "desc", а также каким образом
-применять фильтры. Вы можете сделать это используя "Фильтр". Кроме того, следует использовать методы пакета только в
-случае сортировки или фильтрации по полям, доступным через связи.
+Чтобы сортировать по нескольким полям, передайте их по порядку в `sort[]`. При повторе поле сохраняет первую
+позицию и получает последнее направление. Например, `?sort[]=-rating&sort[]=id&sort[]=rating` даст
+`rating ASC, id ASC`.
 
 ### Сортировка по вложенному полю JSON
 
@@ -251,6 +237,36 @@ final class TitleSort implements Sort
     }
 }
 ```
+
+### Сортировка по полю связанной модели
+
+В модели `User` объявите обработчик для поля связи `profile()`.
+
+```php
+#[SortableBy(['profile.city' => ProfileCitySort::class])]
+```
+
+Установите [Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins) и используйте
+`orderByPowerJoins()` в обработчике.
+
+```php
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Sort;
+
+final class ProfileCitySort implements Sort
+{
+    /** @param 'asc'|'desc' $direction */
+    public function __invoke(Builder $query, string $property, string $direction): void
+    {
+        $query->orderByPowerJoins($property, $direction);
+    }
+}
+```
+
+Вызовите `User::filters()->paginate()` с параметром `?sort=-profile.city`, чтобы отсортировать пользователей
+по городу в порядке убывания. Чтобы сохранить в списке пользователей без профиля, используйте `orderByLeftPowerJoins()`.
+
+Для фильтрации по полю связанной модели используйте свой `Filter` с методом Eloquent `whereHas()`.
 
 ## Наследование атрибутов
 
