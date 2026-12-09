@@ -230,7 +230,14 @@ $posts = Post::filters()->defaultSort('created_at', 'desc')->paginate();
 Укажите `metadata` в `SortableBy`, чтобы разрешить сортировку внутри колонки. Если в имени ключа JSON есть точка,
 объявите его явно, например `#[SortableBy(['metadata', 'metadata->section.name'])]`.
 
-Чтобы выводить значения JSON в таблице, приведите колонку к типу `array` в модели.
+Чтобы вывести локаль в таблице, приведите `metadata` к типу `array` в модели и задайте вывод через `render()`.
+
+```php
+TD::make('metadata->locale', 'Локаль')
+    ->filter()
+    ->sort()
+    ->render(fn (Post $post) => e($post->metadata['locale'] ?? ''));
+```
 
 ### Пользовательская сортировка
 

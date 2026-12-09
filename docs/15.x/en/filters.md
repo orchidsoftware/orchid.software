@@ -346,7 +346,14 @@ The database determines how JSON numbers are compared and sorted.
 List `metadata` in `SortableBy` to allow sorting within the column. If a JSON key contains a literal dot,
 declare it explicitly, as in `#[SortableBy(['metadata', 'metadata->section.name'])]`.
 
-To display JSON values in a table, cast the column to an `array` on the model.
+To display the locale in a table, cast `metadata` to an `array` on the model and render the value.
+
+```php
+TD::make('metadata->locale', 'Locale')
+    ->filter()
+    ->sort()
+    ->render(fn (Post $post) => e($post->metadata['locale'] ?? ''));
+```
 
 ### Custom sorting
 
