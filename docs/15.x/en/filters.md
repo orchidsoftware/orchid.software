@@ -481,35 +481,24 @@ $model->orderBy('created_at', 'desc');
 
 #### Sort by a nested JSON field
 
-List the JSON column in `SortableBy` and send the nested field as a dot-separated path.
+Declare the field with Laravel's JSON selector syntax. Use a dot-separated path in the HTTP request.
 
 ```php
-#[SortableBy(['metadata'])]
+#[SortableBy(['metadata->rank'])]
 ```
 
-`?sort=metadata.rank` sorts ascending. `?sort=-metadata.rank` sorts descending. Orchid passes
-`metadata->rank` to Laravel's query builder. The database determines how it compares the extracted values.
-PostgreSQL compares the extracted values as text. Use a custom `Sort` for numeric ordering.
+`?sort=metadata.rank` sorts ascending. `?sort=-metadata.rank` sorts descending. This declaration allows
+that path. Declare `metadata` to allow paths throughout the column.
 
-A wildcard allows table columns. Use the explicit list above to sort by paths inside a JSON column.
-
-#### Sort by visible columns
-
-Use a wildcard to accept columns from the model's table.
-
-```php
-#[SortableBy('*', except: ['content'])]
-```
-
-Orchid excludes hidden attributes and the fields in `except`. A non-empty visible list limits the columns further.
-Sorting an entire PostgreSQL `json` column in wildcard mode requires a custom sorter.
+Orchid passes the selector to Laravel's `orderBy`. PostgreSQL compares the extracted values as text.
+Use a custom `Sort` for numeric ordering.
 
 #### Customize the order for a field
 
-Map a field to a class that implements `Orchid\Filters\Sort`. Add `*` to the same array to allow the other visible columns.
+Map a field to a class that implements `Orchid\Filters\Sort`. You can list ordinary fields in the same declaration.
 
 ```php
-#[SortableBy(['*', 'title' => TitleSort::class], except: ['content'])]
+#[SortableBy(['id', 'title' => TitleSort::class])]
 ```
 
 Orchid resolves the sorter through the Laravel container. The sorter receives the Eloquent builder, the field
@@ -528,8 +517,6 @@ final class TitleSort implements Sort
     }
 }
 ```
-
-For a joined query with a subquery in `FROM`, use a custom sorter to pick the column or expression.
 
 ### Default Sorting
 
