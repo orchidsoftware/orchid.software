@@ -130,8 +130,8 @@ public function layout(): array
 
 ## Автоматическая HTTP фильтрация и сортировка
 
-Для реагирования на HTTP параметры, модель должна включать в себя `Filterable`, а так же определение доступных
-атрибутов:
+Подключите к модели трейт `Filterable`. В `FilterableBy` сопоставьте ключи фильтров с классами,
+а в `SortableBy` перечислите ключи сортировки.
 
 ```php
 namespace App\Models;
@@ -142,112 +142,81 @@ use Orchid\Filters\FilterableBy;
 use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
-use Orchid\Filters\Types\WhereDate;
-use Orchid\Filters\Types\WhereDateStartEnd;
-use Orchid\Filters\Types\WhereIn;
-use Orchid\Filters\Types\WhereMaxMin;
 
-#[FilterableBy([
-    'id'            => Where::class,
-    'user_id'       => WhereIn::class,
-    'rating'        => WhereMaxMin::class,
-    'content'       => Like::class,
-    'publish_at'    => WhereDate::class,
-    'created_at'    => WhereDateStartEnd::class,
-    'deleted_at'    => WhereDateStartEnd::class,
-])]
-#[SortableBy([
-    'id',
-    'user_id',
-    'rating',
-    'publish_at',
-    'created_at',
-    'deleted_at',
-])]
+#[FilterableBy(['id' => Where::class, 'title' => Like::class])]
+#[SortableBy(['id', 'title', 'rating', 'created_at'])]
 class Post extends Model
 {
     use Filterable;
 }
 ```
 
-Использование заключается в вызове метода `filters`:
+Вызовите `filters()`, чтобы применить параметры `filter` и `sort` из текущего запроса.
 
 ```php
-Post::filters()->defaultSort('id')->paginate();
+Post::filters()->paginate();
 ```
 
-Как будет реагировать сортировка на HTTP параметры:
+### Фильтрация
+
+В этом примере `?filter[id]=42` выбирает запись по ID, а `?filter[title]=laravel` ищет по заголовку.
+Чтобы добавить условие для другой колонки, укажите её в `FilterableBy` с классом из `Orchid\Filters\Types`.
+
+| Класс фильтра | Пример запроса |
+| --- | --- |
+| `Where` | `?filter[id]=42` |
+| `Like` | `?filter[title]=laravel` |
+| `WhereIn` | `?filter[user_id]=1,2,3` |
+| `WhereMaxMin` | `?filter[rating][min]=1&filter[rating][max]=5` |
+| `WhereBetween` | `?filter[price][]=10&filter[price][]=20` |
+| `WhereDate` | `?filter[publish_at]=2026-01-15` |
+| `WhereDateStartEnd` | `?filter[created_at][start]=2026-01-01&filter[created_at][end]=2026-01-31` |
+| `Ilike` | `?filter[title]=laravel` |
+
+`WhereIn` принимает значения через запятую или массив. `Ilike` использует оператор PostgreSQL `ILIKE`.
+
+Для фильтрации по полю связанной модели используйте свой `Filter` с методом Eloquent `whereHas()`.
+
+### Сортировка
+
+Параметр `?sort=created_at` сортирует по возрастанию, а `?sort=-created_at` по убыванию.
+
+Для сортировки по нескольким ключам используйте `sort[]`. Ключи совпадают, если значения в URL одинаковы
+без начального `-`.
+При повторе ключ сохраняет первую позицию и получает последнее направление.
+Например, `?sort[]=-rating&sort[]=id&sort[]=rating` даёт порядок `rating ASC, id ASC`.
+
+Вызовите `TD::make('created_at')->sort()`, чтобы включить [сортировку в заголовке таблицы](/ru/docs/table/#sortirovka).
+
+#### Сортировка по умолчанию
+
+Метод `defaultSort()` задаёт порядок, если в запросе к базе ещё нет сортировки.
 
 ```php
-http://example.com/demo?sort=content
-$model->orderBy('content', 'asc');
-
-http://example.com/demo?sort=-content
-$model->orderBy('content', 'desc');
+Post::filters()->defaultSort('created_at', 'desc')->paginate();
 ```
 
-Отличным способом будет использовать такую сортировку в таблицах. Для того чтобы заголовки колонки стали активными,
-используйте:
+#### Сортировка по значению в JSON
+
+Укажите селекторы JSON в синтаксисе Laravel с `->`. Пути с индексами массивов объявляйте явно.
 
 ```php
-use Orchid\Screen\TD;
-
-TD::make('name')->sort();
+#[SortableBy(['metadata->rank', 'metadata->scores[0]'])]
 ```
 
-Чтобы сортировать по нескольким полям, передайте их по порядку в `sort[]`. При повторе поле сохраняет первую
-позицию и получает последнее направление. Например, `?sort[]=-rating&sort[]=id&sort[]=rating` даст
-`rating ASC, id ASC`.
+В URL используйте точки. Передайте `?sort=metadata.rank` или `?sort=metadata.scores[0]`.
 
-### Сортировка по вложенному полю JSON
+#### Пользовательская сортировка
 
-Укажите селектор Laravel в атрибуте. В HTTP-запросе передайте путь через точки.
-
-```php
-#[SortableBy(['metadata->rank'])]
-```
-
-`?sort=metadata.rank` сортирует по возрастанию, а `?sort=-metadata.rank` по убыванию. Так разрешён только
-указанный путь. Чтобы разрешить пути по всей колонке, укажите `metadata`.
-
-Orchid передаёт селектор в `orderBy` Laravel. PostgreSQL сравнивает извлечённые значения как текст.
-Для числовой сортировки используйте собственный `Sort`.
-
-### Пользовательская сортировка поля
-
-Укажите для поля класс, который реализует `Orchid\Filters\Sort`. В том же объявлении можно перечислить обычные поля.
-
-```php
-#[SortableBy(['id', 'title' => TitleSort::class])]
-```
-
-Orchid создаёт обработчик через контейнер Laravel и передаёт ему Eloquent Builder, имя поля из объявления и направление
-`asc` или `desc`. В этом примере записи с одинаковым заголовком сортируются по ID.
-
-```php
-use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Sort;
-
-final class TitleSort implements Sort
-{
-    /** @param 'asc'|'desc' $direction */
-    public function __invoke(Builder $query, string $property, string $direction): void
-    {
-        $query->orderBy($property, $direction)->orderBy('id');
-    }
-}
-```
-
-### Сортировка по полю связанной модели
-
-В модели `User` объявите обработчик для поля связи `profile()`.
+Сопоставьте ключ сортировки с классом, который реализует `Orchid\Filters\Sort`. Например, в модели `User`
+со связью `profile()` укажите обработчик для `profile.city`.
 
 ```php
 #[SortableBy(['profile.city' => ProfileCitySort::class])]
 ```
 
-Установите [Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins) и используйте
-`orderByPowerJoins()` в обработчике.
+Для этого примера установите [Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins).
+Orchid создаёт обработчик через контейнер Laravel и передаёт ему запрос, ключ из объявления и направление `asc` или `desc`.
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -263,18 +232,12 @@ final class ProfileCitySort implements Sort
 }
 ```
 
-Вызовите `User::filters()->paginate()` с параметром `?sort=-profile.city`, чтобы отсортировать пользователей
-по городу в порядке убывания. Чтобы сохранить в списке пользователей без профиля, используйте `orderByLeftPowerJoins()`.
-
-Для фильтрации по полю связанной модели используйте свой `Filter` с методом Eloquent `whereHas()`.
+При вызове `User::filters()->paginate()` параметр `?sort=-profile.city` сортирует пользователей по городу в порядке
+убывания. Чтобы сохранить в списке пользователей без профиля, вызовите `orderByLeftPowerJoins()`.
 
 ## Наследование атрибутов
 
-Объявляйте `FilterableBy` и `SortableBy` над классом модели. Каждый список независимо наследуется от ближайшего
-родителя с соответствующим атрибутом. Объявление в дочерней модели заменяет весь список.
-`#[FilterableBy([])]` или `#[SortableBy([])]` явно отключает унаследованный список.
-Если объявления нет во всей иерархии, список пуст. Автоматического объединения нет.
+Модель наследует каждый атрибут от ближайшего родителя, который его объявляет. Объявите новый список, чтобы заменить
+унаследованный, или передайте `[]`, чтобы отключить его.
 
-Свойства `$allowedFilters` и `$allowedSorts` больше не читаются. Перенесите и переопределения в дочерних моделях,
-иначе начнут действовать атрибуты родителя. См. [руководство по переходу на 15.x](/ru/docs/upgrade).
-Списки URL-параметров не заменяют авторизацию и ограничения доступа к данным клиента.
+Перенос существующих моделей описан в [руководстве по переходу на 15.x](/ru/docs/upgrade).

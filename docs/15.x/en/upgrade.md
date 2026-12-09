@@ -82,9 +82,11 @@ method calls. See [presenters](/en/docs/presenters) and the updated [search cont
 
 ## URL filters and sort columns
 
-Replace `$allowedFilters` and `$allowedSorts` with class attributes:
+Move `$allowedFilters` to `FilterableBy` and `$allowedSorts` to `SortableBy`. If you already use the
+`AllowedFilters` or `AllowedSorts` attributes, update the imports and declarations.
 
 ```php
+use Illuminate\Database\Eloquent\Model;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\FilterableBy;
 use Orchid\Filters\SortableBy;
@@ -98,9 +100,7 @@ class Post extends Model
 }
 ```
 
-The old properties are no longer read. Migrate overrides on child models as well, or the parent's attribute applies.
-Each list inherits independently. A child attribute replaces the complete list, and `[]` disables it.
-See [URL filters](/en/docs/filters) for supported filter classes and examples.
+Update child models that override either list. See [HTTP filtering and sorting](/en/docs/filters).
 
 ## Local scopes
 
