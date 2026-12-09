@@ -323,6 +323,9 @@ attributes to the `User` model.
 `?filter[profile.city]=Paris` selects users whose profile is in Paris. `?sort=-profile.city` sorts users by city
 in descending order and includes users without a profile.
 
+To display the city in a table, use `TD::make('profile.city')->filter()->sort()` and eager load
+`profile` with `with('profile')` in the screen query.
+
 For sorting, the column must belong to a direct `HasOne` or non-polymorphic `BelongsTo` relationship.
 Use a [custom sorter](#custom-sorting) when you need to choose which value to sort by in a to-many relationship.
 
@@ -339,7 +342,7 @@ Use `->` to access a value in a JSON column.
 in descending order. Use `metadata->scores->0` to address the first element in an array.
 
 List the JSON column itself in `SortableBy` to allow sorting by any path in that column.
-For a table column, use the same key, such as `TD::make('profile.city')->filter()->sort()`.
+To display JSON values in a table, cast the column to an `array` on the model.
 
 ### Custom sorting
 
