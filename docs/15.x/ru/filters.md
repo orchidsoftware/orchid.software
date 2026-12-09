@@ -179,8 +179,6 @@ $posts = Post::filters()->paginate();
 `WhereDate` выбирает записи за указанную дату. `WhereDateStartEnd` принимает `start` и `end`, например
 `?filter[created_at][start]=2026-01-01`. Для поиска через оператор PostgreSQL `ILIKE` используйте `Ilike`.
 
-Для фильтрации по колонке связанной модели используйте свой `Filter` с вызовом `whereHas()`.
-
 ### Сортировка
 
 Параметр `?sort=created_at` задаёт порядок по возрастанию. Для убывания добавьте `-` перед именем колонки.
@@ -195,46 +193,62 @@ $posts = Post::filters()->paginate();
 $posts = Post::filters()->defaultSort('created_at', 'desc')->paginate();
 ```
 
-#### Сортировка по значениям JSON
+### Колонки связанных моделей
 
-Используйте один и тот же путь через точки в `SortableBy` и в URL.
-
-```php
-#[SortableBy(['metadata.rank'])]
-```
-
-Параметр `?sort=metadata.rank` сортирует по рангу. Чтобы разрешить пути по всей колонке, укажите
-`#[SortableBy(['metadata'])]`. Например, `?sort=-metadata.scores.0` сортирует по первому значению массива
-`scores` в порядке убывания.
-
-#### Пользовательская сортировка
-
-Чтобы задать порядок для ключа, укажите класс, реализующий `Orchid\Filters\Sort`. Это подходит и для колонок из `JOIN`.
-Чтобы сортировать пользователей по связи `profile()`, добавьте этот атрибут к модели `User`. В примере используется
-[Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins).
+Чтобы обратиться к колонке связанной модели, используйте точку. Например, если у `User` есть связь
+`profile()`, добавьте к модели `User` эти атрибуты.
 
 ```php
-#[SortableBy(['profile.city' => ProfileCitySort::class])]
+#[FilterableBy(['profile.city' => Where::class])]
+#[SortableBy(['profile.city'])]
 ```
 
-Обработчик получает запрос Eloquent, ключ из `SortableBy` и направление `asc` или `desc`.
+`?filter[profile.city]=Paris` выбирает пользователей с профилем в Париже. `?sort=-profile.city` сортирует
+пользователей по городу в порядке убывания и включает пользователей без профиля.
+
+Для сортировки колонка должна принадлежать модели в прямой связи `HasOne` или неполиморфной связи `BelongsTo`.
+Если связь возвращает несколько записей, используйте [свой обработчик](#пользовательская-сортировка),
+чтобы выбрать значение для сортировки.
+
+### Значения JSON
+
+Чтобы обратиться к значению в колонке JSON, используйте `->`.
+
+```php
+#[FilterableBy(['metadata->locale' => Where::class])]
+#[SortableBy(['metadata->rank'])]
+```
+
+`?filter[metadata->locale]=en` выбирает записи с английской локалью. `?sort=-metadata->rank` сортирует записи
+по рангу в порядке убывания. Чтобы обратиться к первому элементу массива, укажите `metadata->scores->0`.
+
+Укажите саму колонку JSON в `SortableBy`, чтобы разрешить сортировку по любому пути внутри неё.
+В колонке таблицы используйте тот же ключ, например `TD::make('profile.city')->filter()->sort()`.
+
+### Пользовательская сортировка
+
+Укажите для ключа класс, реализующий `Orchid\Filters\Sort`. Обработчик получает запрос Eloquent, объявленный
+ключ и направление сортировки (`asc` или `desc`).
+
+```php
+#[SortableBy(['title' => TitleSort::class])]
+```
+
+Например, при сортировке по заголовку этот обработчик выводит избранные записи первыми.
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
 use Orchid\Filters\Sort;
 
-final class ProfileCitySort implements Sort
+final class TitleSort implements Sort
 {
     /** @param 'asc'|'desc' $direction */
     public function __invoke(Builder $query, string $property, string $direction): void
     {
-        $query->orderByPowerJoins($property, $direction);
+        $query->orderByDesc('featured')->orderBy($property, $direction);
     }
 }
 ```
-
-Вызовите `User::filters()->paginate()` и передайте `?sort=-profile.city`, чтобы отсортировать пользователей по
-городу в порядке убывания. Чтобы включить пользователей без профиля, вызовите `orderByLeftPowerJoins()`.
 
 ## Наследование атрибутов
 

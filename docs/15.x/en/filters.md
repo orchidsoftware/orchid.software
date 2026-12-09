@@ -296,8 +296,6 @@ bound by name, as in `?filter[price][min]=10`.
 `WhereDate` matches a date. `WhereDateStartEnd` accepts `start` and `end` values such as `?filter[created_at][start]=2026-01-01`.
 On PostgreSQL, `Ilike` searches with the `ILIKE` operator.
 
-For a column on a related model, use a custom `Filter` that calls Eloquent's `whereHas()`.
-
 ### Sorting
 
 Use `?sort=created_at` for ascending order. Prefix the column with `-` for descending order.
@@ -312,45 +310,61 @@ Use `defaultSort()` to set a fallback order.
 $posts = Post::filters()->defaultSort('created_at', 'desc')->paginate();
 ```
 
-#### Sorting JSON values
+### Related columns
 
-Use the same dotted path in `SortableBy` and the URL.
-
-```php
-#[SortableBy(['metadata.rank'])]
-```
-
-`?sort=metadata.rank` sorts by rank. List the column as `#[SortableBy(['metadata'])]` to allow paths throughout it.
-For example, `?sort=-metadata.scores.0` sorts by the first score in descending order.
-
-#### Custom sorting
-
-Map a key to a class that implements `Orchid\Filters\Sort` to customize its order, including for columns from joins.
-To sort users by their `profile()` relation, add this attribute to the `User` model. This example uses
-[Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins).
+Use a dot to refer to a column on a related model. For example, if `User` has a `profile()` relation, add these
+attributes to the `User` model.
 
 ```php
-#[SortableBy(['profile.city' => ProfileCitySort::class])]
+#[FilterableBy(['profile.city' => Where::class])]
+#[SortableBy(['profile.city'])]
 ```
 
-The sorter receives the Eloquent query, the key from `SortableBy`, and `asc` or `desc`.
+`?filter[profile.city]=Paris` selects users whose profile is in Paris. `?sort=-profile.city` sorts users by city
+in descending order and includes users without a profile.
+
+For sorting, the column must belong to a direct `HasOne` or non-polymorphic `BelongsTo` relationship.
+Use a [custom sorter](#custom-sorting) when you need to choose which value to sort by in a to-many relationship.
+
+### JSON values
+
+Use `->` to access a value in a JSON column.
+
+```php
+#[FilterableBy(['metadata->locale' => Where::class])]
+#[SortableBy(['metadata->rank'])]
+```
+
+`?filter[metadata->locale]=en` selects records with an English locale. `?sort=-metadata->rank` sorts by rank
+in descending order. Use `metadata->scores->0` to address the first element in an array.
+
+List the JSON column itself in `SortableBy` to allow sorting by any path in that column.
+For a table column, use the same key, such as `TD::make('profile.city')->filter()->sort()`.
+
+### Custom sorting
+
+Map a key to a class that implements `Orchid\Filters\Sort`. The sorter receives the Eloquent query,
+the declared key, and the direction (`asc` or `desc`).
+
+```php
+#[SortableBy(['title' => TitleSort::class])]
+```
+
+For example, this sorter puts featured posts first when sorting by title.
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
 use Orchid\Filters\Sort;
 
-final class ProfileCitySort implements Sort
+final class TitleSort implements Sort
 {
     /** @param 'asc'|'desc' $direction */
     public function __invoke(Builder $query, string $property, string $direction): void
     {
-        $query->orderByPowerJoins($property, $direction);
+        $query->orderByDesc('featured')->orderBy($property, $direction);
     }
 }
 ```
-
-Call `User::filters()->paginate()` and pass `?sort=-profile.city` to sort by city in descending order.
-Use `orderByLeftPowerJoins()` to include users without a profile.
 
 ## Attribute inheritance
 
