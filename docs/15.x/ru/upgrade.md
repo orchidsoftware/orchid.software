@@ -85,13 +85,13 @@ class Post extends Model
 Замените `$allowedFilters` и `$allowedSorts` атрибутами класса:
 
 ```php
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
+use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Like;
 
-#[AllowedFilters(['title' => Like::class])]
-#[AllowedSorts(['title', 'created_at'])]
+#[FilterableBy(['title' => Like::class])]
+#[SortableBy(['title', 'created_at'])]
 class Post extends Model
 {
     use Filterable;

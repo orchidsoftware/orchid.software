@@ -136,18 +136,18 @@ public function layout(): array
 ```php
 namespace App\Models;
 
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
+use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
-use Orchid\Filters\Types\WhereIn;
 use Orchid\Filters\Types\WhereDate;
-use Orchid\Filters\Types\WhereMaxMin;
 use Orchid\Filters\Types\WhereDateStartEnd;
+use Orchid\Filters\Types\WhereIn;
+use Orchid\Filters\Types\WhereMaxMin;
 
-#[AllowedFilters([
+#[FilterableBy([
     'id'            => Where::class,
     'user_id'       => WhereIn::class,
     'rating'        => WhereMaxMin::class,
@@ -156,7 +156,7 @@ use Orchid\Filters\Types\WhereDateStartEnd;
     'created_at'    => WhereDateStartEnd::class,
     'deleted_at'    => WhereDateStartEnd::class,
 ])]
-#[AllowedSorts([
+#[SortableBy([
     'id',
     'user_id',
     'rating',
@@ -213,11 +213,50 @@ User::orderByPowerJoins('profile.city', 'desc');
 применять фильтры. Вы можете сделать это используя "Фильтр". Кроме того, следует использовать методы пакета только в
 случае сортировки или фильтрации по полям, доступным через связи.
 
+### Сортировка по видимым колонкам
+
+Звёздочка разрешает сортировку по колонкам таблицы модели.
+
+```php
+#[SortableBy('*', except: ['content'])]
+```
+
+Orchid исключает скрытые атрибуты и поля из `except`. Непустой список видимых атрибутов дополнительно ограничивает выбор.
+В PostgreSQL для колонки типа `json` при сортировке через звёздочку нужен отдельный обработчик.
+
+### Пользовательская сортировка поля
+
+Укажите для поля класс, который реализует `Orchid\Filters\Sort`. Добавьте `*` в тот же массив, чтобы разрешить
+остальные видимые колонки.
+
+```php
+#[SortableBy(['*', 'title' => TitleSort::class], except: ['content'])]
+```
+
+Orchid создаёт обработчик через контейнер Laravel и передаёт ему Eloquent Builder, имя поля из объявления и направление
+`asc` или `desc`. В этом примере записи с одинаковым заголовком сортируются по ID.
+
+```php
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Sort;
+
+final class TitleSort implements Sort
+{
+    /** @param 'asc'|'desc' $direction */
+    public function __invoke(Builder $query, string $property, string $direction): void
+    {
+        $query->orderBy($property, $direction)->orderBy('id');
+    }
+}
+```
+
+Для запроса с подзапросом в `FROM` и соединением таблиц используйте обработчик, который явно задаёт колонку или выражение.
+
 ## Наследование атрибутов
 
-Объявляйте `AllowedFilters` и `AllowedSorts` над классом модели. Каждый список независимо наследуется от ближайшего
+Объявляйте `FilterableBy` и `SortableBy` над классом модели. Каждый список независимо наследуется от ближайшего
 родителя с соответствующим атрибутом. Объявление в дочерней модели заменяет весь список.
-`#[AllowedFilters([])]` или `#[AllowedSorts([])]` явно отключает унаследованный список.
+`#[FilterableBy([])]` или `#[SortableBy([])]` явно отключает унаследованный список.
 Если объявления нет во всей иерархии, список пуст. Автоматического объединения нет.
 
 Свойства `$allowedFilters` и `$allowedSorts` больше не читаются. Перенесите и переопределения в дочерних моделях,

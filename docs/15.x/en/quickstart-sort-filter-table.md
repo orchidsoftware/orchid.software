@@ -12,14 +12,14 @@ The sorting in the table is based entirely on the automatic recognition of the `
 ```php
 namespace App\Models;
 
-use Orchid\Filters\AllowedSorts;
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Attachment\Attachable;
 use Orchid\Attachment\Models\Attachment;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\SortableBy;
 use Orchid\Screen\AsSource;
 
-#[AllowedSorts([
+#[SortableBy([
     'id',
     'title',
     'created_at',
@@ -114,21 +114,21 @@ class PostListLayout extends Table
 After that, the column heading will respond to clicking and change the sorting position.
 
 The trait `Filterable`, allows you to set not only sorting. But also simple `Http` filtering, to set it back to the
-model and declare an `AllowedFilters` attribute:
+model and declare an `FilterableBy` attribute:
 
 ```php
 use Illuminate\Database\Eloquent\Model;
-use Orchid\Filters\Filterable;
 use Orchid\Attachment\Attachable;
-use Orchid\Screen\AsSource;
-use Orchid\Filters\AllowedFilters;
+use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
+use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Like;
-use Orchid\Filters\AllowedSorts;
+use Orchid\Screen\AsSource;
 
-#[AllowedFilters([
+#[FilterableBy([
     'title' => Like::class,
 ])]
-#[AllowedSorts(['id', 'title', 'created_at', 'updated_at'])]
+#[SortableBy(['id', 'title', 'created_at', 'updated_at'])]
 class Post extends Model
 {
     use AsSource, Attachable, Filterable;

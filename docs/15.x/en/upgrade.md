@@ -85,13 +85,13 @@ method calls. See [presenters](/en/docs/presenters) and the updated [search cont
 Replace `$allowedFilters` and `$allowedSorts` with class attributes:
 
 ```php
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
+use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Like;
 
-#[AllowedFilters(['title' => Like::class])]
-#[AllowedSorts(['title', 'created_at'])]
+#[FilterableBy(['title' => Like::class])]
+#[SortableBy(['title', 'created_at'])]
 class Post extends Model
 {
     use Filterable;

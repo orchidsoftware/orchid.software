@@ -276,23 +276,23 @@ class Post extends Model
 ### Filtering
 
 As mentioned before, any filtering action can only be performed on an allowed list of filters, which is specified using
-the `AllowedFilters` attribute as a key-value pair. The key represents the name of your columns, and the value is the
+the `FilterableBy` attribute as a key-value pair. The key represents the name of your columns, and the value is the
 handling class. Here's an example:
 
 ```php
 namespace App\Models;
 
-use Orchid\Filters\AllowedFilters;
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\FilterableBy;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 use Orchid\Filters\Types\WhereDate;
-use Orchid\Filters\Types\WhereMaxMin;
 use Orchid\Filters\Types\WhereDateStartEnd;
 use Orchid\Filters\Types\WhereIn;
+use Orchid\Filters\Types\WhereMaxMin;
 
-#[AllowedFilters([
+#[FilterableBy([
     'id'            => Where::class,
     'user_id'       => WhereIn::class,
     'rating'        => WhereMaxMin::class,
@@ -448,17 +448,17 @@ $model->orderBy('content->ru->name', 'desc');
 
 ### Sorting
 
-To enable sorting functionality, you need to specify a list of columns in the `AllowedSorts` attribute. This list
+To enable sorting functionality, you need to specify a list of columns in the `SortableBy` attribute. This list
 represents the columns in your database table that can be used for sorting. Here's an example:
 
 ```php
 namespace App\Models;
 
-use Orchid\Filters\AllowedSorts;
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Filters\Filterable;
+use Orchid\Filters\SortableBy;
 
-#[AllowedSorts([
+#[SortableBy([
     'id',
     'user_id',
     'rating',
@@ -488,6 +488,44 @@ $model->orderBy('created_at', 'asc');
 http://example.com/demo?sort=-created_at
 $model->orderBy('created_at', 'desc');
 ```
+
+#### Sort by visible columns
+
+Use a wildcard to accept columns from the model's table.
+
+```php
+#[SortableBy('*', except: ['content'])]
+```
+
+Orchid excludes hidden attributes and the fields in `except`. A non-empty visible list limits the columns further.
+In PostgreSQL, a `json` column needs a custom sorter when you use a wildcard.
+
+#### Customize the order for a field
+
+Map a field to a class that implements `Orchid\Filters\Sort`. Add `*` to the same array to allow the other visible columns.
+
+```php
+#[SortableBy(['*', 'title' => TitleSort::class], except: ['content'])]
+```
+
+Orchid resolves the sorter through the Laravel container. The sorter receives the Eloquent builder, the field
+name from the declaration, and `asc` or `desc`. This sorter breaks ties by ID.
+
+```php
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Sort;
+
+final class TitleSort implements Sort
+{
+    /** @param 'asc'|'desc' $direction */
+    public function __invoke(Builder $query, string $property, string $direction): void
+    {
+        $query->orderBy($property, $direction)->orderBy('id');
+    }
+}
+```
+
+For a joined query with a subquery in `FROM`, use a custom sorter to pick the column or expression.
 
 ### Default Sorting
 
@@ -522,9 +560,9 @@ on fields accessible through relationships.
 
 ## Attribute inheritance
 
-Declare `AllowedFilters` and `AllowedSorts` on the model class. Each list inherits independently from the nearest
+Declare `FilterableBy` and `SortableBy` on the model class. Each list inherits independently from the nearest
 ancestor that declares its attribute. A child declaration replaces the entire list.
-`#[AllowedFilters([])]` or `#[AllowedSorts([])]` explicitly disables the inherited list.
+`#[FilterableBy([])]` or `#[SortableBy([])]` explicitly disables the inherited list.
 Without a declaration anywhere in the hierarchy, that list is empty. Lists are never automatically merged.
 
 The old `$allowedFilters` and `$allowedSorts` properties are no longer read. Migrate child overrides as well,
