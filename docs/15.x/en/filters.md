@@ -326,8 +326,9 @@ in descending order and includes users without a profile.
 To display the city in a table, use `TD::make('profile.city')->filter()->sort()` and eager load
 `profile` with `with('profile')` in the screen query.
 
-For sorting, the column must belong to a direct `HasOne` or non-polymorphic `BelongsTo` relationship.
-Use a [custom sorter](#custom-sorting) when you need to choose which value to sort by in a to-many relationship.
+Sorting supports direct `HasOne` and non-polymorphic `BelongsTo` relationships. If a user has several profiles,
+define `profile()` with `latestOfMany()` to filter, sort, and display the latest profile.
+Use a [custom sorter](#custom-sorting) to order users by an aggregate such as their total number of posts.
 
 ### JSON values
 
@@ -335,13 +336,16 @@ Use `->` to access a value in a JSON column.
 
 ```php
 #[FilterableBy(['metadata->locale' => Where::class])]
-#[SortableBy(['metadata->rank'])]
+#[SortableBy(['metadata->locale'])]
 ```
 
-`?filter[metadata->locale]=en` selects records with an English locale. `?sort=-metadata->rank` sorts by rank
-in descending order. Use `metadata->scores->0` to address the first element in an array.
+`?filter[metadata->locale]=en` selects records with an English locale. `?sort=metadata->locale` sorts by locale.
+Use a numeric index such as `metadata->locales->0` for the first element of an array. URL filter values are strings.
+The database determines how JSON numbers are compared and sorted.
 
-List the JSON column itself in `SortableBy` to allow sorting by any path in that column.
+List `metadata` in `SortableBy` to allow sorting within the column. If a JSON key contains a literal dot,
+declare it explicitly, as in `#[SortableBy(['metadata', 'metadata->section.name'])]`.
+
 To display JSON values in a table, cast the column to an `array` on the model.
 
 ### Custom sorting
