@@ -314,18 +314,18 @@ $posts = Post::filters()->defaultSort('created_at', 'desc')->paginate();
 
 #### Sorting JSON values
 
-Add the JSON column to `SortableBy`.
+Use the same dotted path in `SortableBy` and the URL.
 
 ```php
-#[SortableBy(['metadata'])]
+#[SortableBy(['metadata.rank'])]
 ```
 
-Use dots for the path in the URL. `?sort=metadata.rank` sorts by rank, and `?sort=-metadata.scores.0`
-sorts by the first score in descending order.
+`?sort=metadata.rank` sorts by rank. List the column as `#[SortableBy(['metadata'])]` to allow paths throughout it.
+For example, `?sort=-metadata.scores.0` sorts by the first score in descending order.
 
 #### Custom sorting
 
-To customize the query for a sort key, map it to a class that implements `Orchid\Filters\Sort`.
+Map a key to a class that implements `Orchid\Filters\Sort` to customize its order, including for columns from joins.
 To sort users by their `profile()` relation, add this attribute to the `User` model. This example uses
 [Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins).
 

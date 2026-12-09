@@ -197,18 +197,19 @@ $posts = Post::filters()->defaultSort('created_at', 'desc')->paginate();
 
 #### Сортировка по значениям JSON
 
-Добавьте JSON-колонку в `SortableBy`.
+Используйте один и тот же путь через точки в `SortableBy` и в URL.
 
 ```php
-#[SortableBy(['metadata'])]
+#[SortableBy(['metadata.rank'])]
 ```
 
-В URL укажите путь через точки. Параметр `?sort=metadata.rank` сортирует по рангу, а
-`?sort=-metadata.scores.0` по первому значению массива `scores` в порядке убывания.
+Параметр `?sort=metadata.rank` сортирует по рангу. Чтобы разрешить пути по всей колонке, укажите
+`#[SortableBy(['metadata'])]`. Например, `?sort=-metadata.scores.0` сортирует по первому значению массива
+`scores` в порядке убывания.
 
 #### Пользовательская сортировка
 
-Чтобы настроить запрос для ключа сортировки, укажите класс, реализующий `Orchid\Filters\Sort`.
+Чтобы задать порядок для ключа, укажите класс, реализующий `Orchid\Filters\Sort`. Это подходит и для колонок из `JOIN`.
 Чтобы сортировать пользователей по связи `profile()`, добавьте этот атрибут к модели `User`. В примере используется
 [Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins).
 
