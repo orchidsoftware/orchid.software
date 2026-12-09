@@ -198,13 +198,14 @@ Post::filters()->defaultSort('created_at', 'desc')->paginate();
 
 #### Сортировка по значению в JSON
 
-Укажите селекторы JSON в синтаксисе Laravel с `->`. Пути с индексами массивов объявляйте явно.
+Чтобы сортировать по значениям внутри JSON-колонки, добавьте колонку в `SortableBy`.
 
 ```php
-#[SortableBy(['metadata->rank', 'metadata->scores[0]'])]
+#[SortableBy(['metadata'])]
 ```
 
-В URL используйте точки. Передайте `?sort=metadata.rank` или `?sort=metadata.scores[0]`.
+Укажите путь в URL через точки. Например, `?sort=metadata.rank` сортирует по рангу,
+а `?sort=-metadata.scores.0` сортирует по первому значению массива `scores` в порядке убывания.
 
 #### Пользовательская сортировка
 

@@ -316,13 +316,14 @@ Post::filters()->defaultSort('created_at', 'desc')->paginate();
 
 #### Sort by a JSON value
 
-Use Laravel's `->` syntax for JSON selectors. Declare paths with array indexes explicitly.
+To sort by values within a JSON column, add the column to `SortableBy`.
 
 ```php
-#[SortableBy(['metadata->rank', 'metadata->scores[0]'])]
+#[SortableBy(['metadata'])]
 ```
 
-Use dots in the URL. Pass `?sort=metadata.rank` or `?sort=metadata.scores[0]`.
+Use dots for the path in the URL. For example, `?sort=metadata.rank` sorts by rank, and
+`?sort=-metadata.scores.0` sorts by the first score in descending order.
 
 #### Custom sorting
 
