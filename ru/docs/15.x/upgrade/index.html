@@ -469,6 +469,9 @@
                     <a href="#lokalnye-scopes">Локальные scopes</a>
                 </li>
                             <li class="item" data-level="h2">
+                    <a href="#rucnoi-poriadok">Ручной порядок</a>
+                </li>
+                            <li class="item" data-level="h2">
                     <a href="#preobrazovaniia-modelei-i-znaceniia-prav">Преобразования моделей и значения прав</a>
                 </li>
                             <li class="item" data-level="h2">
@@ -617,6 +620,9 @@ Pivot вложений больше не требует собственного
 }
 </code></pre>
 <p>При переопределении scope Orchid сохраняйте <code>#[Scope]</code> и вызывайте метод родителя без префикса <code>scope</code>.</p>
+<h2><a href='#rucnoi-poriadok' id='rucnoi-poriadok'>Ручной порядок</a></h2>
+<p>Замените импорт <code>Orchid\Platform\Concerns\Sortable</code> на <code>Orchid\Platform\Concerns\HasManualOrder</code>.
+В модели замените <code>use Sortable;</code> на <code>use HasManualOrder;</code>. См. <a href="/ru/docs/15.x/grouping#rucnoi-poriadok">ручной порядок</a>.</p>
 <h2><a href='#preobrazovaniia-modelei-i-znaceniia-prav' id='preobrazovaniia-modelei-i-znaceniia-prav'>Преобразования моделей и значения прав</a></h2>
 <p>User, Role и Attachment объявляют преобразования в <code>casts()</code>. Дополняйте их через <code>parent::casts()</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">protected</span> <span class="hl-keyword">function</span> <span class="hl-function">casts</span>(): <span class="hl-keyword">array</span>

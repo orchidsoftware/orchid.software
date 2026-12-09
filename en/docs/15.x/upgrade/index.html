@@ -463,6 +463,9 @@
                     <a href="#local-scopes">Local scopes</a>
                 </li>
                             <li class="item" data-level="h2">
+                    <a href="#manual-ordering">Manual ordering</a>
+                </li>
+                            <li class="item" data-level="h2">
                     <a href="#model-casts-and-permission-values">Model casts and permission values</a>
                 </li>
                             <li class="item" data-level="h2">
@@ -612,6 +615,9 @@ See <a href="/en/docs/15.x/filters">URL filters</a> for supported filter classes
 }
 </code></pre>
 <p>A child overriding an Orchid scope must keep <code>#[Scope]</code> and call the corresponding unprefixed parent method.</p>
+<h2><a href='#manual-ordering' id='manual-ordering'>Manual ordering</a></h2>
+<p>Replace the <code>Orchid\Platform\Concerns\Sortable</code> import with <code>Orchid\Platform\Concerns\HasManualOrder</code>.
+In the model, replace <code>use Sortable;</code> with <code>use HasManualOrder;</code>. See <a href="/en/docs/15.x/grouping#manual-ordering">manual ordering</a>.</p>
 <h2><a href='#model-casts-and-permission-values' id='model-casts-and-permission-values'>Model casts and permission values</a></h2>
 <p>User, Role, and Attachment declare casts through <code>casts()</code>. Extend them with <code>parent::casts()</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">protected</span> <span class="hl-keyword">function</span> <span class="hl-function">casts</span>(): <span class="hl-keyword">array</span>

@@ -460,19 +460,10 @@
                     <a href="#taby">Табы</a>
                 </li>
                             <li class="item" data-level="h2">
-                    <a href="#sortable">Sortable</a>
+                    <a href="#rucnoi-poriadok">Ручной порядок</a>
                 </li>
                             <li class="item" data-level="h3">
-                    <a href="#podgotovka-bazy-dannyx">Подготовка базы данных</a>
-                </li>
-                            <li class="item" data-level="h3">
-                    <a href="#podgotovka-eloquent-modeli">Подготовка Eloquent модели</a>
-                </li>
-                            <li class="item" data-level="h3">
-                    <a href="#ispolzovanie-v-ekrane">Использование в экране</a>
-                </li>
-                            <li class="item" data-level="h2">
-                    <a href="#sortirovka-s-klaviatury">Сортировка с клавиатуры</a>
+                    <a href="#drugaia-kolonka-dlia-pozicii">Другая колонка для позиции</a>
                 </li>
                     </ul>
     </nav>
@@ -632,110 +623,61 @@
     ];
 }
 </code></pre>
-<h2><a href='#sortable' id='sortable'>Sortable</a></h2>
-<p>Sortable в платформе Orchid упрощает управление порядком элементов в вашем приложении. Вы сможете легко изменить порядок
-элементов в вашем списке и создавать интерактивные пользовательские интерфейсы путем простой функции перетаскивания
-(Drag &amp; Drop) Это значительно облегчает работу с порядковыми элементами в пользовательском интерфейсе.</p>
-<h3><a href='#podgotovka-bazy-dannyx' id='podgotovka-bazy-dannyx'>Подготовка базы данных</a></h3>
-<p>Для начала использования функциональности сортировки, вам необходимо подготовить базу данных. Для этого создайте
-миграцию, которая добавит простую целочисленную колонку в таблицу, с которой вы планируете работать. Вот пример
-миграции:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Support\Facades\<span class="hl-type">Schema</span>;
-<span class="hl-keyword">use</span> Illuminate\Database\Schema\<span class="hl-type">Blueprint</span>;
-<span class="hl-keyword">use</span> Illuminate\Database\Migrations\<span class="hl-type">Migration</span>;
+<h2><a href='#rucnoi-poriadok' id='rucnoi-poriadok'>Ручной порядок</a></h2>
+<p>Используйте <code>Layout::sortable()</code>, чтобы менять порядок записей в списке. Orchid сохраняет позицию каждой записи
+в колонке <code>order</code>.</p>
+<p>Добавьте в таблицу целочисленную колонку <code>order</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Schema\<span class="hl-type">Blueprint</span>;
+<span class="hl-keyword">use</span> Illuminate\Support\Facades\<span class="hl-type">Schema</span>;
 
-<span class="hl-keyword">class</span> <span class="hl-type">AddOrderColumnToTable</span> <span class="hl-keyword">extends</span> <span class="hl-template">Migration</span>
-{
-   <span class="hl-comment">/**
-    * Run the migrations.
-    *
-    * <span class="hl-keyword">@return</span> <span class="hl-keyword">void</span>
-    */</span>
-   <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">up</span>()
-   {
-       <span class="hl-type">Schema</span><span class="hl-delimeter">::</span><span class="hl-function">table</span>(<span class="hl-value">'table_name'</span>, <span class="hl-keyword">function</span> (<span class="hl-injection"><span class="hl-type">Blueprint</span> $table</span>) {
-           $table<span class="hl-delimeter">-&gt;</span><span class="hl-function">integer</span>(<span class="hl-value">'order'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-keyword"><span class="hl-function">default</span></span>(<span class="hl-number">1</span>);
-       });
-   }
-
-   <span class="hl-comment">// ...</span>
-}
+<span class="hl-type">Schema</span><span class="hl-delimeter">::</span><span class="hl-function">table</span>(<span class="hl-value">'ideas'</span>, <span class="hl-keyword">function</span> (<span class="hl-injection"><span class="hl-type">Blueprint</span> $table</span>): <span class="hl-keyword">void</span> {
+    $table<span class="hl-delimeter">-&gt;</span><span class="hl-function">unsignedInteger</span>(<span class="hl-value">'order'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-keyword"><span class="hl-function">default</span></span>(<span class="hl-number">0</span>);
+});
 </code></pre>
-<p>Замените <code>table_name</code> на имя таблицы, к которой нужно добавить колонку. Также вы можете выбрать любое другое имя для
-колонки, заменив <code>'order'</code> на предпочитаемое.</p>
-<blockquote>
-<p>Не забудьте выполнить миграцию с помощью команды <code>php artisan migrate</code>, чтобы добавить новую колонку в базу данных.</p>
-</blockquote>
-<h3><a href='#podgotovka-eloquent-modeli' id='podgotovka-eloquent-modeli'>Подготовка Eloquent модели</a></h3>
-<p>После настройки базы данных и миграций добавьте трейт <code>Sortable</code> к вашей модели:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
-<span class="hl-keyword">use</span> Orchid\Platform\Concerns\<span class="hl-type">Sortable</span>;
+<p>Подключите трейт <code>HasManualOrder</code> в модели.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
+
+<span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Platform\Concerns\<span class="hl-type">HasManualOrder</span>;
 
 <span class="hl-keyword">class</span> <span class="hl-type">Idea</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
 {
-    <span class="hl-keyword">use</span> <span class="hl-type">Sortable</span>;
-
-    <span class="hl-comment">//...</span>
+    <span class="hl-keyword">use</span> <span class="hl-type">HasManualOrder</span>;
 }
 </code></pre>
-<blockquote>
-<p>Примечание: Обратите внимание, что необходимо импортировать класс модели Eloquent, а затем использовать трейт
-<code>Sortable</code>.</p>
-</blockquote>
-<p>Если имя колонки отличается от <code>order</code>, можно добавить метод <code>getSortColumnName()</code> в вашу модель, чтобы явно указать имя
-колонки:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
-<span class="hl-keyword">use</span> Orchid\Platform\Concerns\<span class="hl-type">Sortable</span>;
+<p>Загрузите записи через <code>sorted()</code> и передайте тот же ключ из <code>query()</code> в <code>Layout::sortable()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Screens;
 
-<span class="hl-keyword">class</span> <span class="hl-type">Idea</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
+<span class="hl-keyword">use</span> App\Models\<span class="hl-type">Idea</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Screen</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Sight</span>;
+<span class="hl-keyword">use</span> Orchid\Support\Facades\<span class="hl-type">Layout</span>;
+
+<span class="hl-keyword">class</span> <span class="hl-type">IdeaOrderScreen</span> <span class="hl-keyword">extends</span> <span class="hl-template">Screen</span>
 {
-    <span class="hl-keyword">use</span> <span class="hl-type">Sortable</span>;
-
-    <span class="hl-comment">//...</span>
-
-    <span class="hl-comment">/**
-     * Get the column name for sorting.
-     *
-     * <span class="hl-keyword">@return</span> <span class="hl-keyword">string</span>
-     */</span>
-    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">getSortColumnName</span>(): <span class="hl-keyword">string</span>
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">query</span>(): <span class="hl-keyword">array</span>
     {
-        <span class="hl-keyword">return</span> <span class="hl-value">'sort'</span>;
+        <span class="hl-keyword">return</span> [
+            <span class="hl-value">'ideas'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Idea</span><span class="hl-delimeter">::</span><span class="hl-function">sorted</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">get</span>(),
+        ];
+    }
+
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">layout</span>(): <span class="hl-keyword">array</span>
+    {
+        <span class="hl-keyword">return</span> [
+            <span class="hl-type">Layout</span><span class="hl-delimeter">::</span><span class="hl-function">sortable</span>(<span class="hl-value">'ideas'</span>, [<span class="hl-type">Sight</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'title'</span>)]),
+        ];
     }
 }
 </code></pre>
-<h3><a href='#ispolzovanie-v-ekrane' id='ispolzovanie-v-ekrane'>Использование в экране</a></h3>
-<p>Теперь у нас есть подготовленная модель с функцией сортировки. Давайте создадим графический интерфейс для drag&amp;drop
-сортировки, в методе <code>query()</code> вашего экрана укажите список моделей, который будет отображаться для сортировки:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Models\<span class="hl-type">Idea</span>;
-<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Repository</span>;
-
-<span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">query</span>(): <span class="hl-keyword">array</span>
+<p>Чтобы переместить запись, перетащите её за ручку или переведите фокус на ручку и нажмите стрелку вверх или вниз.</p>
+<h3><a href='#drugaia-kolonka-dlia-pozicii' id='drugaia-kolonka-dlia-pozicii'>Другая колонка для позиции</a></h3>
+<p>Если позиции хранятся в другой колонке, верните её имя из метода модели <code>getSortColumnName()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">getSortColumnName</span>(): <span class="hl-keyword">string</span>
 {
-   <span class="hl-keyword">return</span> [
-       <span class="hl-value">'models'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Idea</span><span class="hl-delimeter">::</span><span class="hl-function">sorted</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">get</span>(),
-   ];
+    <span class="hl-keyword">return</span> <span class="hl-value">'position'</span>;
 }
 </code></pre>
-<p>Здесь мы используем метод <code>sorted()</code>, предоставляемый трейтом <code>Sortable</code>, чтобы получить отсортированный список моделей.
-Он так же имеет необязательный аргумент – направление сортировки (ASC – по возрастанию, DESC – по убыванию). По
-умолчанию установлено значение ASC.</p>
-<p>В методе <code>layout()</code> вашего экрана добавим графический интерфейс с использованием слоя <code>Layout::sortable()</code>:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Support\Facades\<span class="hl-type">Layout</span>;
-<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Sight</span>;
-
-<span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">layout</span>(): <span class="hl-type">iterable</span>
-{
-   <span class="hl-keyword">return</span> [
-       <span class="hl-type">Layout</span><span class="hl-delimeter">::</span><span class="hl-function">sortable</span>(<span class="hl-value">'models'</span>, [
-           <span class="hl-type">Sight</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'title'</span>),
-       ]),
-   ];
-}
-</code></pre>
-<h2><a href='#sortirovka-s-klaviatury' id='sortirovka-s-klaviatury'>Сортировка с клавиатуры</a></h2>
-<p>Sortable поддерживает перестановку с клавиатуры. Используйте встроенную ручку и её подсказки управления.
-При изменении шаблона сохраняйте фокус ручки и встроенные сообщения о перемещении.</p>
 </body>
 
                                                                         </main>
