@@ -1,19 +1,16 @@
 ---
-title: Sorting and Filtering In a Table
+title: Sorting and filtering in a table
 description: Laravel CRUD
 ---
 
-Add sorting and a title filter to the posts table from [Data Management](/en/docs/quickstart-crud).
+Add a title search and sortable headers to the posts table from [Data Management](/en/docs/quickstart-crud).
 
-## Configure the model
-
-On the `Post` model, use `Filterable`, map `title` to `Like`, and list the columns users can sort by.
+In the existing `Post` model, add the `Filterable` trait and the two attributes.
 
 ```php
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Orchid\Attachment\Attachable;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\FilterableBy;
 use Orchid\Filters\SortableBy;
@@ -24,21 +21,13 @@ use Orchid\Screen\AsSource;
 #[SortableBy(['id', 'title', 'created_at', 'updated_at'])]
 class Post extends Model
 {
-    use AsSource, Attachable, Filterable;
+    use AsSource, Filterable;
 
-    protected $fillable = [
-        'title',
-        'description',
-        'body',
-        'author',
-        'hero',
-    ];
+    // ...
 }
 ```
 
-## Apply the request
-
-In `PostListScreen::query()`, call `filters()` before `paginate()`. Use `defaultSort('id')` for the initial order.
+In `PostListScreen`, build the query with `filters()`.
 
 ```php
 public function query(): array
@@ -49,38 +38,24 @@ public function query(): array
 }
 ```
 
-Open the posts screen with `?sort=-created_at` to see newest posts first.
-Use `?filter[title]=laravel` to search by title.
-
-## Add table controls
-
-In `PostListLayout`, use `sort()` to make a header clickable and `filter()` to add a text field for the title.
+In `PostListLayout`, add `sort()` to the columns you want to sort by. Add `filter()` to the title column
+to show a text field in its header.
 
 ```php
-namespace App\Orchid\Layouts;
-
-use App\Models\Post;
-use Orchid\Screen\Actions\Link;
-use Orchid\Screen\Layouts\Table;
-use Orchid\Screen\TD;
-
-class PostListLayout extends Table
+public function columns(): array
 {
-    public $target = 'posts';
+    return [
+        TD::make('title', 'Title')
+            ->sort()
+            ->filter()
+            ->render(fn (Post $post) => Link::make($post->title)->route('orchid.post.edit', $post)),
 
-    public function columns(): array
-    {
-        return [
-            TD::make('title')
-                ->sort()
-                ->filter()
-                ->render(fn (Post $post) => Link::make($post->title)->route('orchid.post.edit', $post)),
-
-            TD::make('created_at', 'Created')->sort(),
-            TD::make('updated_at', 'Last edit')->sort(),
-        ];
-    }
+        TD::make('created_at', 'Created')->sort(),
+        TD::make('updated_at', 'Last edit')->sort(),
+    ];
 }
 ```
+
+Click a column heading to change the order. Open the title filter and enter part of a title to narrow the list.
 
 See [HTTP filtering and sorting](/en/docs/filters/#automatic-http-filtering-and-sorting) for more examples.

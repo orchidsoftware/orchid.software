@@ -249,8 +249,10 @@ Moreover, you have the flexibility to define your own `Blade` template within th
 
 ## Automatic HTTP filtering and sorting
 
-Add the `Filterable` trait to your model. Map filter keys to classes with `FilterableBy` and list sort keys
-with `SortableBy`.
+`Post::filters()` applies the `filter` and `sort` parameters from the current request. For example,
+`/posts?filter[title]=laravel&sort=-created_at` returns posts with `laravel` in the title, newest first.
+
+Add the `Filterable` trait to the model, then declare which columns the request can filter or sort.
 
 ```php
 namespace App\Models;
@@ -263,79 +265,75 @@ use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 
 #[FilterableBy(['id' => Where::class, 'title' => Like::class])]
-#[SortableBy(['id', 'title', 'rating', 'created_at'])]
+#[SortableBy(['id', 'title', 'created_at'])]
 class Post extends Model
 {
     use Filterable;
 }
 ```
 
-Call `filters()` to apply the `filter` and `sort` parameters from the current request.
+Call `filters()` when building the query for your screen.
 
 ```php
-Post::filters()->paginate();
+$posts = Post::filters()->paginate();
 ```
 
 ### Filtering
 
-With the model above, `?filter[id]=42` selects a post by ID and `?filter[title]=laravel` searches its title.
-Add a column to `FilterableBy` with a filter class from `Orchid\Filters\Types` to use another condition.
+`FilterableBy` maps each column to a filter class. The built-in filters are in `Orchid\Filters\Types`.
+Use `Where` for an exact match and `Like` to search within text. In the example above, `?filter[id]=42` selects post 42.
 
-| Filter class | Example URL query |
-| --- | --- |
-| `Where` | `?filter[id]=42` |
-| `Like` | `?filter[title]=laravel` |
-| `WhereIn` | `?filter[user_id]=1,2,3` |
-| `WhereMaxMin` | `?filter[rating][min]=1&filter[rating][max]=5` |
-| `WhereBetween` | `?filter[price][]=10&filter[price][]=20` |
-| `WhereDate` | `?filter[publish_at]=2026-01-15` |
-| `WhereDateStartEnd` | `?filter[created_at][start]=2026-01-01&filter[created_at][end]=2026-01-31` |
-| `Ilike` | `?filter[title]=laravel` |
+Use `WhereIn` to match a list of values. Send a comma-separated list or an array.
 
-`WhereIn` accepts comma-separated values or an array. `Ilike` uses PostgreSQL's `ILIKE` operator.
+```text
+?filter[user_id]=1,2,3
+?filter[user_id][]=1&filter[user_id][]=2
+```
 
-To filter by a related field, use a custom `Filter` with Eloquent's `whereHas()`.
+Use `WhereBetween` for a range, as in `?filter[price][]=10&filter[price][]=20`. Use `WhereMaxMin` to pass either
+bound by name, as in `?filter[price][min]=10`.
+
+`WhereDate` matches a date. `WhereDateStartEnd` accepts `start` and `end` values such as `?filter[created_at][start]=2026-01-01`.
+On PostgreSQL, `Ilike` searches with the `ILIKE` operator.
+
+For a column on a related model, use a custom `Filter` that calls Eloquent's `whereHas()`.
 
 ### Sorting
 
-Use `?sort=created_at` for ascending order or `?sort=-created_at` for descending order.
+Use `?sort=created_at` for ascending order. Prefix the column with `-` for descending order.
 
-Use `sort[]` to sort by several keys. Entries match if their values are identical after stripping the leading `-`.
-A repeated key keeps its first position and uses its last direction.
-For example, `?sort[]=-rating&sort[]=id&sort[]=rating` sorts by `rating ASC, id ASC`.
+For several columns, list them in `sort[]`. If the same key appears again, ignoring the leading `-`,
+the first occurrence sets its position and the last sets its direction. For example, `?sort[]=-title&sort[]=id&sort[]=title`
+sorts by title ascending, then by ID.
 
-Use `TD::make('created_at')->sort()` to make a [table header sortable](/en/docs/table/#sorting).
-
-#### Default sorting
-
-Use `defaultSort()` to set the order when the query has none.
+Use `defaultSort()` to set a fallback order.
 
 ```php
-Post::filters()->defaultSort('created_at', 'desc')->paginate();
+$posts = Post::filters()->defaultSort('created_at', 'desc')->paginate();
 ```
 
-#### Sort by a JSON value
+#### Sorting JSON values
 
-To sort by values within a JSON column, add the column to `SortableBy`.
+Add the JSON column to `SortableBy`.
 
 ```php
 #[SortableBy(['metadata'])]
 ```
 
-Use dots for the path in the URL. For example, `?sort=metadata.rank` sorts by rank, and
-`?sort=-metadata.scores.0` sorts by the first score in descending order.
+Use dots for the path in the URL. `?sort=metadata.rank` sorts by rank, and `?sort=-metadata.scores.0`
+sorts by the first score in descending order.
 
 #### Custom sorting
 
-Map a sort key to a class that implements `Orchid\Filters\Sort`. For example, on a `User` model with
-a `profile()` relationship, declare a sorter for `profile.city`.
+To customize the query for a sort key, map it to a class that implements `Orchid\Filters\Sort`.
+To sort users by their `profile()` relation, add this attribute to the `User` model. This example uses
+[Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins).
 
 ```php
 #[SortableBy(['profile.city' => ProfileCitySort::class])]
 ```
 
-Install [Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins) for this example.
-Orchid resolves the sorter from Laravel's container and passes the query, the declared key, and `asc` or `desc`.
+The sorter receives the Eloquent query, the key from `SortableBy`, and `asc` or `desc`.
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -351,12 +349,10 @@ final class ProfileCitySort implements Sort
 }
 ```
 
-With `User::filters()->paginate()`, `?sort=-profile.city` sorts users by city in descending order.
+Call `User::filters()->paginate()` and pass `?sort=-profile.city` to sort by city in descending order.
 Use `orderByLeftPowerJoins()` to include users without a profile.
 
 ## Attribute inheritance
 
-A model inherits each attribute from the nearest parent that declares it. Declare a new list to replace
-the inherited list, or pass `[]` to disable it.
-
-See the [15.x upgrade guide](/en/docs/upgrade) to migrate existing models.
+A child model inherits `FilterableBy` and `SortableBy` independently. Declare an attribute on the child to
+replace its inherited list. Pass `[]` to disable it.

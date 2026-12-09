@@ -130,8 +130,10 @@ public function layout(): array
 
 ## Автоматическая HTTP фильтрация и сортировка
 
-Подключите к модели трейт `Filterable`. В `FilterableBy` сопоставьте ключи фильтров с классами,
-а в `SortableBy` перечислите ключи сортировки.
+Метод `Post::filters()` применяет параметры `filter` и `sort` из текущего запроса. Например,
+`/posts?filter[title]=laravel&sort=-created_at` ищет записи с `laravel` в заголовке и выводит новые первыми.
+
+Подключите трейт `Filterable` к модели и укажите колонки, по которым можно фильтровать и сортировать записи.
 
 ```php
 namespace App\Models;
@@ -144,80 +146,77 @@ use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 
 #[FilterableBy(['id' => Where::class, 'title' => Like::class])]
-#[SortableBy(['id', 'title', 'rating', 'created_at'])]
+#[SortableBy(['id', 'title', 'created_at'])]
 class Post extends Model
 {
     use Filterable;
 }
 ```
 
-Вызовите `filters()`, чтобы применить параметры `filter` и `sort` из текущего запроса.
+Вызовите `filters()` в запросе экрана.
 
 ```php
-Post::filters()->paginate();
+$posts = Post::filters()->paginate();
 ```
 
 ### Фильтрация
 
-В этом примере `?filter[id]=42` выбирает запись по ID, а `?filter[title]=laravel` ищет по заголовку.
-Чтобы добавить условие для другой колонки, укажите её в `FilterableBy` с классом из `Orchid\Filters\Types`.
+В `FilterableBy` каждой колонке соответствует класс фильтра. Встроенные фильтры находятся в `Orchid\Filters\Types`.
+Используйте `Where` для точного совпадения, а `Like` для поиска по части текста. В примере выше `?filter[id]=42`
+выбирает запись с ID 42.
 
-| Класс фильтра | Пример запроса |
-| --- | --- |
-| `Where` | `?filter[id]=42` |
-| `Like` | `?filter[title]=laravel` |
-| `WhereIn` | `?filter[user_id]=1,2,3` |
-| `WhereMaxMin` | `?filter[rating][min]=1&filter[rating][max]=5` |
-| `WhereBetween` | `?filter[price][]=10&filter[price][]=20` |
-| `WhereDate` | `?filter[publish_at]=2026-01-15` |
-| `WhereDateStartEnd` | `?filter[created_at][start]=2026-01-01&filter[created_at][end]=2026-01-31` |
-| `Ilike` | `?filter[title]=laravel` |
+Чтобы выбрать записи с любым из нескольких значений, используйте `WhereIn`. Значения можно передать списком
+через запятую или массивом.
 
-`WhereIn` принимает значения через запятую или массив. `Ilike` использует оператор PostgreSQL `ILIKE`.
+```text
+?filter[user_id]=1,2,3
+?filter[user_id][]=1&filter[user_id][]=2
+```
 
-Для фильтрации по полю связанной модели используйте свой `Filter` с методом Eloquent `whereHas()`.
+Передайте две границы в `WhereBetween`, например `?filter[price][]=10&filter[price][]=20`. Чтобы задать любую
+из границ по имени, используйте `WhereMaxMin`, например `?filter[price][min]=10`.
+
+`WhereDate` выбирает записи за указанную дату. `WhereDateStartEnd` принимает `start` и `end`, например
+`?filter[created_at][start]=2026-01-01`. Для поиска через оператор PostgreSQL `ILIKE` используйте `Ilike`.
+
+Для фильтрации по колонке связанной модели используйте свой `Filter` с вызовом `whereHas()`.
 
 ### Сортировка
 
-Параметр `?sort=created_at` сортирует по возрастанию, а `?sort=-created_at` по убыванию.
+Параметр `?sort=created_at` задаёт порядок по возрастанию. Для убывания добавьте `-` перед именем колонки.
 
-Для сортировки по нескольким ключам используйте `sort[]`. Ключи совпадают, если значения в URL одинаковы
-без начального `-`.
-При повторе ключ сохраняет первую позицию и получает последнее направление.
-Например, `?sort[]=-rating&sort[]=id&sort[]=rating` даёт порядок `rating ASC, id ASC`.
+Для сортировки по нескольким колонкам перечислите их в `sort[]`. Orchid сравнивает ключи без начального `-`.
+Первое появление ключа задаёт его позицию, последнее задаёт направление.
+Например, `?sort[]=-title&sort[]=id&sort[]=title` сортирует по заголовку по возрастанию, затем по ID.
 
-Вызовите `TD::make('created_at')->sort()`, чтобы включить [сортировку в заголовке таблицы](/ru/docs/table/#sortirovka).
-
-#### Сортировка по умолчанию
-
-Метод `defaultSort()` задаёт порядок, если в запросе к базе ещё нет сортировки.
+Вызовите `defaultSort()`, чтобы задать сортировку по умолчанию.
 
 ```php
-Post::filters()->defaultSort('created_at', 'desc')->paginate();
+$posts = Post::filters()->defaultSort('created_at', 'desc')->paginate();
 ```
 
-#### Сортировка по значению в JSON
+#### Сортировка по значениям JSON
 
-Чтобы сортировать по значениям внутри JSON-колонки, добавьте колонку в `SortableBy`.
+Добавьте JSON-колонку в `SortableBy`.
 
 ```php
 #[SortableBy(['metadata'])]
 ```
 
-Укажите путь в URL через точки. Например, `?sort=metadata.rank` сортирует по рангу,
-а `?sort=-metadata.scores.0` сортирует по первому значению массива `scores` в порядке убывания.
+В URL укажите путь через точки. Параметр `?sort=metadata.rank` сортирует по рангу, а
+`?sort=-metadata.scores.0` по первому значению массива `scores` в порядке убывания.
 
 #### Пользовательская сортировка
 
-Сопоставьте ключ сортировки с классом, который реализует `Orchid\Filters\Sort`. Например, в модели `User`
-со связью `profile()` укажите обработчик для `profile.city`.
+Чтобы настроить запрос для ключа сортировки, укажите класс, реализующий `Orchid\Filters\Sort`.
+Чтобы сортировать пользователей по связи `profile()`, добавьте этот атрибут к модели `User`. В примере используется
+[Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins).
 
 ```php
 #[SortableBy(['profile.city' => ProfileCitySort::class])]
 ```
 
-Для этого примера установите [Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins).
-Orchid создаёт обработчик через контейнер Laravel и передаёт ему запрос, ключ из объявления и направление `asc` или `desc`.
+Обработчик получает запрос Eloquent, ключ из `SortableBy` и направление `asc` или `desc`.
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -233,12 +232,10 @@ final class ProfileCitySort implements Sort
 }
 ```
 
-При вызове `User::filters()->paginate()` параметр `?sort=-profile.city` сортирует пользователей по городу в порядке
-убывания. Чтобы сохранить в списке пользователей без профиля, вызовите `orderByLeftPowerJoins()`.
+Вызовите `User::filters()->paginate()` и передайте `?sort=-profile.city`, чтобы отсортировать пользователей по
+городу в порядке убывания. Чтобы включить пользователей без профиля, вызовите `orderByLeftPowerJoins()`.
 
 ## Наследование атрибутов
 
-Модель наследует каждый атрибут от ближайшего родителя, который его объявляет. Объявите новый список, чтобы заменить
-унаследованный, или передайте `[]`, чтобы отключить его.
-
-Перенос существующих моделей описан в [руководстве по переходу на 15.x](/ru/docs/upgrade).
+Дочерняя модель наследует `FilterableBy` и `SortableBy` независимо. Объявите атрибут в дочерней модели,
+чтобы заменить соответствующий список. Передайте `[]`, чтобы его отключить.
