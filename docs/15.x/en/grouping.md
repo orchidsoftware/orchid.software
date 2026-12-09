@@ -69,115 +69,71 @@ devices.
 
 ## Manual ordering
 
-Use `HasManualOrder` to store each record's position in a database column. Use `Layout::sortable()` to let users
-change those positions by dragging items in a list.
+Use `Layout::sortable()` to let users reorder records. Orchid saves each record's position in the `order` column.
 
-### Preparing the Database
-
-To start using the sorting functionality, you need to prepare the database. To do this, create a migration that adds a
-simple integer column to the table you plan to work with. Here's an example migration:
+Add an integer `order` column to the table.
 
 ```php
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\Schema;
 
-class AddOrderColumnToTable extends Migration
-{
-   /**
-    * Run the migrations.
-    *
-    * @return void
-    */
-   public function up()
-   {
-       Schema::table('table_name', function (Blueprint $table) {
-           $table->integer('order')->default(1);
-       });
-   }
-
-   // ...
-}
+Schema::table('ideas', function (Blueprint $table): void {
+    $table->unsignedInteger('order')->default(0);
+});
 ```
 
-Replace `table_name` with the name of the table to which you want to add the column. You can also choose any other name
-for the column by replacing `'order'` with the preferred name.
-
-> Don't forget to run the migration using the `php artisan migrate` command to add the new column to the database.
-
-### Preparing the Eloquent Model
-
-After setting up the database and migrations, add the `HasManualOrder` trait to your model:
+Add the `HasManualOrder` trait to the model.
 
 ```php
+namespace App\Models;
+
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Platform\Concerns\HasManualOrder;
 
 class Idea extends Model
 {
     use HasManualOrder;
-
-    //...
 }
 ```
 
-If the column name is different from `order`, you can add a `getSortColumnName()` method to your model to explicitly
-specify the column name:
+Load the records with `sorted()` and pass the same query key to `Layout::sortable()`.
 
 ```php
-use Illuminate\Database\Eloquent\Model;
-use Orchid\Platform\Concerns\HasManualOrder;
+namespace App\Orchid\Screens;
 
-class Idea extends Model
+use App\Models\Idea;
+use Orchid\Screen\Screen;
+use Orchid\Screen\Sight;
+use Orchid\Support\Facades\Layout;
+
+class IdeaOrderScreen extends Screen
 {
-    use HasManualOrder;
-
-    //...
-
-    /**
-     * Get the column name for sorting.
-     *
-     * @return string
-     */
-    public function getSortColumnName(): string
+    public function query(): array
     {
-        return 'sort';
+        return [
+            'ideas' => Idea::sorted()->get(),
+        ];
+    }
+
+    public function layout(): array
+    {
+        return [
+            Layout::sortable('ideas', [Sight::make('title')]),
+        ];
     }
 }
 ```
 
-### Usage in a Screen
+To move an item, drag its handle or focus the handle and press the up or down arrow key.
 
-Now we have a prepared model with sorting functionality. Let's create a graphical interface for drag and drop sorting.
-In the `query()` method of your screen, specify the list of models that will be displayed for sorting:
+### Use a different column
 
-```php
-use App\Models\Idea;
-use Orchid\Screen\Repository;
-
-public function query(): array
-{
-   return [
-       'models' => Idea::sorted()->get(),
-   ];
-}
-```
-
-The `sorted()` scope uses ascending position order. Pass `'desc'` to reverse it.
-
-In the `layout()` method of your screen, add the graphical interface using the `Layout::sortable()` layer:
+If you store positions in another column, return its name from the model's `getSortColumnName()` method.
 
 ```php
-use Orchid\Support\Facades\Layout;
-use Orchid\Screen\Sight;
-
-public function layout(): iterable
+public function getSortColumnName(): string
 {
-   return [
-       Layout::sortable('models', [
-           Sight::make('title'),
-       ]),
-   ];
+    return 'position';
 }
 ```
 
@@ -404,8 +360,3 @@ public function layout(): array
     ];
 }
 ```
-
-## Keyboard sorting
-
-Sortable lists also support keyboard reordering. Use the provided drag handle and its keyboard instructions.
-Preserve handle focus and the built-in announcements when overriding the list view.

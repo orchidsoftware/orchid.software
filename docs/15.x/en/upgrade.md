@@ -122,8 +122,8 @@ A child overriding an Orchid scope must keep `#[Scope]` and call the correspondi
 
 ## Manual ordering
 
-Replace the `Orchid\Platform\Concerns\Sortable` import with `Orchid\Platform\Concerns\HasManualOrder` and update
-the model's trait declaration to `use HasManualOrder;`. See [manual ordering](/en/docs/grouping).
+Replace the `Orchid\Platform\Concerns\Sortable` import with `Orchid\Platform\Concerns\HasManualOrder`.
+In the model, replace `use Sortable;` with `use HasManualOrder;`. See [manual ordering](/en/docs/grouping#manual-ordering).
 
 ## Model casts and permission values
 

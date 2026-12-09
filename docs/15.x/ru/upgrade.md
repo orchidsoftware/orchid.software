@@ -122,8 +122,8 @@ protected function published(Builder $query): void
 
 ## Ручной порядок
 
-Замените импорт `Orchid\Platform\Concerns\Sortable` на `Orchid\Platform\Concerns\HasManualOrder` и укажите в модели
-`use HasManualOrder;`. См. [ручной порядок](/ru/docs/grouping).
+Замените импорт `Orchid\Platform\Concerns\Sortable` на `Orchid\Platform\Concerns\HasManualOrder`.
+В модели замените `use Sortable;` на `use HasManualOrder;`. См. [ручной порядок](/ru/docs/grouping#rucnoi-poriadok).
 
 ## Преобразования моделей и значения прав
 

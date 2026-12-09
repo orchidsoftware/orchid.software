@@ -197,120 +197,71 @@ public function layout(): array
 
 ## Ручной порядок
 
-Трейт `HasManualOrder` связывает позицию записи с колонкой базы данных. Макет `Layout::sortable()` позволяет
-пользователям менять позиции, перетаскивая элементы списка.
+Используйте `Layout::sortable()`, чтобы менять порядок записей в списке. Orchid сохраняет позицию каждой записи
+в колонке `order`.
 
-### Подготовка базы данных
-
-Для начала использования функциональности сортировки, вам необходимо подготовить базу данных. Для этого создайте
-миграцию, которая добавит простую целочисленную колонку в таблицу, с которой вы планируете работать. Вот пример
-миграции:
+Добавьте в таблицу целочисленную колонку `order`.
 
 ```php
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\Schema;
 
-class AddOrderColumnToTable extends Migration
-{
-   /**
-    * Run the migrations.
-    *
-    * @return void
-    */
-   public function up()
-   {
-       Schema::table('table_name', function (Blueprint $table) {
-           $table->integer('order')->default(1);
-       });
-   }
-
-   // ...
-}
+Schema::table('ideas', function (Blueprint $table): void {
+    $table->unsignedInteger('order')->default(0);
+});
 ```
 
-Замените `table_name` на имя таблицы, к которой нужно добавить колонку. Также вы можете выбрать любое другое имя для
-колонки, заменив `'order'` на предпочитаемое.
-
-> Не забудьте выполнить миграцию с помощью команды `php artisan migrate`, чтобы добавить новую колонку в базу данных.
-
-### Подготовка Eloquent модели
-
-После настройки базы данных и миграций добавьте трейт `HasManualOrder` к вашей модели:
+Подключите трейт `HasManualOrder` в модели.
 
 ```php
+namespace App\Models;
+
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Platform\Concerns\HasManualOrder;
 
 class Idea extends Model
 {
     use HasManualOrder;
-
-    //...
 }
 ```
 
-Если имя колонки отличается от `order`, можно добавить метод `getSortColumnName()` в вашу модель, чтобы явно указать имя
-колонки:
+Загрузите записи через `sorted()` и передайте тот же ключ из `query()` в `Layout::sortable()`.
 
 ```php
-use Illuminate\Database\Eloquent\Model;
-use Orchid\Platform\Concerns\HasManualOrder;
+namespace App\Orchid\Screens;
 
-class Idea extends Model
+use App\Models\Idea;
+use Orchid\Screen\Screen;
+use Orchid\Screen\Sight;
+use Orchid\Support\Facades\Layout;
+
+class IdeaOrderScreen extends Screen
 {
-    use HasManualOrder;
-
-    //...
-
-    /**
-     * Get the column name for sorting.
-     *
-     * @return string
-     */
-    public function getSortColumnName(): string
+    public function query(): array
     {
-        return 'sort';
+        return [
+            'ideas' => Idea::sorted()->get(),
+        ];
+    }
+
+    public function layout(): array
+    {
+        return [
+            Layout::sortable('ideas', [Sight::make('title')]),
+        ];
     }
 }
 ```
 
-### Использование в экране
+Чтобы переместить запись, перетащите её за ручку или переведите фокус на ручку и нажмите стрелку вверх или вниз.
 
-Теперь у нас есть подготовленная модель с функцией сортировки. Давайте создадим графический интерфейс для drag&drop
-сортировки, в методе `query()` вашего экрана укажите список моделей, который будет отображаться для сортировки:
+### Другая колонка для позиции
 
-```php
-use App\Models\Idea;
-use Orchid\Screen\Repository;
-
-public function query(): array
-{
-   return [
-       'models' => Idea::sorted()->get(),
-   ];
-}
-```
-
-Scope `sorted()` сортирует записи по возрастанию позиции. Передайте `'desc'`, чтобы развернуть порядок.
-
-В методе `layout()` вашего экрана добавим графический интерфейс с использованием слоя `Layout::sortable()`:
+Если позиции хранятся в другой колонке, верните её имя из метода модели `getSortColumnName()`.
 
 ```php
-use Orchid\Support\Facades\Layout;
-use Orchid\Screen\Sight;
-
-public function layout(): iterable
+public function getSortColumnName(): string
 {
-   return [
-       Layout::sortable('models', [
-           Sight::make('title'),
-       ]),
-   ];
+    return 'position';
 }
 ```
-
-## Сортировка с клавиатуры
-
-`Layout::sortable()` поддерживает перестановку с клавиатуры. Используйте встроенную ручку и её подсказки управления.
-При изменении шаблона сохраняйте фокус ручки и встроенные сообщения о перемещении.
