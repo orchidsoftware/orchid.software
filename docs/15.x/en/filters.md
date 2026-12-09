@@ -431,16 +431,6 @@ $model->where('content->ru->name', 'like', 'dwqdwq');
 > **Note.** Filter accommodates the `cast` of the model. This works with `bool`,`datetime` and `string` (and their
 > aliases). To be able to filter for a number as substring (using `like` instead of exact match), make sure that it
 > casts as a `string`.
-
-How sorting will respond:
-
-```php
-http://example.com/demo?sort=content.ru.name
-$model->orderBy('content->ru->name', 'asc');
-
-http://example.com/demo?sort=-content.ru.name
-$model->orderBy('content->ru->name', 'desc');
-```
 -->
 
 > HTTP filters or sorting do not have separate display templates. You can see an example of this
@@ -489,6 +479,20 @@ http://example.com/demo?sort=-created_at
 $model->orderBy('created_at', 'desc');
 ```
 
+#### Sort by a nested JSON field
+
+List the JSON column in `SortableBy` and send the nested field as a dot-separated path.
+
+```php
+#[SortableBy(['metadata'])]
+```
+
+`?sort=metadata.rank` sorts ascending. `?sort=-metadata.rank` sorts descending. Orchid passes
+`metadata->rank` to Laravel's query builder. The database determines how it compares the extracted values.
+PostgreSQL compares the extracted values as text. Use a custom `Sort` for numeric ordering.
+
+A wildcard allows table columns. Use the explicit list above to sort by paths inside a JSON column.
+
 #### Sort by visible columns
 
 Use a wildcard to accept columns from the model's table.
@@ -498,7 +502,7 @@ Use a wildcard to accept columns from the model's table.
 ```
 
 Orchid excludes hidden attributes and the fields in `except`. A non-empty visible list limits the columns further.
-In PostgreSQL, a `json` column needs a custom sorter when you use a wildcard.
+Sorting an entire PostgreSQL `json` column in wildcard mode requires a custom sorter.
 
 #### Customize the order for a field
 
