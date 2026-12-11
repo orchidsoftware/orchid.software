@@ -357,8 +357,8 @@ TD::make('metadata->locale', 'Locale')
 
 ### Custom sorting
 
-Map a sort key to an invokable class. Orchid resolves the class through Laravel's service container
-and passes the Eloquent query, the key and the direction (`asc` or `desc`) to `__invoke()`.
+Map a sort key to a class with an `__invoke()` method. Orchid resolves the class through Laravel's
+service container and calls the method with the Eloquent query, the key and the direction (`asc` or `desc`).
 
 ```php
 #[SortableBy(['title' => TitleSort::class])]
