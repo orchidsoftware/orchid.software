@@ -310,6 +310,29 @@ Use `defaultSort()` to set a fallback order.
 $posts = Post::filters()->defaultSort('created_at', 'desc')->paginate();
 ```
 
+### Filters and sorts for a single query
+
+Use the `filterableBy` and `sortableBy` arguments to limit which columns a screen accepts.
+For example, `withCount('posts')` adds `posts_count` to this query. You can allow sorting by that
+column here without exposing it on other screens.
+
+```php
+$users = User::query()
+    ->withCount('posts')
+    ->filters(
+        filterableBy: ['name' => Like::class],
+        sortableBy: ['name', 'posts_count'],
+    )
+    ->paginate();
+```
+
+Use `?filter[name]=Alex&sort=-posts_count` to find users whose names contain Alex, starting with
+those who have the most posts.
+
+Each argument replaces the corresponding model list for this query. Omit an argument to keep
+the model's list, or pass `[]` to disable it. For example, `filters(sortableBy: ['posts_count'])`
+keeps the model's filters and allows sorting only by post count.
+
 ### Related columns
 
 Use a dot to refer to a column on a related model. For example, if `User` has a `profile()` relation, add these
