@@ -84,7 +84,7 @@ class Post extends Model
 
 Замените `$allowedFilters` атрибутом `FilterableBy`, а `$allowedSorts` атрибутом `SortableBy`. Если модель уже
 использует `AllowedFilters` или `AllowedSorts`, измените импорты и названия атрибутов. Оба атрибута находятся
-в `Orchid\Filters`.
+в `Orchid\Filters\Attributes`.
 
 Обновите дочерние модели, которые переопределяют эти списки.
 См. [фильтрацию и сортировку](/ru/docs/filters/#avtomaticeskaia-http-filtraciia-i-sortirovka).

@@ -258,9 +258,9 @@ Add the `Filterable` trait to the model, then declare which columns the request 
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
-use Orchid\Filters\FilterableBy;
-use Orchid\Filters\SortableBy;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 

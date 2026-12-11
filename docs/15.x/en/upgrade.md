@@ -83,7 +83,8 @@ method calls. See [presenters](/en/docs/presenters) and the updated [search cont
 ## URL filters and sort columns
 
 Replace `$allowedFilters` with the `FilterableBy` attribute and `$allowedSorts` with `SortableBy`. If you already
-use `AllowedFilters` or `AllowedSorts`, rename the imports and attributes. Both new attributes are in `Orchid\Filters`.
+use `AllowedFilters` or `AllowedSorts`, rename the imports and attributes.
+Both attributes are in `Orchid\Filters\Attributes`.
 
 Update child models that override either list.
 See [HTTP filtering and sorting](/en/docs/filters/#automatic-http-filtering-and-sorting).
