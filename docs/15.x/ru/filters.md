@@ -1,34 +1,32 @@
 ---
 title: Фильтры
-description: Фильтры служат для упрощения поиска записей с использованием типичного фильтра.
+description: Фильтры помогают пользователю быстрее находить нужные записи.
 ---
 
-Фильтры служат для упрощения поиска записей с использованием типичного фильтра. Например, если вы хотите отфильтровать
-каталог продуктов по атрибутам, брендам и т.п. Выборка значений основана на параметрах Http запросов.
-
-> Это не является готовым решением или универсальным средством, вы должны расширить структуру для своих конкретных
-> приложений.
+Фильтры помогают пользователю быстрее находить нужные записи. Например, в каталоге
+можно отобрать товары по бренду и цене. Значения для фильтрации берутся из параметров HTTP-запроса.
 
 ## Классический фильтр
 
-Для создания сложных запросов, вы можете использовать фильтры Eloquent, которые позволяют вам полностью управлять собой.
-Существует команда для создания нового фильтра:
+Для сложных условий вы можете создать собственный фильтр Eloquent. Например, добавим поиск
+публикаций по заголовку. Для создания фильтра выполните команду.
 
-```php
+```shell
 php artisan orchid:filter QueryFilter
 ```
 
-Это создаст класс фильтра в папке `app/Http/Filters`. Пример фильтра:
+Это создаст класс фильтра в папке `app/Orchid/Filters`. Пример фильтра:
 
 ```php
-namespace App\Http\Filters;
+namespace App\Orchid\Filters;
 
-use Orchid\Filters\Filter;
 use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Filter;
+use Orchid\Screen\Field;
+use Orchid\Screen\Fields\Input;
 
 class QueryFilter extends Filter
 {
-
     /**
      * @var array
      */
@@ -41,20 +39,20 @@ class QueryFilter extends Filter
      */
     public function run(Builder $builder): Builder
     {
-        return $builder->where('demo', $this->request->input('query'));
+        return $builder->whereLike('title', '%'.$this->request->input('query').'%');
     }
 
     /**
      * @return Field[]
      */
-    public function display() : array
+    public function display(): array
     {
         return [
-            Input::make('email')
+            Input::make('query')
                 ->type('text')
-                ->value($this->request->input('email'))
+                ->value($this->request->input('query'))
                 ->placeholder('Search...')
-                ->title('Search')
+                ->title('Search'),
         ];
     }
 }
@@ -65,13 +63,14 @@ class QueryFilter extends Filter
 
 > **Примечание.** Вы можете использовать одни и те же фильтры для разных моделей.
 
-Для использования фильтров требуется подключить трейт `Orchid\Filter\Filterable` в вашу модель и передавать в функцию
+Для использования фильтров требуется подключить трейт `Orchid\Filters\Filterable` в вашу модель и передавать в функцию
 `filters` массив классов:
 
 ```php
-use App\Model;
+use App\Models\Post;
+use App\Orchid\Filters\QueryFilter;
 
-Model::filters([Filter::class])->simplePaginate();
+Post::filters([QueryFilter::class])->simplePaginate();
 ```
 
 ## Selection
@@ -79,7 +78,7 @@ Model::filters([Filter::class])->simplePaginate();
 Когда вам нужно отобразить фильтры и применить их к модели, их удобнее сгруппировать, создав отдельный слой «Selection».
 Для создания нового слоя выполните команду:
 
-```php
+```shell
 php artisan orchid:selection MySelection
 ```
 
@@ -89,21 +88,20 @@ php artisan orchid:selection MySelection
 ```php
 namespace App\Orchid\Layouts;
 
-use Orchid\Filters\Filter;
 use App\Orchid\Filters\CreatedFilter;
-use App\Orchid\Filters\SearchFilter;
+use App\Orchid\Filters\QueryFilter;
 use Orchid\Screen\Layouts\Selection;
 
 class MySelection extends Selection
 {
     /**
-     * @return Filter[]
+     * @return class-string<\Orchid\Filters\Filter>[]
      */
     public function filters(): array
     {
         return [
-          SearchFilter::class,
-          CreatedFilter::class
+            QueryFilter::class,
+            CreatedFilter::class,
         ];
     }
 }
@@ -112,13 +110,13 @@ class MySelection extends Selection
 После этого мы можем применить его к модели:
 
 ```php
-Model::filters(MySelection::class)->simplePaginate();
+Post::filters(MySelection::class)->simplePaginate();
 ```
 
 Поскольку это слой, его также можно использовать для отображения полей на экране:
 
 ```php
-use Orchid\Support\Facades\Layout;
+use App\Orchid\Layouts\MySelection;
 
 public function layout(): array
 {
@@ -130,10 +128,9 @@ public function layout(): array
 
 ## Автоматическая HTTP фильтрация и сортировка
 
-Метод `Post::filters()` применяет параметры `filter` и `sort` из текущего запроса. Например,
-`/posts?filter[title]=laravel&sort=-created_at` ищет записи с `laravel` в заголовке и выводит новые первыми.
-
-Подключите трейт `Filterable` к модели и укажите колонки, по которым можно фильтровать и сортировать записи.
+Чтобы модель реагировала на параметры HTTP-запроса, добавьте трейт `Filterable` и укажите доступные колонки.
+В атрибуте `FilterableBy` для каждой колонки задайте класс фильтра, а в `SortableBy` перечислите колонки,
+по которым можно сортировать записи.
 
 ```php
 namespace App\Models;
@@ -144,53 +141,91 @@ use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
+use Orchid\Filters\Types\WhereDate;
+use Orchid\Filters\Types\WhereDateBetween;
+use Orchid\Filters\Types\WhereIn;
+use Orchid\Filters\Types\WhereMinMax;
 
-#[FilterableBy(['id' => Where::class, 'title' => Like::class])]
-#[SortableBy(['id', 'title', 'created_at'])]
+#[FilterableBy([
+    'id'            => Where::class,
+    'user_id'       => WhereIn::class,
+    'rating'        => WhereMinMax::class,
+    'content'       => Like::class,
+    'publish_at'    => WhereDate::class,
+    'created_at'    => WhereDateBetween::class,
+    'deleted_at'    => WhereDateBetween::class,
+])]
+#[SortableBy([
+    'id',
+    'user_id',
+    'rating',
+    'content',
+    'publish_at',
+    'created_at',
+    'deleted_at',
+])]
 class Post extends Model
 {
     use Filterable;
 }
 ```
 
-Вызовите `filters()` в запросе экрана.
+Теперь вызовите метод `filters()` при построении запроса.
 
 ```php
-$posts = Post::filters()->paginate();
+Post::filters()->defaultSort('id')->paginate();
 ```
 
-### Фильтрация
-
-В `FilterableBy` каждой колонке соответствует класс фильтра. Встроенные фильтры находятся в `Orchid\Filters\Types`.
-Используйте `Where` для точного совпадения, а `Like` для поиска по части текста. В примере выше `?filter[id]=42`
-выбирает запись с ID 42.
-
-Чтобы выбрать записи с любым из нескольких значений, используйте `WhereIn`. Значения можно передать списком
-через запятую или массивом.
-
-```text
-?filter[user_id]=1,2,3
-?filter[user_id][]=1&filter[user_id][]=2
-```
-
-Передайте две границы в `WhereBetween`, например `?filter[price][]=10&filter[price][]=20`. Чтобы задать любую
-из границ по имени, используйте `WhereMinMax`, например `?filter[price][min]=10`.
-
-`WhereDate` выбирает записи за указанную дату. `WhereDateBetween` принимает `start` и `end`, например
-`?filter[created_at][start]=2026-01-01`. Для поиска через оператор PostgreSQL `ILIKE` используйте `ILike`.
-
-### Сортировка
-
-Параметр `?sort=created_at` задаёт порядок по возрастанию. Для убывания добавьте `-` перед именем колонки.
-
-Для сортировки по нескольким колонкам перечислите их в `sort[]`. Orchid сравнивает ключи без начального `-`.
-Первое появление ключа задаёт его позицию, последнее задаёт направление.
-Например, `?sort[]=-title&sort[]=id&sort[]=title` сортирует по заголовку по возрастанию, затем по ID.
-
-Вызовите `defaultSort()`, чтобы задать сортировку по умолчанию.
+Посмотрим, как параметры из адресной строки влияют на запрос к базе данных.
+Если пользователь помнит лишь часть текста, ему достаточно ввести её в поле поиска.
 
 ```php
-$posts = Post::filters()->defaultSort('created_at', 'desc')->paginate();
+// ?filter[content]=Laravel
+$model->whereLike('content', '%Laravel%');
+
+// ?filter[user_id]=1,2,3
+$model->whereIn('user_id', [1, 2, 3]);
+```
+
+Фильтр `WhereIn` также принимает массив, например `?filter[user_id][]=1&filter[user_id][]=2`.
+Для точного совпадения используйте `Where`, а для поиска без учёта регистра в PostgreSQL — `ILike`.
+
+А если мы хотим найти публикации с рейтингом не ниже четырёх, созданные с начала года?
+У `WhereMinMax` и `WhereDateBetween` можно указать обе границы или любую из них.
+
+```php
+// ?filter[rating][min]=4&filter[created_at][start]=2026-01-01
+$model->where('rating', '>=', 4)
+    ->whereDate('created_at', '>=', '2026-01-01');
+```
+
+Для верхней границы укажите `max` или `end` соответственно. Для диапазона с двумя границами
+подойдёт и `WhereBetween`. Например, для `'price' => WhereBetween::class` передайте
+`?filter[price][]=10&filter[price][]=20`. Для поиска за конкретную дату используйте `WhereDate`.
+Все эти классы находятся в `Orchid\Filters\Types`.
+
+Посмотрим, как работает сортировка. Знак `-` перед именем колонки меняет направление на убывающее.
+
+```php
+// http://example.com/demo?sort=content
+$model->orderBy('content', 'asc');
+
+// http://example.com/demo?sort=-content
+$model->orderBy('content', 'desc');
+```
+
+Чтобы отсортировать записи по нескольким колонкам, передайте `?sort[]=-rating&sort[]=id`.
+Первыми будут записи с наибольшим рейтингом, а при одинаковом рейтинге — с меньшим ID.
+Если колонка повторяется, первое упоминание задаёт её место, а последнее — направление.
+Если порядок ещё не задан, сработает `defaultSort('id')`.
+
+Такую сортировку удобно использовать в таблицах. Чтобы сделать заголовок колонки активным
+и добавить поле поиска, вызовите `sort()` и `filter()`.
+
+```php
+use Orchid\Screen\TD;
+
+TD::make('content')->sort()->filter();
 ```
 
 ### Фильтры и сортировки для одного запроса
@@ -256,8 +291,8 @@ $posts = Post::filters(httpFilter: $filter)->get();
 
 Сортировка поддерживает прямые связи `HasOne` и неполиморфные связи `BelongsTo`. Если у пользователя
 несколько профилей, определите `profile()` через `latestOfMany()`, чтобы фильтр, сортировка и таблица
-использовали последний профиль. Чтобы отсортировать пользователей по количеству их записей,
-укажите [свой обработчик](/ru/docs/filters/#polzovatelskaia-sortirovka).
+использовали последний профиль. Для сортировки по количеству публикаций
+используйте `withCount('posts')`, как в примере выше.
 
 ### Значения JSON
 
@@ -286,7 +321,7 @@ TD::make('metadata->locale', 'Локаль')
 
 ### Пользовательская сортировка
 
-Укажите для ключа сортировки класс с методом `__invoke()`. Orchid создаёт обработчик через контейнер Laravel
+Допустим, избранные публикации должны оставаться в начале списка при любом порядке заголовков.\nУкажите для ключа сортировки класс с методом `__invoke()`. Orchid создаёт обработчик через контейнер Laravel
 и передаёт в метод запрос Eloquent, ключ и направление сортировки (`asc` или `desc`).
 
 ```php
@@ -312,5 +347,11 @@ final class TitleSort
 
 ## Наследование атрибутов
 
-Дочерняя модель наследует `FilterableBy` и `SortableBy` независимо. Объявите атрибут в дочерней модели,
-чтобы заменить соответствующий список. Передайте `[]`, чтобы его отключить.
+Объявляйте `FilterableBy` и `SortableBy` над классом модели. Каждый список независимо наследуется от ближайшего
+родителя с соответствующим атрибутом. Объявление в дочерней модели заменяет весь список.
+`#[FilterableBy([])]` или `#[SortableBy([])]` явно отключает унаследованный список.
+Если объявления нет во всей иерархии, список пуст. Автоматического объединения нет.
+
+Свойства `$allowedFilters` и `$allowedSorts` больше не читаются. Перенесите и переопределения в дочерних моделях,
+иначе начнут действовать атрибуты родителя. См. [руководство по переходу на 15.x](/ru/docs/upgrade).
+Списки URL-параметров не заменяют авторизацию и ограничения доступа к данным клиента.

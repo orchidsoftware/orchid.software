@@ -82,12 +82,28 @@ class Post extends Model
 
 ## URL-фильтры и сортировка
 
-Замените `$allowedFilters` атрибутом `FilterableBy`, а `$allowedSorts` атрибутом `SortableBy`. Если модель уже
-использует `AllowedFilters` или `AllowedSorts`, измените импорты и названия атрибутов. Оба атрибута находятся
-в `Orchid\Filters\Attributes`.
+Замените `$allowedFilters` и `$allowedSorts` атрибутами класса:
 
-Обновите дочерние модели, которые переопределяют эти списки.
-См. [фильтрацию и сортировку](/ru/docs/filters/#avtomaticeskaia-http-filtraciia-i-sortirovka).
+```php
+use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
+use Orchid\Filters\Filterable;
+use Orchid\Filters\Types\Like;
+
+#[FilterableBy(['title' => Like::class])]
+#[SortableBy(['title', 'created_at'])]
+class Post extends Model
+{
+    use Filterable;
+}
+```
+
+Старые свойства больше не читаются. Перенесите переопределения дочерних моделей, иначе действует атрибут родителя.
+Списки наследуются независимо. Дочерний атрибут заменяет весь список, `[]` отключает его.
+Примеры и классы условий описаны в разделе [фильтрации](/ru/docs/filters).
+
+Если вы уже используете `AllowedFilters` или `AllowedSorts`, замените их на `FilterableBy` и `SortableBy`.
 
 Обновите импорты, объявления фильтров и родительский класс собственных фильтров колонок.
 

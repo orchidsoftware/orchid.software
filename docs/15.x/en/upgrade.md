@@ -82,12 +82,28 @@ method calls. See [presenters](/en/docs/presenters) and the updated [search cont
 
 ## URL filters and sort columns
 
-Replace `$allowedFilters` with the `FilterableBy` attribute and `$allowedSorts` with `SortableBy`. If you already
-use `AllowedFilters` or `AllowedSorts`, rename the imports and attributes.
-Both attributes are in `Orchid\Filters\Attributes`.
+Replace `$allowedFilters` and `$allowedSorts` with class attributes:
 
-Update child models that override either list.
-See [HTTP filtering and sorting](/en/docs/filters/#automatic-http-filtering-and-sorting).
+```php
+use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
+use Orchid\Filters\Filterable;
+use Orchid\Filters\Types\Like;
+
+#[FilterableBy(['title' => Like::class])]
+#[SortableBy(['title', 'created_at'])]
+class Post extends Model
+{
+    use Filterable;
+}
+```
+
+The old properties are no longer read. Migrate overrides on child models as well, or the parent's attribute applies.
+Each list inherits independently. A child attribute replaces the complete list, and `[]` disables it.
+See [URL filters](/en/docs/filters) for supported filter classes and examples.
+
+If you already use `AllowedFilters` or `AllowedSorts`, rename them to `FilterableBy` and `SortableBy`.
 
 Update imports, filter declarations and the parent class of custom column filters.
 
