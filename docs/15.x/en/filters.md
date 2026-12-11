@@ -357,25 +357,26 @@ TD::make('metadata->locale', 'Locale')
 
 ### Custom sorting
 
-Map a key to a class that implements `Orchid\Filters\Sort`. The sorter receives the Eloquent query,
-the declared key, and the direction (`asc` or `desc`).
+Map a sort key to an invokable class. Orchid resolves the class through Laravel's service container
+and passes the Eloquent query, the key and the direction (`asc` or `desc`) to `__invoke()`.
 
 ```php
 #[SortableBy(['title' => TitleSort::class])]
 ```
 
-For example, this sorter puts featured posts first when sorting by title.
+For example, `?sort=-title` lists featured posts first. Within each group, titles appear in descending order.
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Sort;
 
-final class TitleSort implements Sort
+final class TitleSort
 {
     /** @param 'asc'|'desc' $direction */
     public function __invoke(Builder $query, string $property, string $direction): void
     {
-        $query->orderByDesc('featured')->orderBy($property, $direction);
+        $query
+            ->orderByDesc('featured')
+            ->orderBy($property, $direction);
     }
 }
 ```

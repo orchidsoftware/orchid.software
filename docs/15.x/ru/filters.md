@@ -241,25 +241,26 @@ TD::make('metadata->locale', 'Локаль')
 
 ### Пользовательская сортировка
 
-Укажите для ключа класс, реализующий `Orchid\Filters\Sort`. Обработчик получает запрос Eloquent, объявленный
-ключ и направление сортировки (`asc` или `desc`).
+Укажите для ключа сортировки класс с методом `__invoke()`. Orchid создаёт обработчик через контейнер Laravel
+и передаёт в метод запрос Eloquent, ключ и направление сортировки (`asc` или `desc`).
 
 ```php
 #[SortableBy(['title' => TitleSort::class])]
 ```
 
-Например, при сортировке по заголовку этот обработчик выводит избранные записи первыми.
+Например, при `?sort=-title` избранные записи идут первыми. Внутри каждой группы заголовки идут по убыванию.
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Sort;
 
-final class TitleSort implements Sort
+final class TitleSort
 {
     /** @param 'asc'|'desc' $direction */
     public function __invoke(Builder $query, string $property, string $direction): void
     {
-        $query->orderByDesc('featured')->orderBy($property, $direction);
+        $query
+            ->orderByDesc('featured')
+            ->orderBy($property, $direction);
     }
 }
 ```
