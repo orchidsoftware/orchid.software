@@ -333,6 +333,26 @@ Each argument replaces the corresponding model list for this query. Omit an argu
 the model's list, or pass `[]` to disable it. For example, `filters(sortableBy: ['posts_count'])`
 keeps the model's filters and allows sorting only by post count.
 
+### Using a specific request
+
+By default, `filters()` reads the current Laravel request. To use a different request, pass it to
+`HttpFilter`. Orchid reads the filter values and sort order when you call `filters()`, so changes
+made to the request before that call take effect.
+
+```php
+use Orchid\Filters\HttpFilter;
+
+$filter = new HttpFilter($request);
+
+$request->merge(['sort' => '-created_at']);
+
+$posts = Post::filters(httpFilter: $filter)->get();
+```
+
+Column filters and custom filters passed to `filters()`, including those in a selection, share
+the same request. Use `$this->request->header('X-Locale')` in a custom filter to read a header.
+Changes to the request are visible to subsequent filters.
+
 ### Related columns
 
 Use a dot to refer to a column on a related model. For example, if `User` has a `profile()` relation, add these
