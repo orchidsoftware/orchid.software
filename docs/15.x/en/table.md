@@ -97,7 +97,7 @@ TD::make('last_name')->align(TD::ALIGN_RIGHT);
 ## Sorting
 
 Sorting the selection should be done in the `query` screen, for models, you can use automatic `http`
-[sorting and filtering](/en/docs/filters/#automatic-http-filtering-and-sorting)
+[sorting and filtering](/en/docs/filters/#handling-http-parameters)
 
 To enable active sorting by this column you must specify the `sort` method:
 
@@ -112,7 +112,7 @@ filtering right above the column heading.
 
 It will only define the visible part. You can specify the filtering logic yourself or rely on "Automatic HTTP
 Filtering." You can find out more on the
-["Eloquent Filters" page](/en/docs/filters/#automatic-http-filtering-and-sorting).
+["Eloquent Filters" page](/en/docs/filters/#handling-http-parameters).
 
 To add a field, call the filter method and pass the instance of the class you would like to display:
 

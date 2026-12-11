@@ -6,28 +6,26 @@ description: Laravel CRUD
 This guide is a continuation of the [Data Management](/en/docs/quickstart-crud) tutorial, in which we will help the user
 find information in tables faster.
 
-The sorting in the table is based entirely on the automatic recognition of the `Http` request and is applicable to the
+The sorting in the table is based entirely on the automatic recognition of the HTTP request and is applicable to the
 `Eloquent` models. To enable it, you need to add the `Filterable` trait and define the allowed columns:
 
 ```php
 namespace App\Models;
 
-use Orchid\Filters\AllowedSorts;
 use Illuminate\Database\Eloquent\Model;
-use Orchid\Attachment\Attachable;
-use Orchid\Attachment\Models\Attachment;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Screen\AsSource;
 
-#[AllowedSorts([
+#[SortableBy([
     'id',
     'title',
     'created_at',
-    'updated_at'
+    'updated_at',
 ])]
 class Post extends Model
 {
-    use AsSource, Attachable, Filterable;
+    use AsSource, Filterable;
 
     /**
      * The attributes that are mass assignable.
@@ -39,7 +37,6 @@ class Post extends Model
         'description',
         'body',
         'author',
-        'hero'
     ];
 }
 ```
@@ -56,17 +53,17 @@ Now, when calling the `filters` method, the database query will be modified. In 
 public function query(): array
 {
     return [
-        'posts' => Post::filters()->defaultSort('id')->paginate()
+        'posts' => Post::filters()->defaultSort('id')->paginate(),
     ];
 }
 ```
 
-Now the data will be different, depending on the parameters in the `url` address, for example:
+The order of the posts now depends on the `sort` parameter in the URL. Try opening both links.
 
-- `http://localhost:8000/admin/posts?sort=id` - Records in ascending order of identification number
-- `http://localhost:8000/admin/posts?sort=-id` - Sort descending
+- `http://localhost:8000/admin/posts?sort=id` orders posts by ID in ascending order.
+- `http://localhost:8000/admin/posts?sort=-id` orders posts by ID in descending order.
 
-> **Note.** In this way, you cannot sort related models.
+Remove `sort` from the URL and `defaultSort('id')` will put the posts back in ascending ID order.
 
 To display the sorting feature in the graphical interface, call the `sort` method for the necessary table columns in the
 `PostListLayout`:
@@ -75,9 +72,9 @@ To display the sorting feature in the graphical interface, call the `sort` metho
 namespace App\Orchid\Layouts;
 
 use App\Models\Post;
-use Orchid\Screen\TD;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
+use Orchid\Screen\TD;
 
 class PostListLayout extends Table
 {
@@ -111,51 +108,50 @@ class PostListLayout extends Table
 }
 ```
 
-After that, the column heading will respond to clicking and change the sorting position.
+Click a column heading to sort the posts by that column. Click it again to reverse the order.
 
-The trait `Filterable`, allows you to set not only sorting. But also simple `Http` filtering, to set it back to the
-model and declare an `AllowedFilters` attribute:
+The `Filterable` trait also lets you filter posts. Return to the `Post` model and add the `FilterableBy`
+attribute. We'll use `Like` for the `title` column so readers can search for part of a title.
 
 ```php
-use Illuminate\Database\Eloquent\Model;
-use Orchid\Filters\Filterable;
-use Orchid\Attachment\Attachable;
-use Orchid\Screen\AsSource;
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\Types\Like;
-use Orchid\Filters\AllowedSorts;
+namespace App\Models;
 
-#[AllowedFilters([
+use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
+use Orchid\Filters\Filterable;
+use Orchid\Filters\Types\Like;
+use Orchid\Screen\AsSource;
+
+#[FilterableBy([
     'title' => Like::class,
 ])]
-#[AllowedSorts(['id', 'title', 'created_at', 'updated_at'])]
+#[SortableBy(['id', 'title', 'created_at', 'updated_at'])]
 class Post extends Model
 {
-    use AsSource, Attachable, Filterable;
+    use AsSource, Filterable;
 
     // Keep the remaining model traits, properties, and methods.
 }
 ```
 
-And then call the new `filter` method with a text type for the header column:
+Now call `filter()` on the title column in `PostListLayout`. By default, this adds a text field.
 
 ```php
-use Orchid\Screen\Fields\Input;
-
 TD::make('title')
     ->sort()
-    ->filter(Input::make())
+    ->filter()
     ->render(function (Post $post) {
         return Link::make($post->title)
             ->route('orchid.post.edit', $post);
-    }),
+    });
 ```
 
-After that, an icon will open next to the column name, opening the text field, setting its value in which you can filter
-the results.
+Click the filter icon next to the column heading, enter `Laravel` and apply the filter.
+The table now lists only posts with `Laravel` in the title.
 
-> **Please note.** Such an expression will be performed by `sql` with `like` filtering. In order for the search to be
-> case-insensitive, you need to check the database encoding.
+Click **Created** to change the order. The title filter stays in place. You can open the same list
+at `/admin/posts?filter[title]=Laravel&sort=created_at`.
 
-Now our table has some interactivity and helps the user find information faster. For a detailed acquaintance and to
-**create complex filters**, it is necessary to familiarize yourself with the [Filtering](/en/docs/filters) section.
+Our table now helps readers find posts faster. To learn how to create more complex filters,
+see [Filtering](/en/docs/filters).

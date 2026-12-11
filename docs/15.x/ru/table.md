@@ -119,7 +119,7 @@ TD::make('last_name')->align(TD::ALIGN_RIGHT);
 ## Сортировка
 
 Сортировка выборки должна осуществляться в `query` экрана, для моделей можно использовать автоматическую `http`
-[сортировку и фильтрацию](/ru/docs/filters/#avtomaticheskaya-http-filtratsiya-i-sortirovka)
+[сортировку и фильтрацию](/ru/docs/filters/#avtomaticeskaia-http-filtraciia-i-sortirovka)
 
 Для включения активной возможности сортировки по данному столбцу необходимо указать метод `sort`:
 
@@ -134,7 +134,7 @@ TD::make('last_name')->sort();
 
 Он будет определять только видимую часть. Вы можете указать логику фильтрации самостоятельно или положиться на
 «Автоматическую HTTP фильтрацию». Подробнее вы можете узнать на
-[странице "Фильтры"](/en/docs/filters/#automatic-http-filtering-and-sorting).
+[странице "Фильтры"](/ru/docs/filters/#avtomaticeskaia-http-filtraciia-i-sortirovka).
 
 Чтобы добавить поле, вызовите метод фильтра и передайте экземпляр класса, который Вы хотите отобразить:
 
