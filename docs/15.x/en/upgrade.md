@@ -89,6 +89,18 @@ Both attributes are in `Orchid\Filters\Attributes`.
 Update child models that override either list.
 See [HTTP filtering and sorting](/en/docs/filters/#automatic-http-filtering-and-sorting).
 
+Update imports, filter declarations and the parent class of custom column filters.
+
+| Previous class | New class |
+| --- | --- |
+| `Orchid\Filters\BaseHttpEloquentFilter` | `Orchid\Filters\ColumnFilter` |
+| `Orchid\Filters\Types\Ilike` | `Orchid\Filters\Types\ILike` |
+| `Orchid\Filters\Types\WhereDateStartEnd` | `Orchid\Filters\Types\WhereDateBetween` |
+| `Orchid\Filters\Types\WhereMaxMin` | `Orchid\Filters\Types\WhereMinMax` |
+
+Use the exact casing `ILike` for PSR-4 autoloading. Existing URLs still work.
+`WhereDateBetween` accepts `start` and `end`, and `WhereMinMax` accepts `min` and `max`.
+
 ## Local scopes
 
 Orchid's local scopes now use Laravel's `Scope` attribute. Keep calls such as `Post::filters()` and

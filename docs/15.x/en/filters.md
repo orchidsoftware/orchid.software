@@ -290,11 +290,11 @@ Use `WhereIn` to match a list of values. Send a comma-separated list or an array
 ?filter[user_id][]=1&filter[user_id][]=2
 ```
 
-Use `WhereBetween` for a range, as in `?filter[price][]=10&filter[price][]=20`. Use `WhereMaxMin` to pass either
+Use `WhereBetween` for a range, as in `?filter[price][]=10&filter[price][]=20`. Use `WhereMinMax` to pass either
 bound by name, as in `?filter[price][min]=10`.
 
-`WhereDate` matches a date. `WhereDateStartEnd` accepts `start` and `end` values such as `?filter[created_at][start]=2026-01-01`.
-On PostgreSQL, `Ilike` searches with the `ILIKE` operator.
+`WhereDate` matches a date. `WhereDateBetween` accepts `start` and `end` values such as `?filter[created_at][start]=2026-01-01`.
+On PostgreSQL, `ILike` searches with the `ILIKE` operator.
 
 ### Sorting
 

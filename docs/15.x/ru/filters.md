@@ -174,10 +174,10 @@ $posts = Post::filters()->paginate();
 ```
 
 Передайте две границы в `WhereBetween`, например `?filter[price][]=10&filter[price][]=20`. Чтобы задать любую
-из границ по имени, используйте `WhereMaxMin`, например `?filter[price][min]=10`.
+из границ по имени, используйте `WhereMinMax`, например `?filter[price][min]=10`.
 
-`WhereDate` выбирает записи за указанную дату. `WhereDateStartEnd` принимает `start` и `end`, например
-`?filter[created_at][start]=2026-01-01`. Для поиска через оператор PostgreSQL `ILIKE` используйте `Ilike`.
+`WhereDate` выбирает записи за указанную дату. `WhereDateBetween` принимает `start` и `end`, например
+`?filter[created_at][start]=2026-01-01`. Для поиска через оператор PostgreSQL `ILIKE` используйте `ILike`.
 
 ### Сортировка
 

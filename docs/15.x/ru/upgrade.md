@@ -89,6 +89,18 @@ class Post extends Model
 Обновите дочерние модели, которые переопределяют эти списки.
 См. [фильтрацию и сортировку](/ru/docs/filters/#avtomaticeskaia-http-filtraciia-i-sortirovka).
 
+Обновите импорты, объявления фильтров и родительский класс собственных фильтров колонок.
+
+| Прежний класс | Новый класс |
+| --- | --- |
+| `Orchid\Filters\BaseHttpEloquentFilter` | `Orchid\Filters\ColumnFilter` |
+| `Orchid\Filters\Types\Ilike` | `Orchid\Filters\Types\ILike` |
+| `Orchid\Filters\Types\WhereDateStartEnd` | `Orchid\Filters\Types\WhereDateBetween` |
+| `Orchid\Filters\Types\WhereMaxMin` | `Orchid\Filters\Types\WhereMinMax` |
+
+Для автозагрузки по PSR-4 соблюдайте регистр в имени `ILike`. Менять URL не нужно.
+`WhereDateBetween` по-прежнему принимает `start` и `end`, а `WhereMinMax` — `min` и `max`.
+
 ## Локальные scopes
 
 Scopes Orchid используют атрибут Laravel `Scope`. Вызовы `Post::filters()` и `User::countByDays()` сохраняются.
