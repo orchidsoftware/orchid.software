@@ -16,12 +16,12 @@ description: Фильтры помогают пользователю быстр
 | Отсортировать по имени, а при совпадении имён — по убыванию ID | `?sort[]=name&sort[]=-id` |
 | Выбрать пользователей с профилем в Париже | `?filter[profile.city]=Paris` |
 | Отсортировать по городу в обратном алфавитном порядке | `?sort=-profile.city` |
-| Выбрать пользователей с английской локалью в JSON | `?filter[metadata->locale]=en` |
-| Отсортировать по значению в JSON | `?sort=metadata->locale` |
+| Найти пользователей из Парижа по городу в JSON | `?filter[metadata->city]=Paris` |
+| Отсортировать по городу из JSON | `?sort=metadata->city` |
 
 Используйте одно и то же имя в атрибутах модели, в `TD::make()` и в URL.
 Точка в `profile.city` обозначает переход к связанной модели,
-а `->` в `metadata->locale` — [ключ внутри JSON](/ru/docs/filters/#znaceniia-json).
+а `->` в `metadata->city` — [ключ внутри JSON](/ru/docs/filters/#znaceniia-json).
 
 В разделе [«Автоматическая HTTP фильтрация и сортировка»](/ru/docs/filters/#avtomaticeskaia-http-filtraciia-i-sortirovka)
 показано, как разрешить эти параметры в модели.
@@ -326,66 +326,89 @@ $posts = Post::filters(httpFilter: $filter)->get();
 
 ### Значения JSON
 
-Допустим, в колонке `metadata` хранятся язык публикации и список доступных переводов.
+В примере выше мы искали город в профиле пользователя. А если город хранится прямо в таблице
+пользователей, в JSON-колонке `metadata`? Допустим, у одного из пользователей она выглядит так.
 
 ```json
-{"locale": "en", "locales": ["en", "fr"]}
+{
+    "city": "Paris",
+    "interests": [
+        "music",
+        "sports"
+    ]
+}
 ```
 
-Чтобы обратиться к значению в колонке JSON, используйте `->`.
+Чтобы обратиться к ключу `city`, укажите его после имени колонки через `->`.
+Разрешим поиск и сортировку по городу в модели `User`.
 
 ```php
-#[FilterableBy(['metadata->locale' => Where::class])]
-#[SortableBy(['metadata->locale'])]
+#[FilterableBy(['metadata->city' => Where::class])]
+#[SortableBy(['metadata->city'])]
 ```
 
-`?filter[metadata->locale]=en` выбирает записи с английской локалью. `?sort=metadata->locale` сортирует их по локали.
-Для первого элемента массива используйте индекс, например `metadata->locales->0`. Значения фильтра приходят из URL
-в виде строк. Правила сравнения и сортировки чисел в JSON зависят от СУБД.
+Теперь по запросу `?filter[metadata->city]=Paris` метод `User::filters()` выберет пользователей из Парижа.
+Параметр `?sort=metadata->city` отсортирует пользователей по городу.
 
-Укажите `metadata` в `SortableBy`, чтобы разрешить сортировку внутри колонки. Если в имени ключа JSON есть точка,
-объявите его явно, например `#[SortableBy(['metadata', 'metadata->section.name'])]`.
-
-Чтобы вывести локаль в таблице, приведите `metadata` к типу `array` в модели и задайте вывод через `render()`.
+Чтобы вывести город в таблице, приведите `metadata` к типу `array` в модели и укажите тот же путь в `TD::make()`.
 
 ```php
-TD::make('metadata->locale', 'Локаль')
+TD::make('metadata->city', 'Город')
     ->filter()
     ->sort()
-    ->render(fn (Post $post) => e($post->metadata['locale'] ?? ''));
+    ->render(fn (User $user) => e($user->metadata['city'] ?? ''));
 ```
+
+Для элемента массива укажите его индекс. Например, `metadata->interests->0` в нашем примере
+соответствует первому интересу пользователя — `music`.
 
 #### Вложенные ключи JSON
 
-А если текст публикации хранится на нескольких языках? Допустим, в колонке `content`
-для каждого языка есть свой заголовок.
+Теперь представим, что город — часть почтового адреса. В колонке `metadata` он хранится внутри объекта `address`.
 
 ```json
-{"ru": {"name": "Первые шаги в Laravel"}, "en": {"name": "Getting started with Laravel"}}
+{
+    "address": {
+        "city": "Paris",
+        "zip": "75001"
+    }
+}
 ```
 
-Чтобы искать и сортировать по русскому заголовку, укажите весь путь до него.
-В этом примере разрешим его только для одного запроса.
+Теперь путь к городу проходит через `address` и выглядит так — `metadata->address->city`.
+В этом примере разрешим поиск по части названия города и сортировку только для одного запроса.
 
 ```php
-$posts = Post::query()->filters(
-    filterableBy: ['content->ru->name' => Like::class],
-    sortableBy: ['content->ru->name'],
+$users = User::query()->filters(
+    filterableBy: ['metadata->address->city' => Like::class],
+    sortableBy: ['metadata->address->city'],
 );
 ```
 
-Добавьте к адресу страницы `?filter[content->ru->name]=Laravel&sort=-content->ru->name`.
-Orchid добавит к запросу те же условия, что и в следующем примере.
+Добавьте к адресу страницы следующие параметры.
 
-```php
-$posts = Post::query()
-    ->whereLike('content->ru->name', '%Laravel%')
-    ->orderByDesc('content->ru->name');
+```text
+?filter[metadata->address->city]=Par&sort=-metadata->address->city
 ```
 
-Чтобы изменить направление сортировки, уберите минус перед `content`.
-Старые ссылки с `?sort=content.ru.name` также работают. Для фильтра используйте
-`filter[content->ru->name]`, чтобы отличить вложенный ключ от поля связанной модели.
+В выборку попадут пользователи из городов, в названии которых есть `Par`, например `Paris` и `Parma`.
+Минус меняет порядок сортировки на обратный, поэтому сначала вы увидите `Parma`, затем `Paris`.
+Вот тот же запрос на Eloquent.
+
+```php
+$users = User::query()
+    ->whereLike('metadata->address->city', '%Par%')
+    ->orderByDesc('metadata->address->city');
+```
+
+Старые ссылки с `?sort=metadata.address.city` также работают. Для фильтрации используйте
+`filter[metadata->address->city]`, чтобы отличить вложенный ключ от поля связанной модели.
+
+Укажите `metadata` в `SortableBy`, чтобы разрешить сортировку по любому вложенному ключу.
+Если в самом имени ключа есть точка, объявите его явно, например
+`#[SortableBy(['metadata', 'metadata->section.name'])]`.
+
+Значения фильтров приходят из URL в виде строк. Правила сравнения и сортировки чисел в JSON зависят от СУБД.
 
 ### Пользовательская сортировка
 

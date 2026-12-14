@@ -283,11 +283,57 @@
         display: block;
         max-inline-size: 100%;
         overflow-x: auto;
-        border-collapse: collapse;
+        margin-block-end: var(--space-5);
+        line-height: var(--leading-body);
     }
 
     & :is(th, td) {
+        padding: var(--space-2) var(--space-3);
+        border-block-end: var(--stroke) solid var(--color-docs-rule);
         text-align: start;
+    }
+
+    & th {
+        background: var(--color-surface);
+        font-weight: var(--weight-semibold);
+    }
+
+    /* Keep wider tables scrollable and stack two-column pairs on small screens. */
+    & table:has(th:nth-child(2):last-child) {
+        display: table;
+        inline-size: 100%;
+        table-layout: fixed;
+        overflow-wrap: anywhere;
+
+        @media (max-width: 47.999rem) {
+            & tr {
+                display: grid;
+                padding: var(--space-3);
+                gap: var(--space-1);
+                border-block-end: var(--stroke) solid var(--color-docs-rule);
+            }
+
+            & thead tr {
+                display: block;
+                background: var(--color-surface);
+                font-size: var(--text-small);
+                text-wrap: balance;
+            }
+
+            & th {
+                display: inline;
+            }
+
+            & th + th::before {
+                content: "/ ";
+                color: var(--color-ink-muted);
+            }
+
+            & :is(th, td) {
+                padding: 0;
+                border: 0;
+            }
+        }
     }
 
     & hr {
