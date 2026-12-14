@@ -449,13 +449,24 @@ $model->whereDate('created_at', '>=', '2023-01-01');
 This query will apply a single `whereDate` clause to the `created_at` column of your model, filtering for records where
 the `created_at` date is greater than or equal to January 1, 2023.
 
-> HTTP filters or sorting do not have separate display templates. You can see an example of this
-> [use in the table headers](/en/docs/table/#sorting).
+What if a user's city is stored in their profile? Use a dot to separate the relationship name
+from the column. For example, if `User` has a `profile()` relationship, add `profile.city` to its filters.
+
+```php
+#[FilterableBy([
+    'name'         => Like::class,
+    'profile.city' => Where::class,
+])]
+```
+
+With `?filter[profile.city]=Paris`, `User::filters()` returns only users whose profile lists Paris as their city.
+
+> See [Filtering a table](/en/docs/table/#filtration) to display the city and add a search field to its heading.
 
 ### Sorting
 
-To enable sorting functionality, you need to specify a list of columns in the `SortableBy` attribute. This list
-represents the columns in your database table that can be used for sorting. Here's an example:
+Use `SortableBy` to list the columns readers can sort by. For example, on the `Post` model
+you can allow sorting by rating or publication date.
 
 ```php
 namespace App\Models;
@@ -498,6 +509,19 @@ $model->orderBy('created_at', 'desc');
 To sort by multiple columns, use `?sort[]=-rating&sort[]=id`. Posts with the highest rating appear first.
 Posts with the same rating are ordered by ID. If a column appears more than once, its first occurrence
 sets its priority and its last occurrence sets its direction.
+
+To sort users by city, add the same `profile.city` path to `SortableBy` on the `User` model.
+
+```php
+#[SortableBy(['name', 'profile.city'])]
+```
+
+`?sort=profile.city` orders users alphabetically by city. Use `?sort=-profile.city` to reverse
+the order. Users without a profile stay in the list.
+
+Sorting supports direct `HasOne` and non-polymorphic `BelongsTo` relationships.
+If a user has several profiles, define `profile()` with `latestOfMany()` so filtering, sorting,
+and the table all use the same profile.
 
 ### Default Sorting
 
@@ -557,36 +581,6 @@ $posts = Post::filters(httpFilter: $filter)->get();
 Column filters and custom filters passed to `filters()`, including those in a selection, share
 the same request. Use `$this->request->header('X-Locale')` in a custom filter to read a header.
 Changes to the request are visible to subsequent filters.
-
-### Related columns
-
-Use a dot to refer to a column on a related model. For example, if `User` has a `profile()` relation, add these
-attributes to the `User` model.
-
-```php
-#[FilterableBy(['profile.city' => Where::class])]
-#[SortableBy(['profile.city'])]
-```
-
-Call `filters()` in your screen's `query()` method. If you display the city in the table,
-use `with('profile')` to load the profiles along with the users.
-
-```php
-$users = User::with('profile')->filters()->paginate();
-```
-
-| Query string | Result |
-| --- | --- |
-| `?filter[profile.city]=Paris` | Only users whose profile lists Paris as their city |
-| `?sort=profile.city` | Users sorted alphabetically by city |
-| `?sort=-profile.city` | Users sorted by city in reverse alphabetical order |
-
-Sorting keeps users without a profile in the list.
-Use `TD::make('profile.city')->filter()->sort()` to add both controls to your table.
-
-Sorting supports direct `HasOne` and non-polymorphic `BelongsTo` relationships. If a user has several profiles,
-define `profile()` with `latestOfMany()` to filter, sort, and display the latest profile.
-To sort by the number of posts, use `withCount('posts')` as shown above.
 
 ### JSON values
 
