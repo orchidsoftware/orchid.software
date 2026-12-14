@@ -9,10 +9,15 @@ find information in tables faster.
 The sorting in the table is based entirely on the automatic recognition of the HTTP request and is applicable to the
 `Eloquent` models. To enable it, you need to add the `Filterable` trait and define the allowed columns:
 
+If you followed the [file attachments tutorial](/en/docs/quickstart-files), keep the `Attachable`
+trait and the `hero` field as shown below. If you came straight from the CRUD tutorial, you can
+skip both.
+
 ```php
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Attachment\Attachable;
 use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Screen\AsSource;
@@ -25,7 +30,7 @@ use Orchid\Screen\AsSource;
 ])]
 class Post extends Model
 {
-    use AsSource, Filterable;
+    use AsSource, Attachable, Filterable;
 
     /**
      * The attributes that are mass assignable.
@@ -37,6 +42,7 @@ class Post extends Model
         'description',
         'body',
         'author',
+        'hero',
     ];
 }
 ```
@@ -117,6 +123,7 @@ attribute. We'll use `Like` for the `title` column so readers can search for par
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Attachment\Attachable;
 use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
@@ -129,23 +136,28 @@ use Orchid\Screen\AsSource;
 #[SortableBy(['id', 'title', 'created_at', 'updated_at'])]
 class Post extends Model
 {
-    use AsSource, Filterable;
+    use AsSource, Attachable, Filterable;
 
     // Keep the remaining model traits, properties, and methods.
 }
 ```
 
-Now call `filter()` on the title column in `PostListLayout`. By default, this adds a text field.
+Now call `filter()` on the title column in `PostListLayout`. Pass it a text input.
 
 ```php
+use Orchid\Screen\Fields\Input;
+
 TD::make('title')
     ->sort()
-    ->filter()
+    ->filter(Input::make())
     ->render(function (Post $post) {
         return Link::make($post->title)
             ->route('orchid.post.edit', $post);
     });
 ```
+
+Calling `filter()` without arguments also creates a text field. The `Like` filter on the model
+matches part of a title. Case sensitivity depends on your database and its settings.
 
 Click the filter icon next to the column heading, enter `Laravel` and apply the filter.
 The table now lists only posts with `Laravel` in the title.

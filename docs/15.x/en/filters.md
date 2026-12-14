@@ -11,6 +11,25 @@ Eloquent Filters are powerful tools for creating complex queries in Laravel. The
 customize your search criteria. You can use Eloquent filters to filter your product catalog based on attributes, brands,
 and other criteria.
 
+For example, on a list of users you might want to search by name, filter by the city in a profile,
+or sort by registration date. Here's what each action looks like in the address bar.
+
+| Task | Query string |
+| --- | --- |
+| Search by name | `?filter[name]=Alex` |
+| Show the most recently registered users first | `?sort=-created_at` |
+| Sort by name, then by descending ID for matching names | `?sort[]=name&sort[]=-id` |
+| Find users whose profile lists Paris as their city | `?filter[profile.city]=Paris` |
+| Sort by city in reverse alphabetical order | `?sort=-profile.city` |
+| Find users with an English locale in JSON | `?filter[metadata->locale]=en` |
+| Sort by a JSON value | `?sort=metadata->locale` |
+
+Use the same key in your model attributes, in `TD::make()`, and in the URL. The dot in `profile.city`
+refers to a relationship. The arrow in `metadata->locale` selects [a key inside a JSON column](#json-values).
+
+See [Handling HTTP Parameters](#handling-http-parameters) to allow these parameters on a model.
+For more complex conditions, you can write your own filter.
+
 To create a new Eloquent filter, you can use the `php artisan orchid:filter` command followed by the desired filter
 name. This command will generate a new filter class in the `app/Orchid/Filters` folder.
 
@@ -305,7 +324,12 @@ For range filters on a single column (for example, "price between 10 and 20"), u
 'price' => \Orchid\Filters\Types\WhereBetween::class,
 ```
 
-Example: `?filter[price][]=10&filter[price][]=20` applies `whereBetween('price', [10, 20])`.
+For example, the following URL selects prices from 10 through 20, including both bounds.
+
+```php
+// ?filter[price][]=10&filter[price][]=20
+$model->whereBetween('price', [10, 20]);
+```
 
 For case-insensitive search on PostgreSQL, use `ILike`:
 
@@ -536,6 +560,12 @@ To sort by the number of posts, use `withCount('posts')` as shown above.
 
 ### JSON values
 
+Suppose the `metadata` column stores a post’s language and the available translations.
+
+```json
+{"locale": "en", "locales": ["en", "fr"]}
+```
+
 Use `->` to access a value in a JSON column.
 
 ```php
@@ -559,9 +589,43 @@ TD::make('metadata->locale', 'Locale')
     ->render(fn (Post $post) => e($post->metadata['locale'] ?? ''));
 ```
 
+#### Nested JSON keys
+
+What if each post has a title in several languages? Suppose the `content` column stores
+a separate title for each language.
+
+```json
+{"ru": {"name": "Первые шаги в Laravel"}, "en": {"name": "Getting started with Laravel"}}
+```
+
+To search and sort by the Russian title, specify the full path to the key.
+Here we'll allow it for this query only.
+
+```php
+$posts = Post::query()->filters(
+    filterableBy: ['content->ru->name' => Like::class],
+    sortableBy: ['content->ru->name'],
+);
+```
+
+Append `?filter[content->ru->name]=Laravel&sort=-content->ru->name` to the page URL.
+Orchid applies the same conditions as the following Eloquent query.
+
+```php
+$posts = Post::query()
+    ->whereLike('content->ru->name', '%Laravel%')
+    ->orderByDesc('content->ru->name');
+```
+
+Remove the minus sign before `content` to reverse the sort order.
+Older links with `?sort=content.ru.name` also work. For filtering, use
+`filter[content->ru->name]` to distinguish a nested key from a related column.
+
 ### Custom sorting
 
-Suppose featured posts should always come first, even when readers reverse the title order.\nMap a sort key to a class with an `__invoke()` method. Orchid resolves the class through Laravel's
+Suppose featured posts should always come first, even when readers reverse the title order.
+
+Map a sort key to a class with an `__invoke()` method. Orchid resolves the class through Laravel's
 service container and calls the method with the Eloquent query, the key and the direction (`asc` or `desc`).
 
 ```php

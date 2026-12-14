@@ -9,10 +9,15 @@ description: Laravel CRUD
 Сортировка в таблице полностью основана на автоматическом распознавании HTTP-запроса и применяется к моделям
 Eloquent. Для того чтобы включить её, необходимо добавить трейт `Filterable` и определить разрешённые колонки:
 
+Если вы прошли урок [«Управление вложенными файлами»](/ru/docs/quickstart-files),
+оставьте в модели трейт `Attachable` и поле `hero`, как в примере ниже.
+Если вы перешли сюда сразу из урока по CRUD, добавлять их для сортировки не нужно.
+
 ```php
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Attachment\Attachable;
 use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Screen\AsSource;
@@ -25,7 +30,7 @@ use Orchid\Screen\AsSource;
 ])]
 class Post extends Model
 {
-    use AsSource, Filterable;
+    use AsSource, Attachable, Filterable;
 
     /**
      * The attributes that are mass assignable.
@@ -37,6 +42,7 @@ class Post extends Model
         'description',
         'body',
         'author',
+        'hero',
     ];
 }
 ```
@@ -118,6 +124,7 @@ class PostListLayout extends Table
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Attachment\Attachable;
 use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
@@ -130,23 +137,28 @@ use Orchid\Screen\AsSource;
 #[SortableBy(['id', 'title', 'created_at', 'updated_at'])]
 class Post extends Model
 {
-    use AsSource, Filterable;
+    use AsSource, Attachable, Filterable;
 
     // Keep the remaining model traits, properties, and methods.
 }
 ```
 
-А затем вызовем метод `filter()` для этой колонки в `PostListLayout`. По умолчанию он добавит текстовое поле.
+А затем вызовем метод `filter()` для этой колонки в `PostListLayout`. Передадим ему текстовое поле `Input`.
 
 ```php
+use Orchid\Screen\Fields\Input;
+
 TD::make('title')
     ->sort()
-    ->filter()
+    ->filter(Input::make())
     ->render(function (Post $post) {
         return Link::make($post->title)
             ->route('orchid.post.edit', $post);
     });
 ```
+
+Вызов `filter()` без аргументов тоже создаёт текстовое поле. За поиск по части заголовка отвечает
+`Like` в атрибуте модели. Чувствительность поиска к регистру зависит от базы данных и её настроек.
 
 После этого рядом с названием колонки появится иконка. Нажмите на неё, введите `Laravel` и примените
 фильтр. В таблице останутся публикации, в заголовке которых встречается `Laravel`.
