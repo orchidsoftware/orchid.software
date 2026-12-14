@@ -480,6 +480,21 @@
                             <li class="item" data-level="h3">
                     <a href="#default-sorting">Default Sorting</a>
                 </li>
+                            <li class="item" data-level="h3">
+                    <a href="#filters-and-sorts-for-a-single-query">Filters and sorts for a single query</a>
+                </li>
+                            <li class="item" data-level="h3">
+                    <a href="#using-a-specific-request">Using a specific request</a>
+                </li>
+                            <li class="item" data-level="h3">
+                    <a href="#json-values">JSON values</a>
+                </li>
+                            <li class="item" data-level="h4">
+                    <a href="#nested-json-keys">Nested JSON keys</a>
+                </li>
+                            <li class="item" data-level="h3">
+                    <a href="#custom-sorting">Custom sorting</a>
+                </li>
                             <li class="item" data-level="h2">
                     <a href="#attribute-inheritance">Attribute inheritance</a>
                 </li>
@@ -488,16 +503,60 @@
                             <head></head><body><h2><a href='#introduction' id='introduction'>Introduction</a></h2>
 <p>Eloquent Filters are powerful tools for creating complex queries in Laravel. They allow you to easily manage and
 customize your search criteria. You can use Eloquent filters to filter your product catalog based on attributes, brands, and other criteria.</p>
+<p>For example, on a list of users you might want to search by name, filter by the city in a profile, or sort by registration date. Here’s what each action looks like in the address bar.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Query string</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search by name</td>
+<td><code>?filter[name]=Alex</code></td>
+</tr>
+<tr>
+<td>Show the most recently registered users first</td>
+<td><code>?sort=-created_at</code></td>
+</tr>
+<tr>
+<td>Sort by name, then by descending ID for matching names</td>
+<td><code>?sort[]=name&amp;sort[]=-id</code></td>
+</tr>
+<tr>
+<td>Find users whose profile lists Paris as their city</td>
+<td><code>?filter[profile.city]=Paris</code></td>
+</tr>
+<tr>
+<td>Sort by city in reverse alphabetical order</td>
+<td><code>?sort=-profile.city</code></td>
+</tr>
+<tr>
+<td>Find users with an English locale in JSON</td>
+<td><code>?filter[metadata-&gt;locale]=en</code></td>
+</tr>
+<tr>
+<td>Sort by a JSON value</td>
+<td><code>?sort=metadata-&gt;locale</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use the same key in your model attributes, in <code>TD::make()</code>, and in the URL. The dot in <code>profile.city</code>
+refers to a relationship. The arrow in <code>metadata-&gt;locale</code> selects <a href="#json-values">a key inside a JSON column</a>.</p>
+<p>See <a href="#handling-http-parameters">Handling HTTP Parameters</a> to allow these parameters on a model.
+For more complex conditions, you can write your own filter.</p>
 <p>To create a new Eloquent filter, you can use the <code>php artisan orchid:filter</code> command followed by the desired filter
 name. This command will generate a new filter class in the <code>app/Orchid/Filters</code> folder.</p>
 <p>Here’s an example of creating an <code>EmailFilter</code>:</p>
-<pre><code data-lang="php" class="notranslate">php artisan orchid:filter EmailFilter
+<pre><code data-lang="shell" class="notranslate">php artisan orchid:filter EmailFilter
 </code></pre>
-<p>The generated filter class will look like this:</p>
+<p>Open the generated class and add the following methods.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Filters;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filter</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Field</span>;
 <span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Input</span>;
 
 <span class="hl-keyword">class</span> <span class="hl-type">EmailFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
@@ -538,6 +597,7 @@ name. This command will generate a new filter class in the <code>app/Orchid/Filt
 <p>To use filters in your own models, you need to connect the trait <code>Orchid\Filters\Filterable</code> and pass an array of
 classes to the <code>filters</code> function:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">EmailFilter</span>;
 
 <span class="hl-type">Model</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>([<span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
@@ -614,13 +674,13 @@ to be displayed and applied.</p>
 <span class="hl-keyword">class</span> <span class="hl-type">MailingSelection</span> <span class="hl-keyword">extends</span> <span class="hl-template">Selection</span>
 {
     <span class="hl-comment">/**
-     * <span class="hl-keyword">@return</span> <span class="hl-type">Filter</span>[]
+     * <span class="hl-keyword">@return</span> <span class="hl-type">class</span>-<span class="hl-keyword">string</span>&lt;\Orchid\<span class="hl-type">Filter</span>s\<span class="hl-type">Filter</span>&gt;[]
      */</span>
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
     {
         <span class="hl-keyword">return</span> [
-          <span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-          <span class="hl-type">CreatedFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>
+            <span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+            <span class="hl-type">CreatedFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
         ];
     }
 }
@@ -661,7 +721,7 @@ You can define this using the <code>template</code> property. For instance:</p>
     <span class="hl-keyword">public</span> $template <span class="hl-operator">=</span> <span class="hl-keyword"><span class="hl-type">self</span></span><span class="hl-delimeter">::</span><span class="hl-constant">TEMPLATE_DROP_DOWN</span>;
 
     <span class="hl-comment">/**
-     * <span class="hl-keyword">@return</span> <span class="hl-type">Filter</span>[]
+     * <span class="hl-keyword">@return</span> <span class="hl-type">class</span>-<span class="hl-keyword">string</span>&lt;\Orchid\<span class="hl-type">Filter</span>s\<span class="hl-type">Filter</span>&gt;[]
      */</span>
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
     {
@@ -673,20 +733,12 @@ You can define this using the <code>template</code> property. For instance:</p>
 </code></pre>
 <p>Moreover, you have the flexibility to define your own <code>Blade</code> template within this property.</p>
 <h2><a href='#handling-http-parameters' id='handling-http-parameters'>Handling HTTP Parameters</a></h2>
-<p>To automatically filter and sort your application’s data based on user-supplied HTTP parameters, the package provides a
-powerful and flexible set of tools. The key to effectively utilizing these tools is to ensure that your model includes
-the <code>Filterable</code> trait and implements a whitelist of acceptable filter and sort parameters.</p>
-<p>To make your <code>App\Models\Post</code> model filterable, follow these steps:</p>
+<p>To automatically filter and sort records based on HTTP parameters, add the <code>Filterable</code> trait to your
+<code>App\Models\Post</code> model. Then tell Orchid which columns readers may filter or sort.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Like</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Where</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereDate</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereMaxMin</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereDateStartEnd</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereIn</span>;
 
 <span class="hl-keyword">class</span> <span class="hl-type">Post</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
 {
@@ -694,29 +746,28 @@ the <code>Filterable</code> trait and implements a whitelist of acceptable filte
 }
 </code></pre>
 <h3><a href='#filtering' id='filtering'>Filtering</a></h3>
-<p>As mentioned before, any filtering action can only be performed on an allowed list of filters, which is specified using
-the <code>AllowedFilters</code> attribute as a key-value pair. The key represents the name of your columns, and the value is the
-handling class. Here’s an example:</p>
+<p>Use the <code>FilterableBy</code> attribute to specify which columns readers may filter.
+Each key is a column name and its value is the filter class that handles it.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedFilters</span>;
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">FilterableBy</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Like</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Where</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereDate</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereMaxMin</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereDateStartEnd</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereDateBetween</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereIn</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereMinMax</span>;
 
-#[<span class="hl-function">AllowedFilters</span>([
+#[<span class="hl-function">FilterableBy</span>([
     <span class="hl-value">'id'</span>            <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
     <span class="hl-value">'user_id'</span>       <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereIn</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-    <span class="hl-value">'rating'</span>        <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereMaxMin</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+    <span class="hl-value">'rating'</span>        <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereMinMax</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
     <span class="hl-value">'content'</span>       <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
     <span class="hl-value">'publish_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDate</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-    <span class="hl-value">'created_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDateStartEnd</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-    <span class="hl-value">'deleted_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDateStartEnd</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+    <span class="hl-value">'created_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDateBetween</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+    <span class="hl-value">'deleted_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDateBetween</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 ])]
 <span class="hl-keyword">class</span> <span class="hl-type">Post</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
 {
@@ -726,108 +777,108 @@ handling class. Here’s an example:</p>
 <p>For range filters on a single column (for example, “price between 10 and 20”), use <code>WhereBetween</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'price'</span> <span class="hl-operator">=&gt;</span> \Orchid\Filters\Types\<span class="hl-type">WhereBetween</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 </code></pre>
-<p>Example: <code>?filter[price][]=10&amp;filter[price][]=20</code> applies <code>whereBetween('price', [10, 20])</code>.</p>
-<p>For case-insensitive search on PostgreSQL, use <code>Ilike</code>:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> \Orchid\Filters\Types\<span class="hl-type">Ilike</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+<p>For example, the following URL selects prices from 10 through 20, including both bounds.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// ?filter[price][]=10&amp;filter[price][]=20</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereBetween</span>(<span class="hl-value">'price'</span>, [<span class="hl-number">10</span>, <span class="hl-number">20</span>]);
 </code></pre>
-<p>Example: <code>?filter[title]=hello</code> applies a case-insensitive <code>LIKE</code> on the <code>title</code> column.</p>
+<p>For case-insensitive search on PostgreSQL, use <code>ILike</code>:</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> \Orchid\Filters\Types\<span class="hl-type">ILike</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+</code></pre>
+<p>Example: <code>?filter[title]=hello</code> applies <code>ILIKE</code> on the <code>title</code> column.</p>
 <blockquote>
-<p><strong>Note.</strong> <code>Ilike</code> is intended for PostgreSQL. On MySQL, use <code>Like</code> (which is case-insensitive by default with typical
+<p><strong>Note.</strong> <code>ILike</code> is intended for PostgreSQL. On MySQL, use <code>Like</code> (which is case-insensitive by default with typical
 collations).</p>
 </blockquote>
 <p>Once you have specified the list, using automatic filtering is straightforward. Simply call the <code>filters()</code> method, for
 example:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
-<p>By leveraging this approach, you can easily apply filters to your query and paginate the results.</p>
-<p>This code will automatically apply any filters or sorting rules that were included in the user’s HTTP request.</p>
+<p>Orchid applies the allowed filters from the HTTP request before paginating the results.</p>
 <h4><a href='#query-examples' id='query-examples'>Query Examples</a></h4>
-<p>To use this feature effectively, it’s important to understand how the HTTP parameters are translated into database
-queries. For example:</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[id]=1</span>
-$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'='</span>, <span class="hl-number">1</span>)
+<p>The filter class determines how Orchid interprets a URL parameter. In the model above, <code>'id' =&gt; Where::class</code> looks for an exact match.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[id]=1</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'='</span>, <span class="hl-number">1</span>);
 </code></pre>
-<p>This query will apply a <code>where</code> clause to the <code>id</code> column of your model, filtering out any records that don’t match the
-value provided by the user.</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[name]=A</span>
-$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'name'</span>, <span class="hl-value">'like'</span>, <span class="hl-value">'%A%'</span>)
+<p>You can also choose a filter for a single query. Each example below shows an independent call
+to <code>filters()</code> and the equivalent Eloquent condition.</p>
+<p>To find records whose name contains the letter “A”, use <code>Like</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[name]=A</span>
+<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
+
+<span class="hl-comment">// Equivalent Eloquent condition</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike</span>(<span class="hl-value">'name'</span>, <span class="hl-value">'%A%'</span>);
 </code></pre>
-<p>This query will apply a <code>like</code> clause to the <code>name</code> column of your model, searching for any records that contain the
-letter “A” in their name.</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[id]=1,2,3,4,5</span>
-$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</span>(<span class="hl-value">'id'</span>, [<span class="hl-number">1</span>,<span class="hl-number">2</span>,<span class="hl-number">3</span>,<span class="hl-number">4</span>,<span class="hl-number">5</span>]);
+<p>To select several IDs, use <code>WhereIn</code> for <code>id</code> on this query.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[id]=1,2,3,4,5</span>
+<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'id'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereIn</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
+
+<span class="hl-comment">// Equivalent Eloquent condition</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</span>(<span class="hl-value">'id'</span>, [<span class="hl-number">1</span>, <span class="hl-number">2</span>, <span class="hl-number">3</span>, <span class="hl-number">4</span>, <span class="hl-number">5</span>]);
 </code></pre>
-<p>This query will apply a <code>wherein</code> clause to the <code>id</code> column of your model, filtering for any records that match one of
-the specified IDs.</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[id][min]=1&amp;filter[id][max]=5</span>
-$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereBetween</span>(<span class="hl-value">'id'</span>, [<span class="hl-number">1</span>,<span class="hl-number">5</span>]);
+<p>If the user supplies a minimum and a maximum instead, use <code>WhereMinMax</code>.
+Both endpoints are included.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[id][min]=1&amp;filter[id][max]=5</span>
+<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'id'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereMinMax</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
+
+<span class="hl-comment">// Equivalent Eloquent conditions</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-number">1</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'&lt;='</span>, <span class="hl-number">5</span>);
 </code></pre>
-<p>This query will apply a <code>wherebetween</code> clause to the <code>id</code> column of your model, filtering for records where the ID is
-between 1 and 5.</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[id][]=1&amp;filter[id][]=2&amp;filter[id][]=3</span>
-$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</span>(<span class="hl-value">'id'</span>, [<span class="hl-number">1</span>,<span class="hl-number">2</span>,<span class="hl-number">3</span>]);
+<p><code>WhereIn</code> also accepts an array of IDs.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[id][]=1&amp;filter[id][]=2&amp;filter[id][]=3</span>
+<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'id'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereIn</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
+
+<span class="hl-comment">// Equivalent Eloquent condition</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</span>(<span class="hl-value">'id'</span>, [<span class="hl-number">1</span>, <span class="hl-number">2</span>, <span class="hl-number">3</span>]);
 </code></pre>
-<p>This query will apply a <code>whereIn</code> clause to the <code>id</code> column of your model, filtering for records where the ID is one of
-the specified values.</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[rating][min]=1&amp;filter[rating][max]=5</span>
+<p>The remaining examples use the filters declared on <code>Post</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[rating][min]=1&amp;filter[rating][max]=5</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'rating'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-number">1</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'rating'</span>, <span class="hl-value">'&lt;='</span>, <span class="hl-number">5</span>);
 </code></pre>
 <p>This query will apply two separate <code>where</code> clauses to the <code>rating</code> column of your model, filtering for records where the
 rating is between 1 and 5.</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[rating][min]=1</span>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[rating][min]=1</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'rating'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-number">1</span>);
 </code></pre>
 <p>This query will apply a single <code>where</code> clause to the <code>rating</code> column of your model, filtering for records where the
 rating is greater than or equal to 1.</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[publish_at]=2023-02-02</span>
-$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'publish_at'</span>, <span class="hl-value">'2023-02-02'</span>)
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[publish_at]=2023-02-02</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereDate</span>(<span class="hl-value">'publish_at'</span>, <span class="hl-value">'2023-02-02'</span>);
 </code></pre>
-<p>This query will apply a single <code>where</code> clause to the <code>publish_at</code> column of your model, filtering for records where the
-<code>publish_at</code> date is exactly equal to February 2, 2023.</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[created_at][start]=2023-01-01&amp;filter[created_at][end]=2023-02-02</span>
+<p>The <code>whereDate</code> clause selects records whose <code>publish_at</code> date is February 2, 2023, regardless of the time.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[created_at][start]=2023-01-01&amp;filter[created_at][end]=2023-02-02</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereDate</span>(<span class="hl-value">'created_at'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-value">'2023-01-01'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">whereDate</span>(<span class="hl-value">'created_at'</span>, <span class="hl-value">'&lt;='</span>, <span class="hl-value">'2023-02-02'</span>);
 </code></pre>
 <p>This query will apply two separate <code>whereDate</code> clauses to the <code>created_at</code> column of your model, filtering for records
 where the <code>created_at</code> date falls within the specified range.</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[created_at][start]=2023-01-01</span>
-$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereDate</span>(<span class="hl-value">'created_at'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-value">'2023-01-01'</span>)
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[created_at][start]=2023-01-01</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereDate</span>(<span class="hl-value">'created_at'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-value">'2023-01-01'</span>);
 </code></pre>
 <p>This query will apply a single <code>whereDate</code> clause to the <code>created_at</code> column of your model, filtering for records where
 the <code>created_at</code> date is greater than or equal to January 1, 2023.</p>
-<!--
-http://example.com/demo?filter[content.ru.name]=dwqdwq
-$model->where('content->ru->name', 'like', 'dwqdwq');
-
-> **Note.** Filter accommodates the `cast` of the model. This works with `bool`,`datetime` and `string` (and their
-> aliases). To be able to filter for a number as substring (using `like` instead of exact match), make sure that it
-> casts as a `string`.
-
-How sorting will respond:
-
-```php
-http://example.com/demo?sort=content.ru.name
-$model->orderBy('content->ru->name', 'asc');
-
-http://example.com/demo?sort=-content.ru.name
-$model->orderBy('content->ru->name', 'desc');
-```
--->
+<p>What if a user’s city is stored in their profile? Use a dot to separate the relationship name
+from the column. For example, if <code>User</code> has a <code>profile()</code> relationship, add <code>profile.city</code> to its filters.</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([
+    <span class="hl-value">'name'</span>         <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+    <span class="hl-value">'profile.city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+])]
+</code></pre>
+<p>With <code>?filter[profile.city]=Paris</code>, <code>User::filters()</code> returns only users whose profile lists Paris as their city.</p>
 <blockquote>
-<p>HTTP filters or sorting do not have separate display templates. You can see an example of this
-<a href="/en/docs/15.x/table#sorting">use in the table headers</a>.</p>
+<p>See <a href="/en/docs/15.x/table#filtration">Filtering a table</a> to display the city and add a search field to its heading.</p>
 </blockquote>
 <h3><a href='#sorting' id='sorting'>Sorting</a></h3>
-<p>To enable sorting functionality, you need to specify a list of columns in the <code>AllowedSorts</code> attribute. This list
-represents the columns in your database table that can be used for sorting. Here’s an example:</p>
+<p>Use <code>SortableBy</code> to list the columns readers can sort by. For example, on the <code>Post</code> model
+you can allow sorting by rating or publication date.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedSorts</span>;
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">SortableBy</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
 
-#[<span class="hl-function">AllowedSorts</span>([
+#[<span class="hl-function">SortableBy</span>([
     <span class="hl-value">'id'</span>,
     <span class="hl-value">'user_id'</span>,
     <span class="hl-value">'rating'</span>,
@@ -845,12 +896,22 @@ This method will handle the sorting based on the provided HTTP parameter. For in
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
 <p>Now, when you make an HTTP request, the sorting behavior will be as follows:</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?sort=created_at</span>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?sort=created_at</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</span>(<span class="hl-value">'created_at'</span>, <span class="hl-value">'asc'</span>);
 
-http:<span class="hl-comment">//example.com/demo?sort=-created_at</span>
+<span class="hl-comment">// http://example.com/demo?sort=-created_at</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</span>(<span class="hl-value">'created_at'</span>, <span class="hl-value">'desc'</span>);
 </code></pre>
+<p>To sort by multiple columns, use <code>?sort[]=-rating&amp;sort[]=id</code>. Posts with the highest rating appear first.
+Posts with the same rating are ordered by ID. If a column appears more than once, its first occurrence
+sets its priority and its last occurrence sets its direction.</p>
+<p>To sort users by city, add the same <code>profile.city</code> path to <code>SortableBy</code> on the <code>User</code> model.</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'name'</span>, <span class="hl-value">'profile.city'</span>])]
+</code></pre>
+<p><code>?sort=profile.city</code> orders users alphabetically by city. Use <code>?sort=-profile.city</code> to reverse
+the order. Users without a profile stay in the list.</p>
+<p>Sorting supports direct <code>HasOne</code> and non-polymorphic <code>BelongsTo</code> relationships.
+If a user has several profiles, define <code>profile()</code> with <code>latestOfMany()</code> so filtering, sorting, and the table all use the same profile.</p>
 <h3><a href='#default-sorting' id='default-sorting'>Default Sorting</a></h3>
 <p>If you want to specify a default sorting order for your data, you can use the <code>defaultSort</code> method. This method allows
 you to set a default column for sorting when no specific sorting parameter is provided via the HTTP request. For
@@ -860,21 +921,101 @@ example:</p>
 <p>You can also specify the sort direction as a second parameter. For instance:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'desc'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
-<p>Automatic sorting and filtering of HTTP requests will not work with fields of models obtained through relationships. If
-you need sorting or filtering based on such fields, you can use third-party packages, such as
-<a href="https://github.com/kirschbaum-development/eloquent-power-joins">Eloquent Power Joins</a>. This package can help you solve
-this issue:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">orderByPowerJoins</span>(<span class="hl-value">'profile.city'</span>);
-<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">orderByPowerJoins</span>(<span class="hl-value">'profile.city'</span>, <span class="hl-value">'desc'</span>);
+<h3><a href='#filters-and-sorts-for-a-single-query' id='filters-and-sorts-for-a-single-query'>Filters and sorts for a single query</a></h3>
+<p>Use the <code>filterableBy</code> and <code>sortableBy</code> arguments to limit which columns a screen accepts.
+For example, <code>withCount('posts')</code> adds <code>posts_count</code> to this query. You can allow sorting by that
+column here without exposing it on other screens.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">withCount</span>(<span class="hl-value">'posts'</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+        <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
+        <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'name'</span>, <span class="hl-value">'posts_count'</span>],
+    )
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
-<p>However, you will need to manually handle the HTTP parameters <code>sort</code> and <code>filter</code>, as the package does not automatically
-recognize that the <code>-</code> sign before the field name indicates descending order for sorting, and also how to apply filters.
-You can do this using a “Filter.” Additionally, you should only use the package methods for sorting or filtering based
-on fields accessible through relationships.</p>
+<p>Use <code>?filter[name]=Alex&amp;sort=-posts_count</code> to find users whose names contain Alex, starting with
+those who have the most posts.</p>
+<p>Each argument replaces the corresponding model list for this query. Omit an argument to keep
+the model’s list, or pass <code>[]</code> to disable it. For example, <code>filters(sortableBy: ['posts_count'])</code>
+keeps the model’s filters and allows sorting only by post count.</p>
+<h3><a href='#using-a-specific-request' id='using-a-specific-request'>Using a specific request</a></h3>
+<p>By default, <code>filters()</code> reads the current Laravel request. To use a different request, pass it to
+<code>HttpFilter</code>. Orchid reads the filter values and sort order when you call <code>filters()</code>, so changes
+made to the request before that call take effect.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">HttpFilter</span>;
+
+$filter <span class="hl-operator">=</span> <span class="hl-constant">new</span> <span class="hl-type">HttpFilter</span>($request);
+
+$request<span class="hl-delimeter">-&gt;</span><span class="hl-function">merge</span>([<span class="hl-value">'sort'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'-created_at'</span>]);
+
+$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">httpFilter</span>: $filter)<span class="hl-delimeter">-&gt;</span><span class="hl-function">get</span>();
+</code></pre>
+<p>Column filters and custom filters passed to <code>filters()</code>, including those in a selection, share
+the same request. Use <code>$this-&gt;request-&gt;header('X-Locale')</code> in a custom filter to read a header.
+Changes to the request are visible to subsequent filters.</p>
+<h3><a href='#json-values' id='json-values'>JSON values</a></h3>
+<p>Suppose the <code>metadata</code> column stores a post’s language and the available translations.</p>
+<pre><code data-lang="json" class="notranslate">{"<span class="hl-value">locale</span>": "<span class="hl-json-value">en</span>", "<span class="hl-value">locales</span>": ["<span class="hl-json-value">en</span>", "fr"]}
+</code></pre>
+<p>Use <code>-&gt;</code> to access a value in a JSON column.</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'metadata-&gt;locale'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
+#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'metadata-&gt;locale'</span>])]
+</code></pre>
+<p><code>?filter[metadata-&gt;locale]=en</code> selects records with an English locale. <code>?sort=metadata-&gt;locale</code> sorts by locale.
+Use a numeric index such as <code>metadata-&gt;locales-&gt;0</code> for the first element of an array. URL filter values are strings.
+The database determines how JSON numbers are compared and sorted.</p>
+<p>List <code>metadata</code> in <code>SortableBy</code> to allow sorting within the column. If a JSON key contains a literal dot, declare it explicitly, as in <code>#[SortableBy(['metadata', 'metadata-&gt;section.name'])]</code>.</p>
+<p>To display the locale in a table, cast <code>metadata</code> to an <code>array</code> on the model and render the value.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'metadata-&gt;locale'</span>, <span class="hl-value">'Locale'</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">fn</span> (<span class="hl-injection"><span class="hl-type">Post</span> $post</span>) <span class="hl-operator">=&gt;</span> <span class="hl-function">e</span>($post<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">metadata</span>[<span class="hl-value">'locale'</span>] ?? <span class="hl-value">''</span>));
+</code></pre>
+<h4><a href='#nested-json-keys' id='nested-json-keys'>Nested JSON keys</a></h4>
+<p>What if each post has a title in several languages? Suppose the <code>content</code> column stores
+a separate title for each language.</p>
+<pre><code data-lang="json" class="notranslate">{"<span class="hl-value">ru</span>": {"<span class="hl-value">name</span>": "<span class="hl-json-value">Первые шаги в Laravel</span>"}, "<span class="hl-value">en</span>": {"<span class="hl-value">name</span>": "<span class="hl-json-value">Getting started with Laravel</span>"}}
+</code></pre>
+<p>To search and sort by the Russian title, specify the full path to the key.
+Here we’ll allow it for this query only.</p>
+<pre><code data-lang="php" class="notranslate">$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+    <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'content-&gt;ru-&gt;name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
+    <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'content-&gt;ru-&gt;name'</span>],
+);
+</code></pre>
+<p>Append <code>?filter[content-&gt;ru-&gt;name]=Laravel&amp;sort=-content-&gt;ru-&gt;name</code> to the page URL.
+Orchid applies the same conditions as the following Eloquent query.</p>
+<pre><code data-lang="php" class="notranslate">$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike</span>(<span class="hl-value">'content-&gt;ru-&gt;name'</span>, <span class="hl-value">'%Laravel%'</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderByDesc</span>(<span class="hl-value">'content-&gt;ru-&gt;name'</span>);
+</code></pre>
+<p>Remove the minus sign before <code>content</code> to reverse the sort order.
+Older links with <code>?sort=content.ru.name</code> also work. For filtering, use
+<code>filter[content-&gt;ru-&gt;name]</code> to distinguish a nested key from a related column.</p>
+<h3><a href='#custom-sorting' id='custom-sorting'>Custom sorting</a></h3>
+<p>Suppose featured posts should always come first, even when readers reverse the title order.</p>
+<p>Map a sort key to a class with an <code>__invoke()</code> method. Orchid resolves the class through Laravel’s
+service container and calls the method with the Eloquent query, the key and the direction (<code>asc</code> or <code>desc</code>).</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">TitleSort</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
+</code></pre>
+<p>For example, <code>?sort=-title</code> lists featured posts first. Within each group, titles appear in descending order.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
+
+<span class="hl-keyword">final</span> <span class="hl-keyword">class</span> <span class="hl-type">TitleSort</span>
+{
+    <span class="hl-comment">/** <span class="hl-keyword">@param</span> '<span class="hl-type">asc</span>'|'<span class="hl-type">desc</span>' $direction */</span>
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__invoke</span>(<span class="hl-injection"><span class="hl-type">Builder</span> $query, <span class="hl-keyword">string</span> $property, <span class="hl-keyword">string</span> $direction</span>): <span class="hl-keyword">void</span>
+    {
+        $query
+            <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderByDesc</span>(<span class="hl-value">'featured'</span>)
+            <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</span>($property, $direction);
+    }
+}
+</code></pre>
 <h2><a href='#attribute-inheritance' id='attribute-inheritance'>Attribute inheritance</a></h2>
-<p>Declare <code>AllowedFilters</code> and <code>AllowedSorts</code> on the model class. Each list inherits independently from the nearest
+<p>Declare <code>FilterableBy</code> and <code>SortableBy</code> on the model class. Each list inherits independently from the nearest
 ancestor that declares its attribute. A child declaration replaces the entire list.
-<code>#[AllowedFilters([])]</code> or <code>#[AllowedSorts([])]</code> explicitly disables the inherited list.
+<code>#[FilterableBy([])]</code> or <code>#[SortableBy([])]</code> explicitly disables the inherited list.
 Without a declaration anywhere in the hierarchy, that list is empty. Lists are never automatically merged.</p>
 <p>The old <code>$allowedFilters</code> and <code>$allowedSorts</code> properties are no longer read. Migrate child overrides as well, or they inherit the parent’s attribute. See the <a href="/en/docs/15.x/upgrade">15.x upgrade guide</a>.
 URL allowlists do not replace authorization or tenant restrictions in your application.</p>

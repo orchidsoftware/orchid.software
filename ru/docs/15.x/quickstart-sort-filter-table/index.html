@@ -445,24 +445,26 @@
                             </div>
 
 
-                                                        <head></head><body><p>Это руководство продолжение учебника <a href="/ru/docs/15.x/quickstart-crud">“Управление данными”</a>, в котором мы будем помогать
+                                                        <head></head><body><p>Это руководство — продолжение учебника <a href="/ru/docs/15.x/quickstart-crud">“Управление данными”</a>, в котором мы будем помогать
 пользователю быстрее находить информацию в таблицах.</p>
-<p>Сортировка в таблице полностью основана на автоматическом распознавании <code>Http</code> запроса и применяется к моделям
-<code>Eloquent</code>. Для того чтобы включить её, необходимо добавить трейт <code>Filterable</code> и определить разрешённые колонки:</p>
+<p>Сортировка в таблице полностью основана на автоматическом распознавании HTTP-запроса и применяется к моделям
+Eloquent. Для того чтобы включить её, необходимо добавить трейт <code>Filterable</code> и определить разрешённые колонки:</p>
+<p>Если вы прошли урок <a href="/ru/docs/15.x/quickstart-files">«Управление вложенными файлами»</a>,
+оставьте в модели трейт <code>Attachable</code> и поле <code>hero</code>, как в примере ниже.
+Если вы перешли сюда сразу из урока по CRUD, добавлять их для сортировки не нужно.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedSorts</span>;
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
 <span class="hl-keyword">use</span> Orchid\Attachment\<span class="hl-type">Attachable</span>;
-<span class="hl-keyword">use</span> Orchid\Attachment\Models\<span class="hl-type">Attachment</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">SortableBy</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
 <span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">AsSource</span>;
 
-#[<span class="hl-function">AllowedSorts</span>([
+#[<span class="hl-function">SortableBy</span>([
     <span class="hl-value">'id'</span>,
     <span class="hl-value">'title'</span>,
     <span class="hl-value">'created_at'</span>,
-    <span class="hl-value">'updated_at'</span>
+    <span class="hl-value">'updated_at'</span>,
 ])]
 <span class="hl-keyword">class</span> <span class="hl-type">Post</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
 {
@@ -478,12 +480,12 @@
         <span class="hl-value">'description'</span>,
         <span class="hl-value">'body'</span>,
         <span class="hl-value">'author'</span>,
-        <span class="hl-value">'hero'</span>
+        <span class="hl-value">'hero'</span>,
     ];
 }
 </code></pre>
-<p>Теперь при вызове метода <code>filters</code> запрос к базе данных будет модифицирован. В методе источника данных у экрана
-<code>PostListScreen</code>, это будет выглядеть следующим образом:</p>
+<p>Теперь при вызове метода <code>filters()</code> Orchid применит сортировку из URL к запросу Eloquent.
+В методе <code>query()</code> экрана <code>PostListScreen</code> это будет выглядеть следующим образом.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
  * Query data.
  *
@@ -492,26 +494,24 @@
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">query</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [
-        <span class="hl-value">'posts'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>()
+        <span class="hl-value">'posts'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>(),
     ];
 }
 </code></pre>
-<p>Теперь данные будут различными, в зависимости от параметров в <code>url</code> адресе, например:</p>
+<p>Теперь порядок записей зависит от параметра <code>sort</code> в адресной строке. Попробуйте открыть обе ссылки.</p>
 <ul>
-<li><code>http://localhost:8000/admin/posts?sort=id</code> – Записи по возрастанию идентифицирующего номера</li>
-<li><code>http://localhost:8000/admin/posts?sort=-id</code> – Сортировка по убыванию</li>
+<li><code>http://localhost:8000/admin/posts?sort=id</code> — записи по возрастанию ID.</li>
+<li><code>http://localhost:8000/admin/posts?sort=-id</code> — записи по убыванию ID.</li>
 </ul>
-<blockquote>
-<p><strong>Обратите внимание.</strong> Таким способом вы не можете сортировать связанные модели.</p>
-</blockquote>
+<p>Если убрать параметр <code>sort</code>, сработает <code>defaultSort('id')</code> и записи снова будут отсортированы по возрастанию ID.</p>
 <p>Для того чтобы отобразить в графическом интерфейсе возможность сортировки, мы должны вызвать метод <code>sort</code> для
 необходимых колонок таблицы в <code>PostListLayout</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Layouts;
 
 <span class="hl-keyword">use</span> App\Models\<span class="hl-type">Post</span>;
-<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-constant"><span class="hl-type">TD</span></span>;
 <span class="hl-keyword">use</span> Orchid\Screen\Actions\<span class="hl-type">Link</span>;
 <span class="hl-keyword">use</span> Orchid\Screen\Layouts\<span class="hl-type">Table</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-constant"><span class="hl-type">TD</span></span>;
 
 <span class="hl-keyword">class</span> <span class="hl-type">PostListLayout</span> <span class="hl-keyword">extends</span> <span class="hl-template">Table</span>
 {
@@ -544,21 +544,24 @@
     }
 }
 </code></pre>
-<p>После этого заголовок колонки будет реагировать на нажатие и менять положение сортировки.</p>
-<p>Трейт <code>Filterable</code> позволяет устанавливать не только сортировку, но и простую <code>Http</code> фильтрацию. Для её установки
-вернёмся к модели и добавим новое свойство:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
-<span class="hl-keyword">use</span> Orchid\Attachment\<span class="hl-type">Attachable</span>;
-<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">AsSource</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedFilters</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Like</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedSorts</span>;
+<p>Теперь при нажатии на заголовок колонки записи будут отсортированы по её значению.
+Нажмите ещё раз, чтобы изменить направление сортировки.</p>
+<p>Трейт <code>Filterable</code> позволяет также фильтровать записи. Вернёмся к модели <code>Post</code> и добавим атрибут
+<code>FilterableBy</code>. Для колонки <code>title</code> выберем <code>Like</code>, чтобы искать публикации по части заголовка.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
-#[<span class="hl-function">AllowedFilters</span>([
+<span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Attachment\<span class="hl-type">Attachable</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">FilterableBy</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">SortableBy</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Like</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">AsSource</span>;
+
+#[<span class="hl-function">FilterableBy</span>([
     <span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 ])]
-#[<span class="hl-function">AllowedSorts</span>([<span class="hl-value">'id'</span>, <span class="hl-value">'title'</span>, <span class="hl-value">'created_at'</span>, <span class="hl-value">'updated_at'</span>])]
+#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'id'</span>, <span class="hl-value">'title'</span>, <span class="hl-value">'created_at'</span>, <span class="hl-value">'updated_at'</span>])]
 <span class="hl-keyword">class</span> <span class="hl-type">Post</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
 {
     <span class="hl-keyword">use</span> <span class="hl-type">AsSource, Attachable, Filterable</span>;
@@ -566,24 +569,25 @@
     <span class="hl-comment">// Keep the remaining model traits, properties, and methods.</span>
 }
 </code></pre>
-<p>А затем вызовем новый метод <code>filter</code> с текстовым типом для колонки с заголовком:</p>
+<p>А затем вызовем метод <code>filter()</code> для этой колонки в <code>PostListLayout</code>. Передадим ему текстовое поле <code>Input</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Input</span>;
 
 <span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'title'</span>)
-   <span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>()
-   <span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>(<span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>())
-   <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">function</span> (<span class="hl-injection"><span class="hl-type">Post</span> $post</span>) {
-       <span class="hl-keyword">return</span> <span class="hl-type">Link</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>($post<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">title</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'orchid.post.edit'</span>, $post);
-   }),
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>(<span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>())
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">function</span> (<span class="hl-injection"><span class="hl-type">Post</span> $post</span>) {
+        <span class="hl-keyword">return</span> <span class="hl-type">Link</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>($post<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">title</span>)
+            <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'orchid.post.edit'</span>, $post);
+    });
 </code></pre>
-<p>После этого рядом с именем колонки появится иконка открывающая текстовое поле, устанавливая значение которого можно
-фильтровать результаты.</p>
-<blockquote>
-<p><strong>Обратите внимание.</strong> Такое выражение будет выполнять <code>sql</code> с фильтрацией <code>like</code>. Для того чтобы поиск был не
-чувствительным к регистру, вам необходимо проверить кодировку базы данных.</p>
-</blockquote>
-<p>Теперь наша таблица обладает некоторой интерактивностью и помогает пользователю быстрее найти информацию. Для детального
-знакомства и для создания сложных фильтров, необходимо ознакомиться с разделом <a href="/ru/docs/15.x/filters">“Фильтрация”</a>.</p>
+<p>Вызов <code>filter()</code> без аргументов тоже создаёт текстовое поле. За поиск по части заголовка отвечает
+<code>Like</code> в атрибуте модели. Чувствительность поиска к регистру зависит от базы данных и её настроек.</p>
+<p>После этого рядом с названием колонки появится иконка. Нажмите на неё, введите <code>Laravel</code> и примените
+фильтр. В таблице останутся публикации, в заголовке которых встречается <code>Laravel</code>.</p>
+<p>Попробуйте теперь нажать на заголовок колонки <strong>Created</strong>. Порядок записей изменится, а фильтр сохранится.
+Тот же результат можно получить, открыв <code>/admin/posts?filter[title]=Laravel&amp;sort=created_at</code>.</p>
+<p>Теперь наша таблица помогает пользователю быстрее находить публикации. О создании сложных фильтров
+читайте в разделе <a href="/ru/docs/15.x/filters">«Фильтрация»</a>.</p>
 </body>
 
                                                                         </main>

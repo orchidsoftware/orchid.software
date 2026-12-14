@@ -552,31 +552,33 @@ maintain a secure and polished interface.</p>
 <span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'last_name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">align</span>(<span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-constant">ALIGN_RIGHT</span>);
 </code></pre>
 <h2><a href='#sorting' id='sorting'>Sorting</a></h2>
-<p>Sorting the selection should be done in the <code>query</code> screen, for models, you can use automatic <code>http</code>
-<a href="/en/docs/15.x/filters#automatic-http-filtering-and-sorting">sorting and filtering</a></p>
-<p>To enable active sorting by this column you must specify the <code>sort</code> method:</p>
+<p>Set the order of the rows in your screen’s <code>query()</code> method. For Eloquent models, you can use
+<a href="/en/docs/15.x/filters#handling-http-parameters">automatic sorting and filtering</a>.</p>
+<p>Add <code>sort()</code> to a column to let readers change the order by clicking its heading.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'last_name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>();
 </code></pre>
 <h2><a href='#filtration' id='filtration'>Filtration</a></h2>
-<p>When building simple tables, the use of separate filters may seem overkill. Therefore, you can display the field for
-filtering right above the column heading.</p>
-<p>It will only define the visible part. You can specify the filtering logic yourself or rely on “Automatic HTTP
-Filtering.” You can find out more on the
-<a href="/en/docs/15.x/filters#automatic-http-filtering-and-sorting">“Eloquent Filters” page</a>.</p>
-<p>To add a field, call the filter method and pass the instance of the class you would like to display:</p>
+<p>The <code>filter()</code> method adds a text field to the column heading. You can write the search conditions
+in your screen’s <code>query()</code> method or use the model’s filters.</p>
+<p>Pass a field to <code>filter()</code> to change the field type or specify an input mask.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'SKU'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>(<span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">mask</span>(<span class="hl-value">'A-999999'</span>));
 
 <span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'color'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>(
     <span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>()
         <span class="hl-delimeter">-&gt;</span><span class="hl-function">options</span>([<span class="hl-value">'red'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'Red'</span>, <span class="hl-value">'green'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'Green'</span>])
         <span class="hl-delimeter">-&gt;</span><span class="hl-keyword"><span class="hl-function">empty</span></span>()
-),
-
+);
 </code></pre>
-<blockquote>
-<p><strong>Note:</strong> there is no need to specify the field name. It will be delivered and overwritten automatically by the column
-name.</p>
-</blockquote>
+<p>Orchid uses the column key from <code>TD::make()</code> as the field name. For example, to filter and sort users
+by the city in their profile, use the same path you allowed in the
+<a href="/en/docs/15.x/filters#handling-http-parameters">model attributes</a>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'profile.city'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>();
+</code></pre>
+<p>In your screen’s <code>query()</code> method, call <code>filters()</code> to apply the filter and sort order.
+Load the profiles with <code>with('profile')</code> so the table can display each city without running
+a separate query for every row.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">with</span>(<span class="hl-value">'profile'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+</code></pre>
 <p>When working with filters, it is possible to use the <code>filterValue()</code> method, which allows you to modify the displayed
 filter values. For example, you can replace an ID value with a display name. Here is an example of using the
 <code>filterValue()</code> method:</p>

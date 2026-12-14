@@ -586,30 +586,33 @@
 <span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'last_name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">align</span>(<span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-constant">ALIGN_RIGHT</span>);
 </code></pre>
 <h2><a href='#sortirovka' id='sortirovka'>Сортировка</a></h2>
-<p>Сортировка выборки должна осуществляться в <code>query</code> экрана, для моделей можно использовать автоматическую <code>http</code>
-<a href="/ru/docs/15.x/filters#avtomaticheskaya-http-filtratsiya-i-sortirovka">сортировку и фильтрацию</a></p>
-<p>Для включения активной возможности сортировки по данному столбцу необходимо указать метод <code>sort</code>:</p>
+<p>В методе <code>query()</code> экрана задайте порядок записей. Для моделей Eloquent можно использовать
+<a href="/ru/docs/15.x/filters#avtomaticeskaia-http-filtraciia-i-sortirovka">автоматическую сортировку и фильтрацию</a>.</p>
+<p>Чтобы пользователь мог изменить порядок записей, добавьте <code>sort()</code> к нужной колонке.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'last_name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>();
 </code></pre>
 <h2><a href='#filtraciia' id='filtraciia'>Фильтрация</a></h2>
-<p>При построении простых таблиц использование отдельных фильтров может показаться излишним. Поэтому Вы можете отобразить
-поле для фильтрации прямо над заголовком столбца.</p>
-<p>Он будет определять только видимую часть. Вы можете указать логику фильтрации самостоятельно или положиться на
-«Автоматическую HTTP фильтрацию». Подробнее вы можете узнать на
-<a href="/en/docs/15.x/filters#automatic-http-filtering-and-sorting">странице “Фильтры”</a>.</p>
-<p>Чтобы добавить поле, вызовите метод фильтра и передайте экземпляр класса, который Вы хотите отобразить:</p>
+<p>Метод <code>filter()</code> добавляет поле поиска в заголовок колонки. По умолчанию это текстовое поле.
+Условия поиска можно задать самостоятельно в методе <code>query()</code> экрана или использовать фильтры модели.</p>
+<p>Чтобы изменить тип поля или задать маску ввода, передайте поле в <code>filter()</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'SKU'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>(<span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">mask</span>(<span class="hl-value">'A-999999'</span>));
 
 <span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'color'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>(
     <span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>()
         <span class="hl-delimeter">-&gt;</span><span class="hl-function">options</span>([<span class="hl-value">'red'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'Red'</span>, <span class="hl-value">'green'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'Green'</span>])
         <span class="hl-delimeter">-&gt;</span><span class="hl-keyword"><span class="hl-function">empty</span></span>()
-),
+);
 </code></pre>
-<blockquote>
-<p><strong>Примечание</strong>: Нет необходимости указывать имя поля. Оно будет доставлено и автоматически перезаписано именем
-столбца.</p>
-</blockquote>
+<p>Orchid берёт имя поля из <code>TD::make()</code>. Например, чтобы искать и сортировать пользователей
+по городу из профиля, укажите тот же путь, который вы разрешили в
+<a href="/ru/docs/15.x/filters#avtomaticeskaia-http-filtraciia-i-sortirovka">атрибутах модели</a>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'profile.city'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>();
+</code></pre>
+<p>В методе <code>query()</code> экрана вызовите <code>filters()</code>, чтобы применить фильтр и сортировку.
+Загрузите профили вместе с пользователями через <code>with('profile')</code>, чтобы таблица могла
+показать город без отдельного запроса для каждой строки.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">with</span>(<span class="hl-value">'profile'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+</code></pre>
 <h2><a href='#sirina' id='sirina'>Ширина</a></h2>
 <p>Управлять шириной ячейки можно используя метод <code>width</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'last_name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">width</span>(<span class="hl-value">'100px'</span>);

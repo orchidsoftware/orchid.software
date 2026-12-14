@@ -21,7 +21,7 @@
 
 
 <meta name="title" content="Фильтры | Orchid - Laravel Admin Panel">
-<meta name="description" content="Фильтры служат для упрощения поиска записей с использованием типичного фильтра.">
+<meta name="description" content="Фильтры помогают пользователю быстрее находить нужные записи.">
 
 
 
@@ -32,14 +32,14 @@
 <meta property="og:url" content="https://orchid.software/ru/docs/15.x/filters"/>
 <meta property="og:locale" content="ru"/>
 <meta property="og:title" content="Фильтры | Orchid - Laravel Admin Panel"/>
-<meta property="og:description" content="Фильтры служат для упрощения поиска записей с использованием типичного фильтра.">
+<meta property="og:description" content="Фильтры помогают пользователю быстрее находить нужные записи.">
 <meta property="og:image" content="https://github.com/orchidsoftware/art/raw/master/orchid-share.jpg">
 
 
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:url" content="https://orchid.software/ru/docs/15.x/filters">
 <meta name="twitter:title" content="Фильтры | Orchid - Laravel Admin Panel">
-<meta name="twitter:description" content="Фильтры служат для упрощения поиска записей с использованием типичного фильтра.">
+<meta name="twitter:description" content="Фильтры помогают пользователю быстрее находить нужные записи.">
 <meta name="twitter:image" content="https://github.com/orchidsoftware/art/raw/master/orchid-share.jpg">
 
     <meta http-equiv="Content-Security-Policy" content="frame-ancestors metrika.yandex.ru metrika.yandex.by metrica.yandex.com metrica.yandex.com.tr webvisor.com *.webvisor.com;">
@@ -456,31 +456,86 @@
                             <li class="item" data-level="h2">
                     <a href="#avtomaticeskaia-http-filtraciia-i-sortirovka">Автоматическая HTTP фильтрация и сортировка</a>
                 </li>
+                            <li class="item" data-level="h3">
+                    <a href="#filtry-i-sortirovki-dlia-odnogo-zaprosa">Фильтры и сортировки для одного запроса</a>
+                </li>
+                            <li class="item" data-level="h3">
+                    <a href="#peredaca-http-zaprosa">Передача HTTP-запроса</a>
+                </li>
+                            <li class="item" data-level="h3">
+                    <a href="#znaceniia-json">Значения JSON</a>
+                </li>
+                            <li class="item" data-level="h4">
+                    <a href="#vlozennye-kliuci-json">Вложенные ключи JSON</a>
+                </li>
+                            <li class="item" data-level="h3">
+                    <a href="#polzovatelskaia-sortirovka">Пользовательская сортировка</a>
+                </li>
                             <li class="item" data-level="h2">
                     <a href="#nasledovanie-atributov">Наследование атрибутов</a>
                 </li>
                     </ul>
     </nav>
-                            <head></head><body><p>Фильтры служат для упрощения поиска записей с использованием типичного фильтра. Например, если вы хотите отфильтровать
-каталог продуктов по атрибутам, брендам и т.п. Выборка значений основана на параметрах Http запросов.</p>
-<blockquote>
-<p>Это не является готовым решением или универсальным средством, вы должны расширить структуру для своих конкретных
-приложений.</p>
-</blockquote>
+                            <head></head><body><p>Фильтры помогают пользователю быстрее находить нужные записи. Например, в каталоге
+можно отобрать товары по бренду и цене. Значения для фильтрации берутся из параметров HTTP-запроса.</p>
+<p>В списке пользователей можно искать по имени, фильтровать по городу из профиля и сортировать
+по дате регистрации. Вот как будут выглядеть параметры в адресной строке.</p>
+<table>
+<thead>
+<tr>
+<th>Что нужно сделать</th>
+<th>Параметры запроса</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Найти пользователей по имени</td>
+<td><code>?filter[name]=Alex</code></td>
+</tr>
+<tr>
+<td>Показать недавно зарегистрированных первыми</td>
+<td><code>?sort=-created_at</code></td>
+</tr>
+<tr>
+<td>Отсортировать по имени, а при совпадении имён — по убыванию ID</td>
+<td><code>?sort[]=name&amp;sort[]=-id</code></td>
+</tr>
+<tr>
+<td>Выбрать пользователей с профилем в Париже</td>
+<td><code>?filter[profile.city]=Paris</code></td>
+</tr>
+<tr>
+<td>Отсортировать по городу в обратном алфавитном порядке</td>
+<td><code>?sort=-profile.city</code></td>
+</tr>
+<tr>
+<td>Выбрать пользователей с английской локалью в JSON</td>
+<td><code>?filter[metadata-&gt;locale]=en</code></td>
+</tr>
+<tr>
+<td>Отсортировать по значению в JSON</td>
+<td><code>?sort=metadata-&gt;locale</code></td>
+</tr>
+</tbody>
+</table>
+<p>Используйте одно и то же имя в атрибутах модели, в <code>TD::make()</code> и в URL.
+Точка в <code>profile.city</code> обозначает переход к связанной модели, а <code>-&gt;</code> в <code>metadata-&gt;locale</code> — <a href="/ru/docs/15.x/filters#znaceniia-json">ключ внутри JSON</a>.</p>
+<p>В разделе <a href="/ru/docs/15.x/filters#avtomaticeskaia-http-filtraciia-i-sortirovka">«Автоматическая HTTP фильтрация и сортировка»</a>
+показано, как разрешить эти параметры в модели.</p>
 <h2><a href='#klassiceskii-filtr' id='klassiceskii-filtr'>Классический фильтр</a></h2>
-<p>Для создания сложных запросов, вы можете использовать фильтры Eloquent, которые позволяют вам полностью управлять собой.
-Существует команда для создания нового фильтра:</p>
-<pre><code data-lang="php" class="notranslate">php artisan orchid:filter QueryFilter
+<p>Для сложных условий вы можете создать собственный фильтр Eloquent. Например, найдём записи, у которых значение колонки <code>demo</code> совпадает с параметром <code>query</code>. Для создания фильтра выполните команду.</p>
+<pre><code data-lang="shell" class="notranslate">php artisan orchid:filter QueryFilter
 </code></pre>
-<p>Это создаст класс фильтра в папке <code>app/Http/Filters</code>. Пример фильтра:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Http\Filters;
+<p>Это создаст класс фильтра в папке <code>app/Orchid/Filters</code>. Пример фильтра:</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Filters;
 
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filter</span>;
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filter</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Field</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Input</span>;
 
 <span class="hl-keyword">class</span> <span class="hl-type">QueryFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
 {
-
     <span class="hl-comment">/**
      * <span class="hl-keyword">@var</span> <span class="hl-keyword">array</span>
      */</span>
@@ -499,14 +554,14 @@
     <span class="hl-comment">/**
      * <span class="hl-keyword">@return</span> <span class="hl-type">Field</span>[]
      */</span>
-    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">display</span>() : <span class="hl-keyword">array</span>
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">display</span>(): <span class="hl-keyword">array</span>
     {
         <span class="hl-keyword">return</span> [
-            <span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'email'</span>)
+            <span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'query'</span>)
                 <span class="hl-delimeter">-&gt;</span><span class="hl-function">type</span>(<span class="hl-value">'text'</span>)
-                <span class="hl-delimeter">-&gt;</span><span class="hl-function">value</span>(<span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'email'</span>))
+                <span class="hl-delimeter">-&gt;</span><span class="hl-function">value</span>(<span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'query'</span>))
                 <span class="hl-delimeter">-&gt;</span><span class="hl-function">placeholder</span>(<span class="hl-value">'Search...'</span>)
-                <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'Search'</span>)
+                <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'Search'</span>),
         ];
     }
 }
@@ -516,22 +571,22 @@
 <blockquote>
 <p><strong>Примечание.</strong> Вы можете использовать одни и те же фильтры для разных моделей.</p>
 </blockquote>
-<p>Для использования фильтров требуется подключить трейт <code>Orchid\Filter\Filterable</code> в вашу модель и передавать в функцию
+<p>Для использования фильтров требуется подключить трейт <code>Orchid\Filters\Filterable</code> в вашу модель и передавать в функцию
 <code>filters</code> массив классов:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">QueryFilter</span>;
 
-<span class="hl-type">Model</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>([<span class="hl-type">Filter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
+<span class="hl-type">Model</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>([<span class="hl-type">QueryFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <h2><a href='#selection' id='selection'>Selection</a></h2>
 <p>Когда вам нужно отобразить фильтры и применить их к модели, их удобнее сгруппировать, создав отдельный слой «Selection».
 Для создания нового слоя выполните команду:</p>
-<pre><code data-lang="php" class="notranslate">php artisan orchid:selection MySelection
+<pre><code data-lang="shell" class="notranslate">php artisan orchid:selection MySelection
 </code></pre>
 <p>В этом классе есть один-единственный метод, в котором необходимо перечислить все фильтры, которые должны отображаться и
 применяться, например:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Layouts;
 
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filter</span>;
 <span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">CreatedFilter</span>;
 <span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">SearchFilter</span>;
 <span class="hl-keyword">use</span> Orchid\Screen\Layouts\<span class="hl-type">Selection</span>;
@@ -539,13 +594,13 @@
 <span class="hl-keyword">class</span> <span class="hl-type">MySelection</span> <span class="hl-keyword">extends</span> <span class="hl-template">Selection</span>
 {
     <span class="hl-comment">/**
-     * <span class="hl-keyword">@return</span> <span class="hl-type">Filter</span>[]
+     * <span class="hl-keyword">@return</span> <span class="hl-type">class</span>-<span class="hl-keyword">string</span>&lt;\Orchid\<span class="hl-type">Filter</span>s\<span class="hl-type">Filter</span>&gt;[]
      */</span>
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
     {
         <span class="hl-keyword">return</span> [
-          <span class="hl-type">SearchFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-          <span class="hl-type">CreatedFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>
+            <span class="hl-type">SearchFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+            <span class="hl-type">CreatedFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
         ];
     }
 }
@@ -554,7 +609,7 @@
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Model</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-type">MySelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <p>Поскольку это слой, его также можно использовать для отображения полей на экране:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Support\Facades\<span class="hl-type">Layout</span>;
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Layouts\<span class="hl-type">MySelection</span>;
 
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">layout</span>(): <span class="hl-keyword">array</span>
 {
@@ -564,34 +619,35 @@
 }
 </code></pre>
 <h2><a href='#avtomaticeskaia-http-filtraciia-i-sortirovka' id='avtomaticeskaia-http-filtraciia-i-sortirovka'>Автоматическая HTTP фильтрация и сортировка</a></h2>
-<p>Для реагирования на HTTP параметры, модель должна включать в себя <code>Filterable</code>, а так же определение доступных
-атрибутов:</p>
+<p>Чтобы модель реагировала на параметры HTTP-запроса, добавьте трейт <code>Filterable</code> и укажите доступные колонки.
+В атрибуте <code>FilterableBy</code> для каждой колонки задайте класс фильтра, а в <code>SortableBy</code> перечислите колонки, по которым можно сортировать записи.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedFilters</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedSorts</span>;
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">FilterableBy</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">SortableBy</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Like</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Where</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereIn</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereDate</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereMaxMin</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereDateStartEnd</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereDateBetween</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereIn</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">WhereMinMax</span>;
 
-#[<span class="hl-function">AllowedFilters</span>([
+#[<span class="hl-function">FilterableBy</span>([
     <span class="hl-value">'id'</span>            <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
     <span class="hl-value">'user_id'</span>       <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereIn</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-    <span class="hl-value">'rating'</span>        <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereMaxMin</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+    <span class="hl-value">'rating'</span>        <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereMinMax</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
     <span class="hl-value">'content'</span>       <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
     <span class="hl-value">'publish_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDate</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-    <span class="hl-value">'created_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDateStartEnd</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-    <span class="hl-value">'deleted_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDateStartEnd</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+    <span class="hl-value">'created_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDateBetween</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+    <span class="hl-value">'deleted_at'</span>    <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereDateBetween</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 ])]
-#[<span class="hl-function">AllowedSorts</span>([
+#[<span class="hl-function">SortableBy</span>([
     <span class="hl-value">'id'</span>,
     <span class="hl-value">'user_id'</span>,
     <span class="hl-value">'rating'</span>,
+    <span class="hl-value">'content'</span>,
     <span class="hl-value">'publish_at'</span>,
     <span class="hl-value">'created_at'</span>,
     <span class="hl-value">'deleted_at'</span>,
@@ -601,40 +657,159 @@
     <span class="hl-keyword">use</span> <span class="hl-type">Filterable</span>;
 }
 </code></pre>
-<p>Использование заключается в вызове метода <code>filters</code>:</p>
+<p>Теперь вызовите метод <code>filters()</code> при построении запроса.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
-<blockquote>
-<p><strong>Примечание.</strong> Автоматические HTTP фильтры не будут работать с отношениями. Если вас это интересует, вы можете
-использовать классический фильтр, описанный выше.</p>
-</blockquote>
-<p>Как будет реагировать сортировка на HTTP параметры:</p>
-<pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?sort=content</span>
+<p>Посмотрим, как параметры из адресной строки влияют на запрос к базе данных.
+Если пользователь помнит лишь часть текста, ему достаточно ввести её в поле поиска.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// ?filter[content]=Laravel</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike</span>(<span class="hl-value">'content'</span>, <span class="hl-value">'%Laravel%'</span>);
+
+<span class="hl-comment">// ?filter[user_id]=1,2,3</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</span>(<span class="hl-value">'user_id'</span>, [<span class="hl-number">1</span>, <span class="hl-number">2</span>, <span class="hl-number">3</span>]);
+</code></pre>
+<p>Фильтр <code>WhereIn</code> также принимает массив, например <code>?filter[user_id][]=1&amp;filter[user_id][]=2</code>.
+Для точного совпадения используйте <code>Where</code>, а для поиска без учёта регистра в PostgreSQL — <code>ILike</code>.</p>
+<p>А если мы хотим найти публикации с рейтингом не ниже четырёх, созданные с начала года?
+У <code>WhereMinMax</code> и <code>WhereDateBetween</code> можно указать обе границы или любую из них.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// ?filter[rating][min]=4&amp;filter[created_at][start]=2026-01-01</span>
+$model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'rating'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-number">4</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">whereDate</span>(<span class="hl-value">'created_at'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-value">'2026-01-01'</span>);
+</code></pre>
+<p>Для верхней границы укажите <code>max</code> или <code>end</code> соответственно. Для диапазона с двумя границами
+подойдёт и <code>WhereBetween</code>. Например, для <code>'price' =&gt; WhereBetween::class</code> передайте
+<code>?filter[price][]=10&amp;filter[price][]=20</code>. Для поиска за конкретную дату используйте <code>WhereDate</code>.
+Все эти классы находятся в <code>Orchid\Filters\Types</code>.</p>
+<p>Как найти пользователей из Парижа, если город хранится в профиле? Если у модели <code>User</code> есть
+связь <code>profile()</code>, укажите имя связи и колонку через точку в атрибуте <code>FilterableBy</code>.</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([
+    <span class="hl-value">'name'</span>         <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+    <span class="hl-value">'profile.city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+])]
+</code></pre>
+<p>Теперь <code>User::filters()</code> выберет пользователей из Парижа по запросу <code>?filter[profile.city]=Paris</code>.</p>
+<p>Вернёмся к модели <code>Post</code>. Чтобы отсортировать публикации по убыванию, добавьте <code>-</code> перед именем колонки.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?sort=content</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</span>(<span class="hl-value">'content'</span>, <span class="hl-value">'asc'</span>);
 
-http:<span class="hl-comment">//example.com/demo?sort=-content</span>
+<span class="hl-comment">// http://example.com/demo?sort=-content</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</span>(<span class="hl-value">'content'</span>, <span class="hl-value">'desc'</span>);
 </code></pre>
-<p>Отличным способом будет использовать такую сортировку в таблицах. Для того чтобы заголовки колонки стали активными, используйте:</p>
+<p>Чтобы отсортировать записи по нескольким колонкам, передайте <code>?sort[]=-rating&amp;sort[]=id</code>.
+Первыми будут записи с наибольшим рейтингом, а при одинаковом рейтинге — с меньшим ID.
+Если колонка повторяется, первое упоминание задаёт её место, а последнее — направление.
+Если порядок ещё не задан, сработает <code>defaultSort('id')</code>.</p>
+<p>Чтобы сортировать пользователей по городу, добавьте <code>profile.city</code> в атрибут <code>SortableBy</code> модели <code>User</code>.</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'name'</span>, <span class="hl-value">'profile.city'</span>])]
+</code></pre>
+<p>Параметр <code>?sort=profile.city</code> упорядочит пользователей по городу в алфавитном порядке, а <code>?sort=-profile.city</code> — в обратном. Пользователи без профиля останутся в списке.</p>
+<p>Сортировка поддерживает прямые связи <code>HasOne</code> и неполиморфные связи <code>BelongsTo</code>.
+Если у пользователя несколько профилей, определите связь <code>profile()</code> через <code>latestOfMany()</code>,
+чтобы фильтр, сортировка и таблица использовали один и тот же профиль.</p>
+<p>В <a href="/ru/docs/15.x/table#filtraciia">примере таблицы</a> показано, как вывести город и добавить поиск по нему.
+Для обычной колонки <code>name</code> достаточно вызвать <code>sort()</code>, чтобы сделать её заголовок активным.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-constant"><span class="hl-type">TD</span></span>;
 
 <span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>();
 </code></pre>
-<p>Автоматическая сортировка и фильтрация HTTP запросов не будут работать с полями моделей, полученными через связи. Если
-вам необходима сортировка или фильтрация по таким полям, вы можете воспользоваться сторонними пакетами, например
-<a href="https://github.com/kirschbaum-development/eloquent-power-joins">Eloquent Power Joins</a>. С его помощью можно решить эту
-проблему:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">orderByPowerJoins</span>(<span class="hl-value">'profile.city'</span>);
-<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">orderByPowerJoins</span>(<span class="hl-value">'profile.city'</span>, <span class="hl-value">'desc'</span>);
+<p>Если для колонки разрешён и поиск, добавьте <code>filter()</code>. Вот пример для колонки <code>content</code> модели <code>Post</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'content'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>();
 </code></pre>
-<p>Однако вам потребуется самостоятельно написать обработчик для HTTP-параметров sort и filter, так как пакет не
-автоматически распознает, что знак <code>-</code> перед названием поля означает порядок сортировки “desc”, а также каким образом
-применять фильтры. Вы можете сделать это используя “Фильтр”. Кроме того, следует использовать методы пакета только в
-случае сортировки или фильтрации по полям, доступным через связи.</p>
+<h3><a href='#filtry-i-sortirovki-dlia-odnogo-zaprosa' id='filtry-i-sortirovki-dlia-odnogo-zaprosa'>Фильтры и сортировки для одного запроса</a></h3>
+<p>В аргументах <code>filterableBy</code> и <code>sortableBy</code> можно указать доступные на экране колонки.
+Например, <code>withCount('posts')</code> добавляет к запросу колонку <code>posts_count</code>. Разрешите сортировку
+по ней только на этом экране.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">withCount</span>(<span class="hl-value">'posts'</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+        <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
+        <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'name'</span>, <span class="hl-value">'posts_count'</span>],
+    )
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+</code></pre>
+<p>По запросу <code>?filter[name]=Alex&amp;sort=-posts_count</code> вы получите пользователей, чьи имена содержат
+Alex. Первыми будут пользователи с наибольшим количеством публикаций.</p>
+<p>Каждый аргумент заменяет соответствующий список модели только для этого запроса. Пропустите
+аргумент, чтобы сохранить список модели, или передайте <code>[]</code>, чтобы его отключить. Например, <code>filters(sortableBy: ['posts_count'])</code> сохраняет фильтры модели и разрешает сортировку только
+по количеству публикаций.</p>
+<h3><a href='#peredaca-http-zaprosa' id='peredaca-http-zaprosa'>Передача HTTP-запроса</a></h3>
+<p>По умолчанию <code>filters()</code> использует текущий HTTP-запрос Laravel. Чтобы выбрать другой запрос, передайте его в <code>HttpFilter</code>. Orchid читает значения фильтров и порядок сортировки при вызове
+<code>filters()</code>, поэтому учитывает изменения, внесённые после создания <code>HttpFilter</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">HttpFilter</span>;
+
+$filter <span class="hl-operator">=</span> <span class="hl-constant">new</span> <span class="hl-type">HttpFilter</span>($request);
+
+$request<span class="hl-delimeter">-&gt;</span><span class="hl-function">merge</span>([<span class="hl-value">'sort'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'-created_at'</span>]);
+
+$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">httpFilter</span>: $filter)<span class="hl-delimeter">-&gt;</span><span class="hl-function">get</span>();
+</code></pre>
+<p>Фильтры колонок и пользовательские фильтры, переданные в <code>filters()</code> напрямую или через
+<code>Selection</code>, получают один и тот же HTTP-запрос. В пользовательском фильтре можно прочитать
+заголовок через <code>$this-&gt;request-&gt;header('X-Locale')</code>. Если фильтр изменит запрос, следующие
+фильтры увидят изменения.</p>
+<h3><a href='#znaceniia-json' id='znaceniia-json'>Значения JSON</a></h3>
+<p>Допустим, в колонке <code>metadata</code> хранятся язык публикации и список доступных переводов.</p>
+<pre><code data-lang="json" class="notranslate">{"<span class="hl-value">locale</span>": "<span class="hl-json-value">en</span>", "<span class="hl-value">locales</span>": ["<span class="hl-json-value">en</span>", "fr"]}
+</code></pre>
+<p>Чтобы обратиться к значению в колонке JSON, используйте <code>-&gt;</code>.</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'metadata-&gt;locale'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
+#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'metadata-&gt;locale'</span>])]
+</code></pre>
+<p><code>?filter[metadata-&gt;locale]=en</code> выбирает записи с английской локалью. <code>?sort=metadata-&gt;locale</code> сортирует их по локали.
+Для первого элемента массива используйте индекс, например <code>metadata-&gt;locales-&gt;0</code>. Значения фильтра приходят из URL
+в виде строк. Правила сравнения и сортировки чисел в JSON зависят от СУБД.</p>
+<p>Укажите <code>metadata</code> в <code>SortableBy</code>, чтобы разрешить сортировку внутри колонки. Если в имени ключа JSON есть точка, объявите его явно, например <code>#[SortableBy(['metadata', 'metadata-&gt;section.name'])]</code>.</p>
+<p>Чтобы вывести локаль в таблице, приведите <code>metadata</code> к типу <code>array</code> в модели и задайте вывод через <code>render()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'metadata-&gt;locale'</span>, <span class="hl-value">'Локаль'</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">fn</span> (<span class="hl-injection"><span class="hl-type">Post</span> $post</span>) <span class="hl-operator">=&gt;</span> <span class="hl-function">e</span>($post<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">metadata</span>[<span class="hl-value">'locale'</span>] ?? <span class="hl-value">''</span>));
+</code></pre>
+<h4><a href='#vlozennye-kliuci-json' id='vlozennye-kliuci-json'>Вложенные ключи JSON</a></h4>
+<p>А если текст публикации хранится на нескольких языках? Допустим, в колонке <code>content</code>
+для каждого языка есть свой заголовок.</p>
+<pre><code data-lang="json" class="notranslate">{"<span class="hl-value">ru</span>": {"<span class="hl-value">name</span>": "<span class="hl-json-value">Первые шаги в Laravel</span>"}, "<span class="hl-value">en</span>": {"<span class="hl-value">name</span>": "<span class="hl-json-value">Getting started with Laravel</span>"}}
+</code></pre>
+<p>Чтобы искать и сортировать по русскому заголовку, укажите весь путь до него.
+В этом примере разрешим его только для одного запроса.</p>
+<pre><code data-lang="php" class="notranslate">$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+    <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'content-&gt;ru-&gt;name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
+    <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'content-&gt;ru-&gt;name'</span>],
+);
+</code></pre>
+<p>Добавьте к адресу страницы <code>?filter[content-&gt;ru-&gt;name]=Laravel&amp;sort=-content-&gt;ru-&gt;name</code>.
+Orchid добавит к запросу те же условия, что и в следующем примере.</p>
+<pre><code data-lang="php" class="notranslate">$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike</span>(<span class="hl-value">'content-&gt;ru-&gt;name'</span>, <span class="hl-value">'%Laravel%'</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderByDesc</span>(<span class="hl-value">'content-&gt;ru-&gt;name'</span>);
+</code></pre>
+<p>Чтобы изменить направление сортировки, уберите минус перед <code>content</code>.
+Старые ссылки с <code>?sort=content.ru.name</code> также работают. Для фильтра используйте
+<code>filter[content-&gt;ru-&gt;name]</code>, чтобы отличить вложенный ключ от поля связанной модели.</p>
+<h3><a href='#polzovatelskaia-sortirovka' id='polzovatelskaia-sortirovka'>Пользовательская сортировка</a></h3>
+<p>Допустим, избранные публикации должны оставаться в начале списка при любом порядке заголовков.</p>
+<p>Укажите для ключа сортировки класс с методом <code>__invoke()</code>. Orchid создаёт обработчик через контейнер Laravel
+и передаёт в метод запрос Eloquent, ключ и направление сортировки (<code>asc</code> или <code>desc</code>).</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">TitleSort</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
+</code></pre>
+<p>Например, при <code>?sort=-title</code> избранные записи идут первыми. Внутри каждой группы заголовки идут по убыванию.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
+
+<span class="hl-keyword">final</span> <span class="hl-keyword">class</span> <span class="hl-type">TitleSort</span>
+{
+    <span class="hl-comment">/** <span class="hl-keyword">@param</span> '<span class="hl-type">asc</span>'|'<span class="hl-type">desc</span>' $direction */</span>
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__invoke</span>(<span class="hl-injection"><span class="hl-type">Builder</span> $query, <span class="hl-keyword">string</span> $property, <span class="hl-keyword">string</span> $direction</span>): <span class="hl-keyword">void</span>
+    {
+        $query
+            <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderByDesc</span>(<span class="hl-value">'featured'</span>)
+            <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</span>($property, $direction);
+    }
+}
+</code></pre>
 <h2><a href='#nasledovanie-atributov' id='nasledovanie-atributov'>Наследование атрибутов</a></h2>
-<p>Объявляйте <code>AllowedFilters</code> и <code>AllowedSorts</code> над классом модели. Каждый список независимо наследуется от ближайшего
+<p>Объявляйте <code>FilterableBy</code> и <code>SortableBy</code> над классом модели. Каждый список независимо наследуется от ближайшего
 родителя с соответствующим атрибутом. Объявление в дочерней модели заменяет весь список.
-<code>#[AllowedFilters([])]</code> или <code>#[AllowedSorts([])]</code> явно отключает унаследованный список.
+<code>#[FilterableBy([])]</code> или <code>#[SortableBy([])]</code> явно отключает унаследованный список.
 Если объявления нет во всей иерархии, список пуст. Автоматического объединения нет.</p>
 <p>Свойства <code>$allowedFilters</code> и <code>$allowedSorts</code> больше не читаются. Перенесите и переопределения в дочерних моделях, иначе начнут действовать атрибуты родителя. См. <a href="/ru/docs/15.x/upgrade">руководство по переходу на 15.x</a>.
 Списки URL-параметров не заменяют авторизацию и ограничения доступа к данным клиента.</p>

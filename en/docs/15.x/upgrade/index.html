@@ -587,13 +587,14 @@ Without either declaration or override, <code>presenter()</code> throws. Review 
 method calls. See <a href="/en/docs/15.x/presenters">presenters</a> and the updated <a href="/en/docs/15.x/global-search">search contract</a>.</p>
 <h2><a href='#url-filters-and-sort-columns' id='url-filters-and-sort-columns'>URL filters and sort columns</a></h2>
 <p>Replace <code>$allowedFilters</code> and <code>$allowedSorts</code> with class attributes:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedFilters</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedSorts</span>;
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">FilterableBy</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">SortableBy</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Like</span>;
 
-#[<span class="hl-function">AllowedFilters</span>([<span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
-#[<span class="hl-function">AllowedSorts</span>([<span class="hl-value">'title'</span>, <span class="hl-value">'created_at'</span>])]
+#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
+#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'title'</span>, <span class="hl-value">'created_at'</span>])]
 <span class="hl-keyword">class</span> <span class="hl-type">Post</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
 {
     <span class="hl-keyword">use</span> <span class="hl-type">Filterable</span>;
@@ -602,6 +603,36 @@ method calls. See <a href="/en/docs/15.x/presenters">presenters</a> and the upda
 <p>The old properties are no longer read. Migrate overrides on child models as well, or the parent’s attribute applies.
 Each list inherits independently. A child attribute replaces the complete list, and <code>[]</code> disables it.
 See <a href="/en/docs/15.x/filters">URL filters</a> for supported filter classes and examples.</p>
+<p>If you already use <code>AllowedFilters</code> or <code>AllowedSorts</code>, rename them to <code>FilterableBy</code> and <code>SortableBy</code>.</p>
+<p>Update imports, filter declarations and the parent class of custom column filters.</p>
+<table>
+<thead>
+<tr>
+<th>Previous class</th>
+<th>New class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Orchid\Filters\BaseHttpEloquentFilter</code></td>
+<td><code>Orchid\Filters\ColumnFilter</code></td>
+</tr>
+<tr>
+<td><code>Orchid\Filters\Types\Ilike</code></td>
+<td><code>Orchid\Filters\Types\ILike</code></td>
+</tr>
+<tr>
+<td><code>Orchid\Filters\Types\WhereDateStartEnd</code></td>
+<td><code>Orchid\Filters\Types\WhereDateBetween</code></td>
+</tr>
+<tr>
+<td><code>Orchid\Filters\Types\WhereMaxMin</code></td>
+<td><code>Orchid\Filters\Types\WhereMinMax</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use the exact casing <code>ILike</code> for PSR-4 autoloading. Existing URLs still work.
+<code>WhereDateBetween</code> accepts <code>start</code> and <code>end</code>, and <code>WhereMinMax</code> accepts <code>min</code> and <code>max</code>.</p>
 <h2><a href='#local-scopes' id='local-scopes'>Local scopes</a></h2>
 <p>Orchid’s local scopes now use Laravel’s <code>Scope</code> attribute. Keep calls such as <code>Post::filters()</code> and
 <code>User::countByDays()</code> unchanged. Migrate custom <code>scope...</code> overrides and direct parent calls to the new method names:</p>

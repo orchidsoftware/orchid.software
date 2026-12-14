@@ -592,13 +592,14 @@ Pivot вложений больше не требует собственного
 методы модели. См. <a href="/ru/docs/15.x/presenters">presenters</a> и <a href="/ru/docs/15.x/global-search">контракт поиска</a>.</p>
 <h2><a href='#url-filtry-i-sortirovka' id='url-filtry-i-sortirovka'>URL-фильтры и сортировка</a></h2>
 <p>Замените <code>$allowedFilters</code> и <code>$allowedSorts</code> атрибутами класса:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedFilters</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedSorts</span>;
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">FilterableBy</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">SortableBy</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Like</span>;
 
-#[<span class="hl-function">AllowedFilters</span>([<span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
-#[<span class="hl-function">AllowedSorts</span>([<span class="hl-value">'title'</span>, <span class="hl-value">'created_at'</span>])]
+#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
+#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'title'</span>, <span class="hl-value">'created_at'</span>])]
 <span class="hl-keyword">class</span> <span class="hl-type">Post</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
 {
     <span class="hl-keyword">use</span> <span class="hl-type">Filterable</span>;
@@ -607,6 +608,36 @@ Pivot вложений больше не требует собственного
 <p>Старые свойства больше не читаются. Перенесите переопределения дочерних моделей, иначе действует атрибут родителя.
 Списки наследуются независимо. Дочерний атрибут заменяет весь список, <code>[]</code> отключает его.
 Примеры и классы условий описаны в разделе <a href="/ru/docs/15.x/filters">фильтрации</a>.</p>
+<p>Если вы уже используете <code>AllowedFilters</code> или <code>AllowedSorts</code>, замените их на <code>FilterableBy</code> и <code>SortableBy</code>.</p>
+<p>Обновите импорты, объявления фильтров и родительский класс собственных фильтров колонок.</p>
+<table>
+<thead>
+<tr>
+<th>Прежний класс</th>
+<th>Новый класс</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Orchid\Filters\BaseHttpEloquentFilter</code></td>
+<td><code>Orchid\Filters\ColumnFilter</code></td>
+</tr>
+<tr>
+<td><code>Orchid\Filters\Types\Ilike</code></td>
+<td><code>Orchid\Filters\Types\ILike</code></td>
+</tr>
+<tr>
+<td><code>Orchid\Filters\Types\WhereDateStartEnd</code></td>
+<td><code>Orchid\Filters\Types\WhereDateBetween</code></td>
+</tr>
+<tr>
+<td><code>Orchid\Filters\Types\WhereMaxMin</code></td>
+<td><code>Orchid\Filters\Types\WhereMinMax</code></td>
+</tr>
+</tbody>
+</table>
+<p>Для автозагрузки по PSR-4 соблюдайте регистр в имени <code>ILike</code>. Менять URL не нужно.
+<code>WhereDateBetween</code> по-прежнему принимает <code>start</code> и <code>end</code>, а <code>WhereMinMax</code> — <code>min</code> и <code>max</code>.</p>
 <h2><a href='#lokalnye-scopes' id='lokalnye-scopes'>Локальные scopes</a></h2>
 <p>Scopes Orchid используют атрибут Laravel <code>Scope</code>. Вызовы <code>Post::filters()</code> и <code>User::countByDays()</code> сохраняются.
 Переведите собственные переопределения <code>scope...</code> и прямые вызовы родителей на новые имена методов:</p>

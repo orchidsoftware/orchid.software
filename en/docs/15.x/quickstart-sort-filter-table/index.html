@@ -441,22 +441,24 @@
 
                                                         <head></head><body><p>This guide is a continuation of the <a href="/en/docs/15.x/quickstart-crud">Data Management</a> tutorial, in which we will help the user
 find information in tables faster.</p>
-<p>The sorting in the table is based entirely on the automatic recognition of the <code>Http</code> request and is applicable to the
+<p>The sorting in the table is based entirely on the automatic recognition of the HTTP request and is applicable to the
 <code>Eloquent</code> models. To enable it, you need to add the <code>Filterable</code> trait and define the allowed columns:</p>
+<p>If you followed the <a href="/en/docs/15.x/quickstart-files">file attachments tutorial</a>, keep the <code>Attachable</code>
+trait and the <code>hero</code> field as shown below. If you came straight from the CRUD tutorial, you can
+skip both.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedSorts</span>;
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
 <span class="hl-keyword">use</span> Orchid\Attachment\<span class="hl-type">Attachable</span>;
-<span class="hl-keyword">use</span> Orchid\Attachment\Models\<span class="hl-type">Attachment</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">SortableBy</span>;
 <span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
 <span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">AsSource</span>;
 
-#[<span class="hl-function">AllowedSorts</span>([
+#[<span class="hl-function">SortableBy</span>([
     <span class="hl-value">'id'</span>,
     <span class="hl-value">'title'</span>,
     <span class="hl-value">'created_at'</span>,
-    <span class="hl-value">'updated_at'</span>
+    <span class="hl-value">'updated_at'</span>,
 ])]
 <span class="hl-keyword">class</span> <span class="hl-type">Post</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
 {
@@ -472,7 +474,7 @@ find information in tables faster.</p>
         <span class="hl-value">'description'</span>,
         <span class="hl-value">'body'</span>,
         <span class="hl-value">'author'</span>,
-        <span class="hl-value">'hero'</span>
+        <span class="hl-value">'hero'</span>,
     ];
 }
 </code></pre>
@@ -486,26 +488,24 @@ find information in tables faster.</p>
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">query</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [
-        <span class="hl-value">'posts'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>()
+        <span class="hl-value">'posts'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>(),
     ];
 }
 </code></pre>
-<p>Now the data will be different, depending on the parameters in the <code>url</code> address, for example:</p>
+<p>The order of the posts now depends on the <code>sort</code> parameter in the URL. Try opening both links.</p>
 <ul>
-<li><code>http://localhost:8000/admin/posts?sort=id</code> – Records in ascending order of identification number</li>
-<li><code>http://localhost:8000/admin/posts?sort=-id</code> – Sort descending</li>
+<li><code>http://localhost:8000/admin/posts?sort=id</code> orders posts by ID in ascending order.</li>
+<li><code>http://localhost:8000/admin/posts?sort=-id</code> orders posts by ID in descending order.</li>
 </ul>
-<blockquote>
-<p><strong>Note.</strong> In this way, you cannot sort related models.</p>
-</blockquote>
+<p>Remove <code>sort</code> from the URL and <code>defaultSort('id')</code> will put the posts back in ascending ID order.</p>
 <p>To display the sorting feature in the graphical interface, call the <code>sort</code> method for the necessary table columns in the
 <code>PostListLayout</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Layouts;
 
 <span class="hl-keyword">use</span> App\Models\<span class="hl-type">Post</span>;
-<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-constant"><span class="hl-type">TD</span></span>;
 <span class="hl-keyword">use</span> Orchid\Screen\Actions\<span class="hl-type">Link</span>;
 <span class="hl-keyword">use</span> Orchid\Screen\Layouts\<span class="hl-type">Table</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-constant"><span class="hl-type">TD</span></span>;
 
 <span class="hl-keyword">class</span> <span class="hl-type">PostListLayout</span> <span class="hl-keyword">extends</span> <span class="hl-template">Table</span>
 {
@@ -538,21 +538,23 @@ find information in tables faster.</p>
     }
 }
 </code></pre>
-<p>After that, the column heading will respond to clicking and change the sorting position.</p>
-<p>The trait <code>Filterable</code>, allows you to set not only sorting. But also simple <code>Http</code> filtering, to set it back to the
-model and declare an <code>AllowedFilters</code> attribute:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
-<span class="hl-keyword">use</span> Orchid\Attachment\<span class="hl-type">Attachable</span>;
-<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">AsSource</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedFilters</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Like</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">AllowedSorts</span>;
+<p>Click a column heading to sort the posts by that column. Click it again to reverse the order.</p>
+<p>The <code>Filterable</code> trait also lets you filter posts. Return to the <code>Post</code> model and add the <code>FilterableBy</code>
+attribute. We’ll use <code>Like</code> for the <code>title</code> column so readers can search for part of a title.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
-#[<span class="hl-function">AllowedFilters</span>([
+<span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Attachment\<span class="hl-type">Attachable</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">FilterableBy</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">SortableBy</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Types\<span class="hl-type">Like</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">AsSource</span>;
+
+#[<span class="hl-function">FilterableBy</span>([
     <span class="hl-value">'title'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 ])]
-#[<span class="hl-function">AllowedSorts</span>([<span class="hl-value">'id'</span>, <span class="hl-value">'title'</span>, <span class="hl-value">'created_at'</span>, <span class="hl-value">'updated_at'</span>])]
+#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'id'</span>, <span class="hl-value">'title'</span>, <span class="hl-value">'created_at'</span>, <span class="hl-value">'updated_at'</span>])]
 <span class="hl-keyword">class</span> <span class="hl-type">Post</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
 {
     <span class="hl-keyword">use</span> <span class="hl-type">AsSource, Attachable, Filterable</span>;
@@ -560,7 +562,7 @@ model and declare an <code>AllowedFilters</code> attribute:</p>
     <span class="hl-comment">// Keep the remaining model traits, properties, and methods.</span>
 }
 </code></pre>
-<p>And then call the new <code>filter</code> method with a text type for the header column:</p>
+<p>Now call <code>filter()</code> on the title column in <code>PostListLayout</code>. Pass it a text input.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Input</span>;
 
 <span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'title'</span>)
@@ -569,16 +571,15 @@ model and declare an <code>AllowedFilters</code> attribute:</p>
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">function</span> (<span class="hl-injection"><span class="hl-type">Post</span> $post</span>) {
         <span class="hl-keyword">return</span> <span class="hl-type">Link</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>($post<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">title</span>)
             <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'orchid.post.edit'</span>, $post);
-    }),
+    });
 </code></pre>
-<p>After that, an icon will open next to the column name, opening the text field, setting its value in which you can filter
-the results.</p>
-<blockquote>
-<p><strong>Please note.</strong> Such an expression will be performed by <code>sql</code> with <code>like</code> filtering. In order for the search to be
-case-insensitive, you need to check the database encoding.</p>
-</blockquote>
-<p>Now our table has some interactivity and helps the user find information faster. For a detailed acquaintance and to
-<strong>create complex filters</strong>, it is necessary to familiarize yourself with the <a href="/en/docs/15.x/filters">Filtering</a> section.</p>
+<p>Calling <code>filter()</code> without arguments also creates a text field. The <code>Like</code> filter on the model
+matches part of a title. Case sensitivity depends on your database and its settings.</p>
+<p>Click the filter icon next to the column heading, enter <code>Laravel</code> and apply the filter.
+The table now lists only posts with <code>Laravel</code> in the title.</p>
+<p>Click <strong>Created</strong> to change the order. The title filter stays in place. You can open the same list
+at <code>/admin/posts?filter[title]=Laravel&amp;sort=created_at</code>.</p>
+<p>Our table now helps readers find posts faster. To learn how to create more complex filters, see <a href="/en/docs/15.x/filters">Filtering</a>.</p>
 </body>
 
                                                                         </main>
