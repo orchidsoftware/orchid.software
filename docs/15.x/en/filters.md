@@ -430,8 +430,7 @@ rating is greater than or equal to 1.
 $model->whereDate('publish_at', '2023-02-02');
 ```
 
-This query will apply a single `whereDate` clause to the `publish_at` column of your model, filtering for records where the
-`publish_at` date is exactly equal to February 2, 2023.
+The `whereDate` clause selects records whose `publish_at` date is February 2, 2023, regardless of the time.
 
 ```php
 // http://example.com/demo?filter[created_at][start]=2023-01-01&filter[created_at][end]=2023-02-02
@@ -569,11 +568,21 @@ attributes to the `User` model.
 #[SortableBy(['profile.city'])]
 ```
 
-`?filter[profile.city]=Paris` selects users whose profile is in Paris. `?sort=-profile.city` sorts users by city
-in descending order and includes users without a profile.
+Call `filters()` in your screen's `query()` method. If you display the city in the table,
+use `with('profile')` to load the profiles along with the users.
 
-To display the city in a table, use `TD::make('profile.city')->filter()->sort()` and eager load
-`profile` with `with('profile')` in the screen query.
+```php
+$users = User::with('profile')->filters()->paginate();
+```
+
+| Query string | Result |
+| --- | --- |
+| `?filter[profile.city]=Paris` | Only users whose profile lists Paris as their city |
+| `?sort=profile.city` | Users sorted alphabetically by city |
+| `?sort=-profile.city` | Users sorted by city in reverse alphabetical order |
+
+Sorting keeps users without a profile in the list.
+Use `TD::make('profile.city')->filter()->sort()` to add both controls to your table.
 
 Sorting supports direct `HasOne` and non-polymorphic `BelongsTo` relationships. If a user has several profiles,
 define `profile()` with `latestOfMany()` to filter, sort, and display the latest profile.
