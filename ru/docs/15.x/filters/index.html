@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-DU0D4W-C.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-DU0D4W-C.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
     <title>Фильтры | Orchid - Laravel Admin Panel</title>
 
 
@@ -509,17 +509,17 @@
 <td><code>?sort=-profile.city</code></td>
 </tr>
 <tr>
-<td>Выбрать пользователей с английской локалью в JSON</td>
-<td><code>?filter[metadata-&gt;locale]=en</code></td>
+<td>Найти пользователей из Парижа по городу в JSON</td>
+<td><code>?filter[metadata-&gt;city]=Paris</code></td>
 </tr>
 <tr>
-<td>Отсортировать по значению в JSON</td>
-<td><code>?sort=metadata-&gt;locale</code></td>
+<td>Отсортировать по городу из JSON</td>
+<td><code>?sort=metadata-&gt;city</code></td>
 </tr>
 </tbody>
 </table>
 <p>Используйте одно и то же имя в атрибутах модели, в <code>TD::make()</code> и в URL.
-Точка в <code>profile.city</code> обозначает переход к связанной модели, а <code>-&gt;</code> в <code>metadata-&gt;locale</code> — <a href="/ru/docs/15.x/filters#znaceniia-json">ключ внутри JSON</a>.</p>
+Точка в <code>profile.city</code> обозначает переход к связанной модели, а <code>-&gt;</code> в <code>metadata-&gt;city</code> — <a href="/ru/docs/15.x/filters#znaceniia-json">ключ внутри JSON</a>.</p>
 <p>В разделе <a href="/ru/docs/15.x/filters#avtomaticeskaia-http-filtraciia-i-sortirovka">«Автоматическая HTTP фильтрация и сортировка»</a>
 показано, как разрешить эти параметры в модели.</p>
 <h2><a href='#klassiceskii-filtr' id='klassiceskii-filtr'>Классический фильтр</a></h2>
@@ -748,44 +748,63 @@ $posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span
 заголовок через <code>$this-&gt;request-&gt;header('X-Locale')</code>. Если фильтр изменит запрос, следующие
 фильтры увидят изменения.</p>
 <h3><a href='#znaceniia-json' id='znaceniia-json'>Значения JSON</a></h3>
-<p>Допустим, в колонке <code>metadata</code> хранятся язык публикации и список доступных переводов.</p>
-<pre><code data-lang="json" class="notranslate">{"<span class="hl-value">locale</span>": "<span class="hl-json-value">en</span>", "<span class="hl-value">locales</span>": ["<span class="hl-json-value">en</span>", "fr"]}
+<p>В примере выше мы искали город в профиле пользователя. А если город хранится прямо в таблице
+пользователей, в JSON-колонке <code>metadata</code>? Допустим, у одного из пользователей она выглядит так.</p>
+<pre><code data-lang="json" class="notranslate">{
+    "<span class="hl-value">city</span>": "<span class="hl-json-value">Paris</span>",
+    "<span class="hl-value">interests</span>": [
+        "<span class="hl-json-value">music</span>",
+        "sports"
+    ]
+}
 </code></pre>
-<p>Чтобы обратиться к значению в колонке JSON, используйте <code>-&gt;</code>.</p>
-<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'metadata-&gt;locale'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
-#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'metadata-&gt;locale'</span>])]
+<p>Чтобы обратиться к ключу <code>city</code>, укажите его после имени колонки через <code>-&gt;</code>.
+Разрешим поиск и сортировку по городу в модели <code>User</code>.</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'metadata-&gt;city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
+#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'metadata-&gt;city'</span>])]
 </code></pre>
-<p><code>?filter[metadata-&gt;locale]=en</code> выбирает записи с английской локалью. <code>?sort=metadata-&gt;locale</code> сортирует их по локали.
-Для первого элемента массива используйте индекс, например <code>metadata-&gt;locales-&gt;0</code>. Значения фильтра приходят из URL
-в виде строк. Правила сравнения и сортировки чисел в JSON зависят от СУБД.</p>
-<p>Укажите <code>metadata</code> в <code>SortableBy</code>, чтобы разрешить сортировку внутри колонки. Если в имени ключа JSON есть точка, объявите его явно, например <code>#[SortableBy(['metadata', 'metadata-&gt;section.name'])]</code>.</p>
-<p>Чтобы вывести локаль в таблице, приведите <code>metadata</code> к типу <code>array</code> в модели и задайте вывод через <code>render()</code>.</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'metadata-&gt;locale'</span>, <span class="hl-value">'Локаль'</span>)
+<p>Теперь по запросу <code>?filter[metadata-&gt;city]=Paris</code> метод <code>User::filters()</code> выберет пользователей из Парижа.
+Параметр <code>?sort=metadata-&gt;city</code> отсортирует пользователей по городу.</p>
+<p>Чтобы вывести город в таблице, приведите <code>metadata</code> к типу <code>array</code> в модели и укажите тот же путь в <code>TD::make()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'metadata-&gt;city'</span>, <span class="hl-value">'Город'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>()
-    <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">fn</span> (<span class="hl-injection"><span class="hl-type">Post</span> $post</span>) <span class="hl-operator">=&gt;</span> <span class="hl-function">e</span>($post<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">metadata</span>[<span class="hl-value">'locale'</span>] ?? <span class="hl-value">''</span>));
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">fn</span> (<span class="hl-injection"><span class="hl-type">User</span> $user</span>) <span class="hl-operator">=&gt;</span> <span class="hl-function">e</span>($user<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">metadata</span>[<span class="hl-value">'city'</span>] ?? <span class="hl-value">''</span>));
 </code></pre>
+<p>Для элемента массива укажите его индекс. Например, <code>metadata-&gt;interests-&gt;0</code> в нашем примере
+соответствует первому интересу пользователя — <code>music</code>.</p>
 <h4><a href='#vlozennye-kliuci-json' id='vlozennye-kliuci-json'>Вложенные ключи JSON</a></h4>
-<p>А если текст публикации хранится на нескольких языках? Допустим, в колонке <code>content</code>
-для каждого языка есть свой заголовок.</p>
-<pre><code data-lang="json" class="notranslate">{"<span class="hl-value">ru</span>": {"<span class="hl-value">name</span>": "<span class="hl-json-value">Первые шаги в Laravel</span>"}, "<span class="hl-value">en</span>": {"<span class="hl-value">name</span>": "<span class="hl-json-value">Getting started with Laravel</span>"}}
+<p>Теперь представим, что город — часть почтового адреса. В колонке <code>metadata</code> он хранится внутри объекта <code>address</code>.</p>
+<pre><code data-lang="json" class="notranslate">{
+    "<span class="hl-value">address</span>": {
+        "<span class="hl-value">city</span>": "<span class="hl-json-value">Paris</span>",
+        "<span class="hl-value">zip</span>": "<span class="hl-json-value">75001</span>"
+    }
+}
 </code></pre>
-<p>Чтобы искать и сортировать по русскому заголовку, укажите весь путь до него.
-В этом примере разрешим его только для одного запроса.</p>
-<pre><code data-lang="php" class="notranslate">$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
-    <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'content-&gt;ru-&gt;name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
-    <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'content-&gt;ru-&gt;name'</span>],
+<p>Теперь путь к городу проходит через <code>address</code> и выглядит так — <code>metadata-&gt;address-&gt;city</code>.
+В этом примере разрешим поиск по части названия города и сортировку только для одного запроса.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+    <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'metadata-&gt;address-&gt;city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
+    <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'metadata-&gt;address-&gt;city'</span>],
 );
 </code></pre>
-<p>Добавьте к адресу страницы <code>?filter[content-&gt;ru-&gt;name]=Laravel&amp;sort=-content-&gt;ru-&gt;name</code>.
-Orchid добавит к запросу те же условия, что и в следующем примере.</p>
-<pre><code data-lang="php" class="notranslate">$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
-    <span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike</span>(<span class="hl-value">'content-&gt;ru-&gt;name'</span>, <span class="hl-value">'%Laravel%'</span>)
-    <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderByDesc</span>(<span class="hl-value">'content-&gt;ru-&gt;name'</span>);
+<p>Добавьте к адресу страницы следующие параметры.</p>
+<pre><code data-lang="txt" class="notranslate">?filter[metadata-&gt;address-&gt;city]=Par&amp;sort=-metadata-&gt;address-&gt;city
 </code></pre>
-<p>Чтобы изменить направление сортировки, уберите минус перед <code>content</code>.
-Старые ссылки с <code>?sort=content.ru.name</code> также работают. Для фильтра используйте
-<code>filter[content-&gt;ru-&gt;name]</code>, чтобы отличить вложенный ключ от поля связанной модели.</p>
+<p>В выборку попадут пользователи из городов, в названии которых есть <code>Par</code>, например <code>Paris</code> и <code>Parma</code>.
+Минус меняет порядок сортировки на обратный, поэтому сначала вы увидите <code>Parma</code>, затем <code>Paris</code>.
+Вот тот же запрос на Eloquent.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike</span>(<span class="hl-value">'metadata-&gt;address-&gt;city'</span>, <span class="hl-value">'%Par%'</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderByDesc</span>(<span class="hl-value">'metadata-&gt;address-&gt;city'</span>);
+</code></pre>
+<p>Старые ссылки с <code>?sort=metadata.address.city</code> также работают. Для фильтрации используйте
+<code>filter[metadata-&gt;address-&gt;city]</code>, чтобы отличить вложенный ключ от поля связанной модели.</p>
+<p>Укажите <code>metadata</code> в <code>SortableBy</code>, чтобы разрешить сортировку по любому вложенному ключу.
+Если в самом имени ключа есть точка, объявите его явно, например
+<code>#[SortableBy(['metadata', 'metadata-&gt;section.name'])]</code>.</p>
+<p>Значения фильтров приходят из URL в виде строк. Правила сравнения и сортировки чисел в JSON зависят от СУБД.</p>
 <h3><a href='#polzovatelskaia-sortirovka' id='polzovatelskaia-sortirovka'>Пользовательская сортировка</a></h3>
 <p>Допустим, избранные публикации должны оставаться в начале списка при любом порядке заголовков.</p>
 <p>Укажите для ключа сортировки класс с методом <code>__invoke()</code>. Orchid создаёт обработчик через контейнер Laravel

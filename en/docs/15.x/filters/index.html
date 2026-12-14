@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-DU0D4W-C.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-DU0D4W-C.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
     <title>Eloquent Filters | Orchid - Laravel Admin Panel</title>
 
 
@@ -533,17 +533,17 @@ customize your search criteria. You can use Eloquent filters to filter your prod
 <td><code>?sort=-profile.city</code></td>
 </tr>
 <tr>
-<td>Find users with an English locale in JSON</td>
-<td><code>?filter[metadata-&gt;locale]=en</code></td>
+<td>Find users whose city in JSON is Paris</td>
+<td><code>?filter[metadata-&gt;city]=Paris</code></td>
 </tr>
 <tr>
-<td>Sort by a JSON value</td>
-<td><code>?sort=metadata-&gt;locale</code></td>
+<td>Sort by the city stored in JSON</td>
+<td><code>?sort=metadata-&gt;city</code></td>
 </tr>
 </tbody>
 </table>
 <p>Use the same key in your model attributes, in <code>TD::make()</code>, and in the URL. The dot in <code>profile.city</code>
-refers to a relationship. The arrow in <code>metadata-&gt;locale</code> selects <a href="#json-values">a key inside a JSON column</a>.</p>
+refers to a relationship. The arrow in <code>metadata-&gt;city</code> selects <a href="#json-values">a key inside a JSON column</a>.</p>
 <p>See <a href="#handling-http-parameters">Handling HTTP Parameters</a> to allow these parameters on a model.
 For more complex conditions, you can write your own filter.</p>
 <p>To create a new Eloquent filter, you can use the <code>php artisan orchid:filter</code> command followed by the desired filter
@@ -954,44 +954,61 @@ $posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span
 the same request. Use <code>$this-&gt;request-&gt;header('X-Locale')</code> in a custom filter to read a header.
 Changes to the request are visible to subsequent filters.</p>
 <h3><a href='#json-values' id='json-values'>JSON values</a></h3>
-<p>Suppose the <code>metadata</code> column stores a post’s language and the available translations.</p>
-<pre><code data-lang="json" class="notranslate">{"<span class="hl-value">locale</span>": "<span class="hl-json-value">en</span>", "<span class="hl-value">locales</span>": ["<span class="hl-json-value">en</span>", "fr"]}
+<p>Earlier, we looked up a user’s city through the <code>profile</code> relationship. What if the city is stored
+in a JSON column on the user instead? Here’s what the <code>metadata</code> column might contain.</p>
+<pre><code data-lang="json" class="notranslate">{
+    "<span class="hl-value">city</span>": "<span class="hl-json-value">Paris</span>",
+    "<span class="hl-value">interests</span>": [
+        "<span class="hl-json-value">music</span>",
+        "sports"
+    ]
+}
 </code></pre>
-<p>Use <code>-&gt;</code> to access a value in a JSON column.</p>
-<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'metadata-&gt;locale'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
-#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'metadata-&gt;locale'</span>])]
+<p>To access the <code>city</code> key, place <code>-&gt;</code> between the column name and the key.
+Allow filtering and sorting by city on the <code>User</code> model.</p>
+<pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'metadata-&gt;city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
+#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'metadata-&gt;city'</span>])]
 </code></pre>
-<p><code>?filter[metadata-&gt;locale]=en</code> selects records with an English locale. <code>?sort=metadata-&gt;locale</code> sorts by locale.
-Use a numeric index such as <code>metadata-&gt;locales-&gt;0</code> for the first element of an array. URL filter values are strings.
-The database determines how JSON numbers are compared and sorted.</p>
-<p>List <code>metadata</code> in <code>SortableBy</code> to allow sorting within the column. If a JSON key contains a literal dot, declare it explicitly, as in <code>#[SortableBy(['metadata', 'metadata-&gt;section.name'])]</code>.</p>
-<p>To display the locale in a table, cast <code>metadata</code> to an <code>array</code> on the model and render the value.</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'metadata-&gt;locale'</span>, <span class="hl-value">'Locale'</span>)
+<p>With <code>?filter[metadata-&gt;city]=Paris</code>, <code>User::filters()</code> returns users from Paris.
+Use <code>?sort=metadata-&gt;city</code> to sort users by city.</p>
+<p>To display the city in a table, cast <code>metadata</code> to an <code>array</code> on the model and use the same path in <code>TD::make()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'metadata-&gt;city'</span>, <span class="hl-value">'City'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>()
-    <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">fn</span> (<span class="hl-injection"><span class="hl-type">Post</span> $post</span>) <span class="hl-operator">=&gt;</span> <span class="hl-function">e</span>($post<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">metadata</span>[<span class="hl-value">'locale'</span>] ?? <span class="hl-value">''</span>));
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">fn</span> (<span class="hl-injection"><span class="hl-type">User</span> $user</span>) <span class="hl-operator">=&gt;</span> <span class="hl-function">e</span>($user<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">metadata</span>[<span class="hl-value">'city'</span>] ?? <span class="hl-value">''</span>));
 </code></pre>
+<p>Use an index to access an array item. For example, <code>metadata-&gt;interests-&gt;0</code> refers to
+the user’s first interest, <code>music</code>.</p>
 <h4><a href='#nested-json-keys' id='nested-json-keys'>Nested JSON keys</a></h4>
-<p>What if each post has a title in several languages? Suppose the <code>content</code> column stores
-a separate title for each language.</p>
-<pre><code data-lang="json" class="notranslate">{"<span class="hl-value">ru</span>": {"<span class="hl-value">name</span>": "<span class="hl-json-value">Первые шаги в Laravel</span>"}, "<span class="hl-value">en</span>": {"<span class="hl-value">name</span>": "<span class="hl-json-value">Getting started with Laravel</span>"}}
+<p>Suppose the city is part of a mailing address. In the same <code>metadata</code> column, the city now sits
+inside an <code>address</code> object.</p>
+<pre><code data-lang="json" class="notranslate">{
+    "<span class="hl-value">address</span>": {
+        "<span class="hl-value">city</span>": "<span class="hl-json-value">Paris</span>",
+        "<span class="hl-value">zip</span>": "<span class="hl-json-value">75001</span>"
+    }
+}
 </code></pre>
-<p>To search and sort by the Russian title, specify the full path to the key.
-Here we’ll allow it for this query only.</p>
-<pre><code data-lang="php" class="notranslate">$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
-    <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'content-&gt;ru-&gt;name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
-    <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'content-&gt;ru-&gt;name'</span>],
+<p>Follow the keys in order to get <code>metadata-&gt;address-&gt;city</code>.
+For this query only, allow users to search by part of the city name and sort by city.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+    <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'metadata-&gt;address-&gt;city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
+    <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'metadata-&gt;address-&gt;city'</span>],
 );
 </code></pre>
-<p>Append <code>?filter[content-&gt;ru-&gt;name]=Laravel&amp;sort=-content-&gt;ru-&gt;name</code> to the page URL.
-Orchid applies the same conditions as the following Eloquent query.</p>
-<pre><code data-lang="php" class="notranslate">$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
-    <span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike</span>(<span class="hl-value">'content-&gt;ru-&gt;name'</span>, <span class="hl-value">'%Laravel%'</span>)
-    <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderByDesc</span>(<span class="hl-value">'content-&gt;ru-&gt;name'</span>);
+<p>Append the following query string to the page URL.</p>
+<pre><code data-lang="txt" class="notranslate">?filter[metadata-&gt;address-&gt;city]=Par&amp;sort=-metadata-&gt;address-&gt;city
 </code></pre>
-<p>Remove the minus sign before <code>content</code> to reverse the sort order.
-Older links with <code>?sort=content.ru.name</code> also work. For filtering, use
-<code>filter[content-&gt;ru-&gt;name]</code> to distinguish a nested key from a related column.</p>
+<p>This matches city names containing <code>Par</code>, such as <code>Paris</code> and <code>Parma</code>.
+The minus sign reverses the order, so <code>Parma</code> comes before <code>Paris</code>. Here’s the equivalent Eloquent query.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike</span>(<span class="hl-value">'metadata-&gt;address-&gt;city'</span>, <span class="hl-value">'%Par%'</span>)
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">orderByDesc</span>(<span class="hl-value">'metadata-&gt;address-&gt;city'</span>);
+</code></pre>
+<p>Older links with <code>?sort=metadata.address.city</code> also work. For filtering, use
+<code>filter[metadata-&gt;address-&gt;city]</code> to distinguish a nested key from a related column.</p>
+<p>List <code>metadata</code> in <code>SortableBy</code> to allow sorting by any nested key. If a key contains a literal dot, declare it explicitly, as in <code>#[SortableBy(['metadata', 'metadata-&gt;section.name'])]</code>.</p>
+<p>URL filter values are strings. The database determines how JSON numbers are compared and sorted.</p>
 <h3><a href='#custom-sorting' id='custom-sorting'>Custom sorting</a></h3>
 <p>Suppose featured posts should always come first, even when readers reverse the title order.</p>
 <p>Map a sort key to a class with an <code>__invoke()</code> method. Orchid resolves the class through Laravel’s
