@@ -21,11 +21,11 @@ or sort by registration date. Here's what each action looks like in the address 
 | Sort by name, then by descending ID for matching names | `?sort[]=name&sort[]=-id` |
 | Find users whose profile lists Paris as their city | `?filter[profile.city]=Paris` |
 | Sort by city in reverse alphabetical order | `?sort=-profile.city` |
-| Find users with an English locale in JSON | `?filter[metadata->locale]=en` |
-| Sort by a JSON value | `?sort=metadata->locale` |
+| Find users whose city in JSON is Paris | `?filter[metadata->city]=Paris` |
+| Sort by the city stored in JSON | `?sort=metadata->city` |
 
 Use the same key in your model attributes, in `TD::make()`, and in the URL. The dot in `profile.city`
-refers to a relationship. The arrow in `metadata->locale` selects [a key inside a JSON column](#json-values).
+refers to a relationship. The arrow in `metadata->city` selects [a key inside a JSON column](#json-values).
 
 See [Handling HTTP Parameters](#handling-http-parameters) to allow these parameters on a model.
 For more complex conditions, you can write your own filter.
@@ -584,66 +584,88 @@ Changes to the request are visible to subsequent filters.
 
 ### JSON values
 
-Suppose the `metadata` column stores a post’s language and the available translations.
+Earlier, we looked up a user's city through the `profile` relationship. What if the city is stored
+in a JSON column on the user instead? Here's what the `metadata` column might contain.
 
 ```json
-{"locale": "en", "locales": ["en", "fr"]}
+{
+    "city": "Paris",
+    "interests": [
+        "music",
+        "sports"
+    ]
+}
 ```
 
-Use `->` to access a value in a JSON column.
+To access the `city` key, place `->` between the column name and the key.
+Allow filtering and sorting by city on the `User` model.
 
 ```php
-#[FilterableBy(['metadata->locale' => Where::class])]
-#[SortableBy(['metadata->locale'])]
+#[FilterableBy(['metadata->city' => Where::class])]
+#[SortableBy(['metadata->city'])]
 ```
 
-`?filter[metadata->locale]=en` selects records with an English locale. `?sort=metadata->locale` sorts by locale.
-Use a numeric index such as `metadata->locales->0` for the first element of an array. URL filter values are strings.
-The database determines how JSON numbers are compared and sorted.
+With `?filter[metadata->city]=Paris`, `User::filters()` returns users from Paris.
+Use `?sort=metadata->city` to sort users by city.
 
-List `metadata` in `SortableBy` to allow sorting within the column. If a JSON key contains a literal dot,
-declare it explicitly, as in `#[SortableBy(['metadata', 'metadata->section.name'])]`.
-
-To display the locale in a table, cast `metadata` to an `array` on the model and render the value.
+To display the city in a table, cast `metadata` to an `array` on the model and use the same path in `TD::make()`.
 
 ```php
-TD::make('metadata->locale', 'Locale')
+TD::make('metadata->city', 'City')
     ->filter()
     ->sort()
-    ->render(fn (Post $post) => e($post->metadata['locale'] ?? ''));
+    ->render(fn (User $user) => e($user->metadata['city'] ?? ''));
 ```
+
+Use an index to access an array item. For example, `metadata->interests->0` refers to
+the user's first interest, `music`.
 
 #### Nested JSON keys
 
-What if each post has a title in several languages? Suppose the `content` column stores
-a separate title for each language.
+Suppose the city is part of a mailing address. In the same `metadata` column, the city now sits
+inside an `address` object.
 
 ```json
-{"ru": {"name": "Первые шаги в Laravel"}, "en": {"name": "Getting started with Laravel"}}
+{
+    "address": {
+        "city": "Paris",
+        "zip": "75001"
+    }
+}
 ```
 
-To search and sort by the Russian title, specify the full path to the key.
-Here we'll allow it for this query only.
+Follow the keys in order to get `metadata->address->city`.
+For this query only, allow users to search by part of the city name and sort by city.
 
 ```php
-$posts = Post::query()->filters(
-    filterableBy: ['content->ru->name' => Like::class],
-    sortableBy: ['content->ru->name'],
+$users = User::query()->filters(
+    filterableBy: ['metadata->address->city' => Like::class],
+    sortableBy: ['metadata->address->city'],
 );
 ```
 
-Append `?filter[content->ru->name]=Laravel&sort=-content->ru->name` to the page URL.
-Orchid applies the same conditions as the following Eloquent query.
+Append the following query string to the page URL.
 
-```php
-$posts = Post::query()
-    ->whereLike('content->ru->name', '%Laravel%')
-    ->orderByDesc('content->ru->name');
+```text
+?filter[metadata->address->city]=Par&sort=-metadata->address->city
 ```
 
-Remove the minus sign before `content` to reverse the sort order.
-Older links with `?sort=content.ru.name` also work. For filtering, use
-`filter[content->ru->name]` to distinguish a nested key from a related column.
+This matches city names containing `Par`, such as `Paris` and `Parma`.
+The minus sign reverses the order, so `Parma` comes before `Paris`. Here's the equivalent Eloquent query.
+
+```php
+$users = User::query()
+    ->whereLike('metadata->address->city', '%Par%')
+    ->orderByDesc('metadata->address->city');
+```
+
+Older links with `?sort=metadata.address.city` also work. For filtering, use
+`filter[metadata->address->city]` to distinguish a nested key from a related column.
+
+List `metadata` in `SortableBy` to allow sorting by any nested key. If a key contains a literal dot,
+declare it explicitly, as in `#[SortableBy(['metadata', 'metadata->section.name'])]`.
+
+URL filter values are strings. The database determines how JSON numbers are compared and sorted.
 
 ### Custom sorting
 
