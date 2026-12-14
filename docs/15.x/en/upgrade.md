@@ -85,13 +85,14 @@ method calls. See [presenters](/en/docs/presenters) and the updated [search cont
 Replace `$allowedFilters` and `$allowedSorts` with class attributes:
 
 ```php
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
+use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
 
-#[AllowedFilters(['title' => Like::class])]
-#[AllowedSorts(['title', 'created_at'])]
+#[FilterableBy(['title' => Like::class])]
+#[SortableBy(['title', 'created_at'])]
 class Post extends Model
 {
     use Filterable;
@@ -101,6 +102,20 @@ class Post extends Model
 The old properties are no longer read. Migrate overrides on child models as well, or the parent's attribute applies.
 Each list inherits independently. A child attribute replaces the complete list, and `[]` disables it.
 See [URL filters](/en/docs/filters) for supported filter classes and examples.
+
+If you already use `AllowedFilters` or `AllowedSorts`, rename them to `FilterableBy` and `SortableBy`.
+
+Update imports, filter declarations and the parent class of custom column filters.
+
+| Previous class | New class |
+| --- | --- |
+| `Orchid\Filters\BaseHttpEloquentFilter` | `Orchid\Filters\ColumnFilter` |
+| `Orchid\Filters\Types\Ilike` | `Orchid\Filters\Types\ILike` |
+| `Orchid\Filters\Types\WhereDateStartEnd` | `Orchid\Filters\Types\WhereDateBetween` |
+| `Orchid\Filters\Types\WhereMaxMin` | `Orchid\Filters\Types\WhereMinMax` |
+
+Use the exact casing `ILike` for PSR-4 autoloading. Existing URLs still work.
+`WhereDateBetween` accepts `start` and `end`, and `WhereMinMax` accepts `min` and `max`.
 
 ## Local scopes
 

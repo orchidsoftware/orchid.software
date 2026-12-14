@@ -85,13 +85,14 @@ class Post extends Model
 Замените `$allowedFilters` и `$allowedSorts` атрибутами класса:
 
 ```php
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\AllowedSorts;
+use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
 
-#[AllowedFilters(['title' => Like::class])]
-#[AllowedSorts(['title', 'created_at'])]
+#[FilterableBy(['title' => Like::class])]
+#[SortableBy(['title', 'created_at'])]
 class Post extends Model
 {
     use Filterable;
@@ -101,6 +102,20 @@ class Post extends Model
 Старые свойства больше не читаются. Перенесите переопределения дочерних моделей, иначе действует атрибут родителя.
 Списки наследуются независимо. Дочерний атрибут заменяет весь список, `[]` отключает его.
 Примеры и классы условий описаны в разделе [фильтрации](/ru/docs/filters).
+
+Если вы уже используете `AllowedFilters` или `AllowedSorts`, замените их на `FilterableBy` и `SortableBy`.
+
+Обновите импорты, объявления фильтров и родительский класс собственных фильтров колонок.
+
+| Прежний класс | Новый класс |
+| --- | --- |
+| `Orchid\Filters\BaseHttpEloquentFilter` | `Orchid\Filters\ColumnFilter` |
+| `Orchid\Filters\Types\Ilike` | `Orchid\Filters\Types\ILike` |
+| `Orchid\Filters\Types\WhereDateStartEnd` | `Orchid\Filters\Types\WhereDateBetween` |
+| `Orchid\Filters\Types\WhereMaxMin` | `Orchid\Filters\Types\WhereMinMax` |
+
+Для автозагрузки по PSR-4 соблюдайте регистр в имени `ILike`. Менять URL не нужно.
+`WhereDateBetween` по-прежнему принимает `start` и `end`, а `WhereMinMax` — `min` и `max`.
 
 ## Локальные scopes
 

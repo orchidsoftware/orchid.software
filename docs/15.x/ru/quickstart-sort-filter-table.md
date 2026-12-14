@@ -3,27 +3,30 @@ title: Сортировка и фильтрация в таблице
 description: Laravel CRUD
 ---
 
-Это руководство продолжение учебника ["Управление данными"](/ru/docs/quickstart-crud), в котором мы будем помогать
+Это руководство — продолжение учебника ["Управление данными"](/ru/docs/quickstart-crud), в котором мы будем помогать
 пользователю быстрее находить информацию в таблицах.
 
-Сортировка в таблице полностью основана на автоматическом распознавании `Http` запроса и применяется к моделям
-`Eloquent`. Для того чтобы включить её, необходимо добавить трейт `Filterable` и определить разрешённые колонки:
+Сортировка в таблице полностью основана на автоматическом распознавании HTTP-запроса и применяется к моделям
+Eloquent. Для того чтобы включить её, необходимо добавить трейт `Filterable` и определить разрешённые колонки:
+
+Если вы прошли урок [«Управление вложенными файлами»](/ru/docs/quickstart-files),
+оставьте в модели трейт `Attachable` и поле `hero`, как в примере ниже.
+Если вы перешли сюда сразу из урока по CRUD, добавлять их для сортировки не нужно.
 
 ```php
 namespace App\Models;
 
-use Orchid\Filters\AllowedSorts;
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Attachment\Attachable;
-use Orchid\Attachment\Models\Attachment;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Screen\AsSource;
 
-#[AllowedSorts([
+#[SortableBy([
     'id',
     'title',
     'created_at',
-    'updated_at'
+    'updated_at',
 ])]
 class Post extends Model
 {
@@ -39,13 +42,13 @@ class Post extends Model
         'description',
         'body',
         'author',
-        'hero'
+        'hero',
     ];
 }
 ```
 
-Теперь при вызове метода `filters` запрос к базе данных будет модифицирован. В методе источника данных у экрана
-`PostListScreen`, это будет выглядеть следующим образом:
+Теперь при вызове метода `filters()` Orchid применит сортировку из URL к запросу Eloquent.
+В методе `query()` экрана `PostListScreen` это будет выглядеть следующим образом.
 
 ```php
 /**
@@ -56,17 +59,17 @@ class Post extends Model
 public function query(): array
 {
     return [
-        'posts' => Post::filters()->defaultSort('id')->paginate()
+        'posts' => Post::filters()->defaultSort('id')->paginate(),
     ];
 }
 ```
 
-Теперь данные будут различными, в зависимости от параметров в `url` адресе, например:
+Теперь порядок записей зависит от параметра `sort` в адресной строке. Попробуйте открыть обе ссылки.
 
-- `http://localhost:8000/admin/posts?sort=id` - Записи по возрастанию идентифицирующего номера
-- `http://localhost:8000/admin/posts?sort=-id` - Сортировка по убыванию
+- `http://localhost:8000/admin/posts?sort=id` — записи по возрастанию ID.
+- `http://localhost:8000/admin/posts?sort=-id` — записи по убыванию ID.
 
-> **Обратите внимание.** Таким способом вы не можете сортировать связанные модели.
+Если убрать параметр `sort`, сработает `defaultSort('id')` и записи снова будут отсортированы по возрастанию ID.
 
 Для того чтобы отобразить в графическом интерфейсе возможность сортировки, мы должны вызвать метод `sort` для
 необходимых колонок таблицы в `PostListLayout`:
@@ -75,9 +78,9 @@ public function query(): array
 namespace App\Orchid\Layouts;
 
 use App\Models\Post;
-use Orchid\Screen\TD;
 use Orchid\Screen\Actions\Link;
 use Orchid\Screen\Layouts\Table;
+use Orchid\Screen\TD;
 
 class PostListLayout extends Table
 {
@@ -111,24 +114,27 @@ class PostListLayout extends Table
 }
 ```
 
-После этого заголовок колонки будет реагировать на нажатие и менять положение сортировки.
+Теперь при нажатии на заголовок колонки записи будут отсортированы по её значению.
+Нажмите ещё раз, чтобы изменить направление сортировки.
 
-Трейт `Filterable` позволяет устанавливать не только сортировку, но и простую `Http` фильтрацию. Для её установки
-вернёмся к модели и добавим новое свойство:
+Трейт `Filterable` позволяет также фильтровать записи. Вернёмся к модели `Post` и добавим атрибут
+`FilterableBy`. Для колонки `title` выберем `Like`, чтобы искать публикации по части заголовка.
 
 ```php
-use Illuminate\Database\Eloquent\Model;
-use Orchid\Filters\Filterable;
-use Orchid\Attachment\Attachable;
-use Orchid\Screen\AsSource;
-use Orchid\Filters\AllowedFilters;
-use Orchid\Filters\Types\Like;
-use Orchid\Filters\AllowedSorts;
+namespace App\Models;
 
-#[AllowedFilters([
+use Illuminate\Database\Eloquent\Model;
+use Orchid\Attachment\Attachable;
+use Orchid\Filters\Attributes\FilterableBy;
+use Orchid\Filters\Attributes\SortableBy;
+use Orchid\Filters\Filterable;
+use Orchid\Filters\Types\Like;
+use Orchid\Screen\AsSource;
+
+#[FilterableBy([
     'title' => Like::class,
 ])]
-#[AllowedSorts(['id', 'title', 'created_at', 'updated_at'])]
+#[SortableBy(['id', 'title', 'created_at', 'updated_at'])]
 class Post extends Model
 {
     use AsSource, Attachable, Filterable;
@@ -137,24 +143,28 @@ class Post extends Model
 }
 ```
 
-А затем вызовем новый метод `filter` с текстовым типом для колонки с заголовком:
+А затем вызовем метод `filter()` для этой колонки в `PostListLayout`. Передадим ему текстовое поле `Input`.
 
 ```php
 use Orchid\Screen\Fields\Input;
 
 TD::make('title')
-   ->sort()
-   ->filter(Input::make())
-   ->render(function (Post $post) {
-       return Link::make($post->title)->route('orchid.post.edit', $post);
-   }),
+    ->sort()
+    ->filter(Input::make())
+    ->render(function (Post $post) {
+        return Link::make($post->title)
+            ->route('orchid.post.edit', $post);
+    });
 ```
 
-После этого рядом с именем колонки появится иконка открывающая текстовое поле, устанавливая значение которого можно
-фильтровать результаты.
+Вызов `filter()` без аргументов тоже создаёт текстовое поле. За поиск по части заголовка отвечает
+`Like` в атрибуте модели. Чувствительность поиска к регистру зависит от базы данных и её настроек.
 
-> **Обратите внимание.** Такое выражение будет выполнять `sql` с фильтрацией `like`. Для того чтобы поиск был не
-> чувствительным к регистру, вам необходимо проверить кодировку базы данных.
+После этого рядом с названием колонки появится иконка. Нажмите на неё, введите `Laravel` и примените
+фильтр. В таблице останутся публикации, в заголовке которых встречается `Laravel`.
 
-Теперь наша таблица обладает некоторой интерактивностью и помогает пользователю быстрее найти информацию. Для детального
-знакомства и для создания сложных фильтров, необходимо ознакомиться с разделом ["Фильтрация"](/ru/docs/filters).
+Попробуйте теперь нажать на заголовок колонки **Created**. Порядок записей изменится, а фильтр сохранится.
+Тот же результат можно получить, открыв `/admin/posts?filter[title]=Laravel&sort=created_at`.
+
+Теперь наша таблица помогает пользователю быстрее находить публикации. О создании сложных фильтров
+читайте в разделе [«Фильтрация»](/ru/docs/filters).

@@ -11,22 +11,42 @@ Eloquent Filters are powerful tools for creating complex queries in Laravel. The
 customize your search criteria. You can use Eloquent filters to filter your product catalog based on attributes, brands,
 and other criteria.
 
+For example, on a list of users you might want to search by name, filter by the city in a profile,
+or sort by registration date. Here's what each action looks like in the address bar.
+
+| Task | Query string |
+| --- | --- |
+| Search by name | `?filter[name]=Alex` |
+| Show the most recently registered users first | `?sort=-created_at` |
+| Sort by name, then by descending ID for matching names | `?sort[]=name&sort[]=-id` |
+| Find users whose profile lists Paris as their city | `?filter[profile.city]=Paris` |
+| Sort by city in reverse alphabetical order | `?sort=-profile.city` |
+| Find users with an English locale in JSON | `?filter[metadata->locale]=en` |
+| Sort by a JSON value | `?sort=metadata->locale` |
+
+Use the same key in your model attributes, in `TD::make()`, and in the URL. The dot in `profile.city`
+refers to a relationship. The arrow in `metadata->locale` selects [a key inside a JSON column](#json-values).
+
+See [Handling HTTP Parameters](#handling-http-parameters) to allow these parameters on a model.
+For more complex conditions, you can write your own filter.
+
 To create a new Eloquent filter, you can use the `php artisan orchid:filter` command followed by the desired filter
 name. This command will generate a new filter class in the `app/Orchid/Filters` folder.
 
 Here's an example of creating an `EmailFilter`:
 
-```php
+```shell
 php artisan orchid:filter EmailFilter
 ```
 
-The generated filter class will look like this:
+Open the generated class and add the following methods.
 
 ```php
 namespace App\Orchid\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
 use Orchid\Filters\Filter;
+use Orchid\Screen\Field;
 use Orchid\Screen\Fields\Input;
 
 class EmailFilter extends Filter
@@ -70,6 +90,7 @@ classes to the `filters` function:
 
 ```php
 use App\Model;
+use App\Orchid\Filters\EmailFilter;
 
 Model::filters([EmailFilter::class])->simplePaginate();
 ```
@@ -176,13 +197,13 @@ use Orchid\Screen\Layouts\Selection;
 class MailingSelection extends Selection
 {
     /**
-     * @return Filter[]
+     * @return class-string<\Orchid\Filters\Filter>[]
      */
     public function filters(): array
     {
         return [
-          EmailFilter::class,
-          CreatedFilter::class
+            EmailFilter::class,
+            CreatedFilter::class,
         ];
     }
 }
@@ -234,7 +255,7 @@ class MailingSelection extends Selection
     public $template = self::TEMPLATE_DROP_DOWN;
 
     /**
-     * @return Filter[]
+     * @return class-string<\Orchid\Filters\Filter>[]
      */
     public function filters(): array
     {
@@ -249,23 +270,14 @@ Moreover, you have the flexibility to define your own `Blade` template within th
 
 ## Handling HTTP Parameters
 
-To automatically filter and sort your application's data based on user-supplied HTTP parameters, the package provides a
-powerful and flexible set of tools. The key to effectively utilizing these tools is to ensure that your model includes
-the `Filterable` trait and implements a whitelist of acceptable filter and sort parameters.
-
-To make your `App\Models\Post` model filterable, follow these steps:
+To automatically filter and sort records based on HTTP parameters, add the `Filterable` trait to your
+`App\Models\Post` model. Then tell Orchid which columns readers may filter or sort.
 
 ```php
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Orchid\Filters\Filterable;
-use Orchid\Filters\Types\Like;
-use Orchid\Filters\Types\Where;
-use Orchid\Filters\Types\WhereDate;
-use Orchid\Filters\Types\WhereMaxMin;
-use Orchid\Filters\Types\WhereDateStartEnd;
-use Orchid\Filters\Types\WhereIn;
 
 class Post extends Model
 {
@@ -275,31 +287,30 @@ class Post extends Model
 
 ### Filtering
 
-As mentioned before, any filtering action can only be performed on an allowed list of filters, which is specified using
-the `AllowedFilters` attribute as a key-value pair. The key represents the name of your columns, and the value is the
-handling class. Here's an example:
+Use the `FilterableBy` attribute to specify which columns readers may filter.
+Each key is a column name and its value is the filter class that handles it.
 
 ```php
 namespace App\Models;
 
-use Orchid\Filters\AllowedFilters;
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\FilterableBy;
 use Orchid\Filters\Filterable;
 use Orchid\Filters\Types\Like;
 use Orchid\Filters\Types\Where;
 use Orchid\Filters\Types\WhereDate;
-use Orchid\Filters\Types\WhereMaxMin;
-use Orchid\Filters\Types\WhereDateStartEnd;
+use Orchid\Filters\Types\WhereDateBetween;
 use Orchid\Filters\Types\WhereIn;
+use Orchid\Filters\Types\WhereMinMax;
 
-#[AllowedFilters([
+#[FilterableBy([
     'id'            => Where::class,
     'user_id'       => WhereIn::class,
-    'rating'        => WhereMaxMin::class,
+    'rating'        => WhereMinMax::class,
     'content'       => Like::class,
     'publish_at'    => WhereDate::class,
-    'created_at'    => WhereDateStartEnd::class,
-    'deleted_at'    => WhereDateStartEnd::class,
+    'created_at'    => WhereDateBetween::class,
+    'deleted_at'    => WhereDateBetween::class,
 ])]
 class Post extends Model
 {
@@ -313,17 +324,22 @@ For range filters on a single column (for example, "price between 10 and 20"), u
 'price' => \Orchid\Filters\Types\WhereBetween::class,
 ```
 
-Example: `?filter[price][]=10&filter[price][]=20` applies `whereBetween('price', [10, 20])`.
-
-For case-insensitive search on PostgreSQL, use `Ilike`:
+For example, the following URL selects prices from 10 through 20, including both bounds.
 
 ```php
-'title' => \Orchid\Filters\Types\Ilike::class,
+// ?filter[price][]=10&filter[price][]=20
+$model->whereBetween('price', [10, 20]);
 ```
 
-Example: `?filter[title]=hello` applies a case-insensitive `LIKE` on the `title` column.
+For case-insensitive search on PostgreSQL, use `ILike`:
 
-> **Note.** `Ilike` is intended for PostgreSQL. On MySQL, use `Like` (which is case-insensitive by default with typical
+```php
+'title' => \Orchid\Filters\Types\ILike::class,
+```
+
+Example: `?filter[title]=hello` applies `ILIKE` on the `title` column.
+
+> **Note.** `ILike` is intended for PostgreSQL. On MySQL, use `Like` (which is case-insensitive by default with typical
 > collations).
 
 Once you have specified the list, using automatic filtering is straightforward. Simply call the `filters()` method, for
@@ -333,57 +349,67 @@ example:
 Post::filters()->paginate();
 ```
 
-By leveraging this approach, you can easily apply filters to your query and paginate the results.
-
-This code will automatically apply any filters or sorting rules that were included in the user's HTTP request.
+Orchid applies the allowed filters from the HTTP request before paginating the results.
 
 #### Query Examples
 
-To use this feature effectively, it's important to understand how the HTTP parameters are translated into database
-queries. For example:
+The filter class determines how Orchid interprets a URL parameter. In the model above,
+`'id' => Where::class` looks for an exact match.
 
 ```php
-http://example.com/demo?filter[id]=1
-$model->where('id', '=', 1)
+// http://example.com/demo?filter[id]=1
+$model->where('id', '=', 1);
 ```
 
-This query will apply a `where` clause to the `id` column of your model, filtering out any records that don't match the
-value provided by the user.
+You can also choose a filter for a single query. Each example below shows an independent call
+to `filters()` and the equivalent Eloquent condition.
+
+To find records whose name contains the letter “A”, use `Like`.
 
 ```php
-http://example.com/demo?filter[name]=A
-$model->where('name', 'like', '%A%')
+// http://example.com/demo?filter[name]=A
+Post::filters(filterableBy: ['name' => Like::class]);
+
+// Equivalent Eloquent condition
+$model->whereLike('name', '%A%');
 ```
 
-This query will apply a `like` clause to the `name` column of your model, searching for any records that contain the
-letter "A" in their name.
+To select several IDs, use `WhereIn` for `id` on this query.
 
 ```php
-http://example.com/demo?filter[id]=1,2,3,4,5
-$model->whereIn('id', [1,2,3,4,5]);
+// http://example.com/demo?filter[id]=1,2,3,4,5
+Post::filters(filterableBy: ['id' => WhereIn::class]);
+
+// Equivalent Eloquent condition
+$model->whereIn('id', [1, 2, 3, 4, 5]);
 ```
 
-This query will apply a `wherein` clause to the `id` column of your model, filtering for any records that match one of
-the specified IDs.
+If the user supplies a minimum and a maximum instead, use `WhereMinMax`.
+Both endpoints are included.
 
 ```php
-http://example.com/demo?filter[id][min]=1&filter[id][max]=5
-$model->whereBetween('id', [1,5]);
+// http://example.com/demo?filter[id][min]=1&filter[id][max]=5
+Post::filters(filterableBy: ['id' => WhereMinMax::class]);
+
+// Equivalent Eloquent conditions
+$model->where('id', '>=', 1)
+    ->where('id', '<=', 5);
 ```
 
-This query will apply a `wherebetween` clause to the `id` column of your model, filtering for records where the ID is
-between 1 and 5.
+`WhereIn` also accepts an array of IDs.
 
 ```php
-http://example.com/demo?filter[id][]=1&filter[id][]=2&filter[id][]=3
-$model->whereIn('id', [1,2,3]);
+// http://example.com/demo?filter[id][]=1&filter[id][]=2&filter[id][]=3
+Post::filters(filterableBy: ['id' => WhereIn::class]);
+
+// Equivalent Eloquent condition
+$model->whereIn('id', [1, 2, 3]);
 ```
 
-This query will apply a `whereIn` clause to the `id` column of your model, filtering for records where the ID is one of
-the specified values.
+The remaining examples use the filters declared on `Post`.
 
 ```php
-http://example.com/demo?filter[rating][min]=1&filter[rating][max]=5
+// http://example.com/demo?filter[rating][min]=1&filter[rating][max]=5
 $model->where('rating', '>=', 1)
     ->where('rating', '<=', 5);
 ```
@@ -392,7 +418,7 @@ This query will apply two separate `where` clauses to the `rating` column of you
 rating is between 1 and 5.
 
 ```php
-http://example.com/demo?filter[rating][min]=1
+// http://example.com/demo?filter[rating][min]=1
 $model->where('rating', '>=', 1);
 ```
 
@@ -400,15 +426,14 @@ This query will apply a single `where` clause to the `rating` column of your mod
 rating is greater than or equal to 1.
 
 ```php
-http://example.com/demo?filter[publish_at]=2023-02-02
-$model->where('publish_at', '2023-02-02')
+// http://example.com/demo?filter[publish_at]=2023-02-02
+$model->whereDate('publish_at', '2023-02-02');
 ```
 
-This query will apply a single `where` clause to the `publish_at` column of your model, filtering for records where the
-`publish_at` date is exactly equal to February 2, 2023.
+The `whereDate` clause selects records whose `publish_at` date is February 2, 2023, regardless of the time.
 
 ```php
-http://example.com/demo?filter[created_at][start]=2023-01-01&filter[created_at][end]=2023-02-02
+// http://example.com/demo?filter[created_at][start]=2023-01-01&filter[created_at][end]=2023-02-02
 $model->whereDate('created_at', '>=', '2023-01-01')
     ->whereDate('created_at', '<=', '2023-02-02');
 ```
@@ -417,48 +442,40 @@ This query will apply two separate `whereDate` clauses to the `created_at` colum
 where the `created_at` date falls within the specified range.
 
 ```php
-http://example.com/demo?filter[created_at][start]=2023-01-01
-$model->whereDate('created_at', '>=', '2023-01-01')
+// http://example.com/demo?filter[created_at][start]=2023-01-01
+$model->whereDate('created_at', '>=', '2023-01-01');
 ```
 
 This query will apply a single `whereDate` clause to the `created_at` column of your model, filtering for records where
 the `created_at` date is greater than or equal to January 1, 2023.
 
-<!--
-http://example.com/demo?filter[content.ru.name]=dwqdwq
-$model->where('content->ru->name', 'like', 'dwqdwq');
-
-> **Note.** Filter accommodates the `cast` of the model. This works with `bool`,`datetime` and `string` (and their
-> aliases). To be able to filter for a number as substring (using `like` instead of exact match), make sure that it
-> casts as a `string`.
-
-How sorting will respond:
+What if a user's city is stored in their profile? Use a dot to separate the relationship name
+from the column. For example, if `User` has a `profile()` relationship, add `profile.city` to its filters.
 
 ```php
-http://example.com/demo?sort=content.ru.name
-$model->orderBy('content->ru->name', 'asc');
-
-http://example.com/demo?sort=-content.ru.name
-$model->orderBy('content->ru->name', 'desc');
+#[FilterableBy([
+    'name'         => Like::class,
+    'profile.city' => Where::class,
+])]
 ```
--->
 
-> HTTP filters or sorting do not have separate display templates. You can see an example of this
-> [use in the table headers](/en/docs/table/#sorting).
+With `?filter[profile.city]=Paris`, `User::filters()` returns only users whose profile lists Paris as their city.
+
+> See [Filtering a table](/en/docs/table/#filtration) to display the city and add a search field to its heading.
 
 ### Sorting
 
-To enable sorting functionality, you need to specify a list of columns in the `AllowedSorts` attribute. This list
-represents the columns in your database table that can be used for sorting. Here's an example:
+Use `SortableBy` to list the columns readers can sort by. For example, on the `Post` model
+you can allow sorting by rating or publication date.
 
 ```php
 namespace App\Models;
 
-use Orchid\Filters\AllowedSorts;
 use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\SortableBy;
 use Orchid\Filters\Filterable;
 
-#[AllowedSorts([
+#[SortableBy([
     'id',
     'user_id',
     'rating',
@@ -482,12 +499,29 @@ Post::filters()->paginate();
 Now, when you make an HTTP request, the sorting behavior will be as follows:
 
 ```php
-http://example.com/demo?sort=created_at
+// http://example.com/demo?sort=created_at
 $model->orderBy('created_at', 'asc');
 
-http://example.com/demo?sort=-created_at
+// http://example.com/demo?sort=-created_at
 $model->orderBy('created_at', 'desc');
 ```
+
+To sort by multiple columns, use `?sort[]=-rating&sort[]=id`. Posts with the highest rating appear first.
+Posts with the same rating are ordered by ID. If a column appears more than once, its first occurrence
+sets its priority and its last occurrence sets its direction.
+
+To sort users by city, add the same `profile.city` path to `SortableBy` on the `User` model.
+
+```php
+#[SortableBy(['name', 'profile.city'])]
+```
+
+`?sort=profile.city` orders users alphabetically by city. Use `?sort=-profile.city` to reverse
+the order. Users without a profile stay in the list.
+
+Sorting supports direct `HasOne` and non-polymorphic `BelongsTo` relationships.
+If a user has several profiles, define `profile()` with `latestOfMany()` so filtering, sorting,
+and the table all use the same profile.
 
 ### Default Sorting
 
@@ -505,26 +539,145 @@ You can also specify the sort direction as a second parameter. For instance:
 Post::filters()->defaultSort('id', 'desc')->paginate();
 ```
 
-Automatic sorting and filtering of HTTP requests will not work with fields of models obtained through relationships. If
-you need sorting or filtering based on such fields, you can use third-party packages, such as
-[Eloquent Power Joins](https://github.com/kirschbaum-development/eloquent-power-joins). This package can help you solve
-this issue:
+### Filters and sorts for a single query
+
+Use the `filterableBy` and `sortableBy` arguments to limit which columns a screen accepts.
+For example, `withCount('posts')` adds `posts_count` to this query. You can allow sorting by that
+column here without exposing it on other screens.
 
 ```php
-User::orderByPowerJoins('profile.city');
-User::orderByPowerJoins('profile.city', 'desc');
+$users = User::query()
+    ->withCount('posts')
+    ->filters(
+        filterableBy: ['name' => Like::class],
+        sortableBy: ['name', 'posts_count'],
+    )
+    ->paginate();
 ```
 
-However, you will need to manually handle the HTTP parameters `sort` and `filter`, as the package does not automatically
-recognize that the `-` sign before the field name indicates descending order for sorting, and also how to apply filters.
-You can do this using a "Filter." Additionally, you should only use the package methods for sorting or filtering based
-on fields accessible through relationships.
+Use `?filter[name]=Alex&sort=-posts_count` to find users whose names contain Alex, starting with
+those who have the most posts.
+
+Each argument replaces the corresponding model list for this query. Omit an argument to keep
+the model's list, or pass `[]` to disable it. For example, `filters(sortableBy: ['posts_count'])`
+keeps the model's filters and allows sorting only by post count.
+
+### Using a specific request
+
+By default, `filters()` reads the current Laravel request. To use a different request, pass it to
+`HttpFilter`. Orchid reads the filter values and sort order when you call `filters()`, so changes
+made to the request before that call take effect.
+
+```php
+use Orchid\Filters\HttpFilter;
+
+$filter = new HttpFilter($request);
+
+$request->merge(['sort' => '-created_at']);
+
+$posts = Post::filters(httpFilter: $filter)->get();
+```
+
+Column filters and custom filters passed to `filters()`, including those in a selection, share
+the same request. Use `$this->request->header('X-Locale')` in a custom filter to read a header.
+Changes to the request are visible to subsequent filters.
+
+### JSON values
+
+Suppose the `metadata` column stores a post’s language and the available translations.
+
+```json
+{"locale": "en", "locales": ["en", "fr"]}
+```
+
+Use `->` to access a value in a JSON column.
+
+```php
+#[FilterableBy(['metadata->locale' => Where::class])]
+#[SortableBy(['metadata->locale'])]
+```
+
+`?filter[metadata->locale]=en` selects records with an English locale. `?sort=metadata->locale` sorts by locale.
+Use a numeric index such as `metadata->locales->0` for the first element of an array. URL filter values are strings.
+The database determines how JSON numbers are compared and sorted.
+
+List `metadata` in `SortableBy` to allow sorting within the column. If a JSON key contains a literal dot,
+declare it explicitly, as in `#[SortableBy(['metadata', 'metadata->section.name'])]`.
+
+To display the locale in a table, cast `metadata` to an `array` on the model and render the value.
+
+```php
+TD::make('metadata->locale', 'Locale')
+    ->filter()
+    ->sort()
+    ->render(fn (Post $post) => e($post->metadata['locale'] ?? ''));
+```
+
+#### Nested JSON keys
+
+What if each post has a title in several languages? Suppose the `content` column stores
+a separate title for each language.
+
+```json
+{"ru": {"name": "Первые шаги в Laravel"}, "en": {"name": "Getting started with Laravel"}}
+```
+
+To search and sort by the Russian title, specify the full path to the key.
+Here we'll allow it for this query only.
+
+```php
+$posts = Post::query()->filters(
+    filterableBy: ['content->ru->name' => Like::class],
+    sortableBy: ['content->ru->name'],
+);
+```
+
+Append `?filter[content->ru->name]=Laravel&sort=-content->ru->name` to the page URL.
+Orchid applies the same conditions as the following Eloquent query.
+
+```php
+$posts = Post::query()
+    ->whereLike('content->ru->name', '%Laravel%')
+    ->orderByDesc('content->ru->name');
+```
+
+Remove the minus sign before `content` to reverse the sort order.
+Older links with `?sort=content.ru.name` also work. For filtering, use
+`filter[content->ru->name]` to distinguish a nested key from a related column.
+
+### Custom sorting
+
+Suppose featured posts should always come first, even when readers reverse the title order.
+
+Map a sort key to a class with an `__invoke()` method. Orchid resolves the class through Laravel's
+service container and calls the method with the Eloquent query, the key and the direction (`asc` or `desc`).
+
+```php
+#[SortableBy(['title' => TitleSort::class])]
+```
+
+For example, `?sort=-title` lists featured posts first. Within each group, titles appear in descending order.
+
+```php
+use Illuminate\Database\Eloquent\Builder;
+
+final class TitleSort
+{
+    /** @param 'asc'|'desc' $direction */
+    public function __invoke(Builder $query, string $property, string $direction): void
+    {
+        $query
+            ->orderByDesc('featured')
+            ->orderBy($property, $direction);
+    }
+}
+```
 
 ## Attribute inheritance
 
-Declare `AllowedFilters` and `AllowedSorts` on the model class. Each list inherits independently from the nearest
+Declare `FilterableBy` and `SortableBy` on the model class. Each list inherits independently from the nearest
 ancestor that declares its attribute. A child declaration replaces the entire list.
-`#[AllowedFilters([])]` or `#[AllowedSorts([])]` explicitly disables the inherited list.
+`#[FilterableBy([])]` or `#[SortableBy([])]` explicitly disables the inherited list.
 Without a declaration anywhere in the hierarchy, that list is empty. Lists are never automatically merged.
 
 The old `$allowedFilters` and `$allowedSorts` properties are no longer read. Migrate child overrides as well,

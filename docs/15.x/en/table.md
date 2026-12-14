@@ -96,10 +96,10 @@ TD::make('last_name')->align(TD::ALIGN_RIGHT);
 
 ## Sorting
 
-Sorting the selection should be done in the `query` screen, for models, you can use automatic `http`
-[sorting and filtering](/en/docs/filters/#automatic-http-filtering-and-sorting)
+Set the order of the rows in your screen's `query()` method. For Eloquent models, you can use
+[automatic sorting and filtering](/en/docs/filters/#handling-http-parameters).
 
-To enable active sorting by this column you must specify the `sort` method:
+Add `sort()` to a column to let readers change the order by clicking its heading.
 
 ```php
 TD::make('last_name')->sort();
@@ -107,14 +107,10 @@ TD::make('last_name')->sort();
 
 ## Filtration
 
-When building simple tables, the use of separate filters may seem overkill. Therefore, you can display the field for
-filtering right above the column heading.
+The `filter()` method adds a text field to the column heading. You can write the search conditions
+in your screen's `query()` method or use the model's filters.
 
-It will only define the visible part. You can specify the filtering logic yourself or rely on "Automatic HTTP
-Filtering." You can find out more on the
-["Eloquent Filters" page](/en/docs/filters/#automatic-http-filtering-and-sorting).
-
-To add a field, call the filter method and pass the instance of the class you would like to display:
+Pass a field to `filter()` to change the field type or specify an input mask.
 
 ```php
 TD::make('SKU')->filter(Input::make()->mask('A-999999'));
@@ -123,12 +119,24 @@ TD::make('color')->filter(
     Select::make()
         ->options(['red' => 'Red', 'green' => 'Green'])
         ->empty()
-),
-
+);
 ```
 
-> **Note:** there is no need to specify the field name. It will be delivered and overwritten automatically by the column
-> name.
+Orchid uses the column key from `TD::make()` as the field name. For example, to filter and sort users
+by the city in their profile, use the same path you allowed in the
+[model attributes](/en/docs/filters/#handling-http-parameters).
+
+```php
+TD::make('profile.city')->filter()->sort();
+```
+
+In your screen's `query()` method, call `filters()` to apply the filter and sort order.
+Load the profiles with `with('profile')` so the table can display each city without running
+a separate query for every row.
+
+```php
+$users = User::with('profile')->filters()->paginate();
+```
 
 When working with filters, it is possible to use the `filterValue()` method, which allows you to modify the displayed
 filter values. For example, you can replace an ID value with a display name. Here is an example of using the
