@@ -89,10 +89,10 @@ To use filters in your own models, you need to connect the trait `Orchid\Filters
 classes to the `filters` function:
 
 ```php
-use App\Models\User;
+use App\Model;
 use App\Orchid\Filters\EmailFilter;
 
-User::filters([EmailFilter::class])->simplePaginate();
+Model::filters([EmailFilter::class])->simplePaginate();
 ```
 
 ### Using Filters for Different Models
@@ -213,7 +213,7 @@ Once you have defined your filters in the `MailingSelection` class, you can appl
 `filters()` method. For example:
 
 ```php
-User::filters(MailingSelection::class)->simplePaginate();
+Model::filters(MailingSelection::class)->simplePaginate();
 ```
 
 By calling the `filters()` method on your model and passing `MailingSelection::class` as the argument, you can apply the
@@ -353,39 +353,60 @@ Orchid applies the allowed filters from the HTTP request before paginating the r
 
 #### Query Examples
 
-To use this feature effectively, it's important to understand how the HTTP parameters are translated into database
-queries. For example:
+The filter class determines how Orchid interprets a URL parameter. In the model above,
+`'id' => Where::class` looks for an exact match.
 
 ```php
 // http://example.com/demo?filter[id]=1
 $model->where('id', '=', 1);
 ```
 
-This query will apply a `where` clause to the `id` column of your model, filtering out any records that don't match the
-value provided by the user.
+You can also choose a filter for a single query. Each example below shows an independent call
+to `filters()` and the equivalent Eloquent condition.
+
+To find records whose name contains the letter “A”, use `Like`.
 
 ```php
-// http://example.com/demo?filter[content]=A
-$model->whereLike('content', '%A%');
+// http://example.com/demo?filter[name]=A
+Post::filters(filterableBy: ['name' => Like::class]);
+
+// Equivalent Eloquent condition
+$model->whereLike('name', '%A%');
 ```
 
-This query will apply a `like` clause to the `content` column of your model, searching for any records that contain the
-letter "A" in their content.
+To select several IDs, use `WhereIn` for `id` on this query.
 
 ```php
-// http://example.com/demo?filter[user_id]=1,2,3,4,5
-$model->whereIn('user_id', [1, 2, 3, 4, 5]);
+// http://example.com/demo?filter[id]=1,2,3,4,5
+Post::filters(filterableBy: ['id' => WhereIn::class]);
+
+// Equivalent Eloquent condition
+$model->whereIn('id', [1, 2, 3, 4, 5]);
 ```
 
-This query will apply a `whereIn` clause to the `user_id` column of your model, filtering for any records that match one of
-the specified IDs.
+If the user supplies a minimum and a maximum instead, use `WhereMinMax`.
+Both endpoints are included.
 
 ```php
-// http://example.com/demo?filter[user_id][]=1&filter[user_id][]=2&filter[user_id][]=3
-$model->whereIn('user_id', [1, 2, 3]);
+// http://example.com/demo?filter[id][min]=1&filter[id][max]=5
+Post::filters(filterableBy: ['id' => WhereMinMax::class]);
+
+// Equivalent Eloquent conditions
+$model->where('id', '>=', 1)
+    ->where('id', '<=', 5);
 ```
 
-This is another way to pass a list of author IDs to `WhereIn`.
+`WhereIn` also accepts an array of IDs.
+
+```php
+// http://example.com/demo?filter[id][]=1&filter[id][]=2&filter[id][]=3
+Post::filters(filterableBy: ['id' => WhereIn::class]);
+
+// Equivalent Eloquent condition
+$model->whereIn('id', [1, 2, 3]);
+```
+
+The remaining examples use the filters declared on `Post`.
 
 ```php
 // http://example.com/demo?filter[rating][min]=1&filter[rating][max]=5

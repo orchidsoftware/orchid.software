@@ -27,8 +27,8 @@ description: Фильтры помогают пользователю быстр
 
 ## Классический фильтр
 
-Для сложных условий вы можете создать собственный фильтр Eloquent. Например, добавим поиск
-публикаций по заголовку. Для создания фильтра выполните команду.
+Для сложных условий вы можете создать собственный фильтр Eloquent. Например, найдём записи,
+у которых значение колонки `demo` совпадает с параметром `query`. Для создания фильтра выполните команду.
 
 ```shell
 php artisan orchid:filter QueryFilter
@@ -58,7 +58,7 @@ class QueryFilter extends Filter
      */
     public function run(Builder $builder): Builder
     {
-        return $builder->whereLike('title', '%'.$this->request->input('query').'%');
+        return $builder->where('demo', $this->request->input('query'));
     }
 
     /**
@@ -86,10 +86,10 @@ class QueryFilter extends Filter
 `filters` массив классов:
 
 ```php
-use App\Models\Post;
+use App\Model;
 use App\Orchid\Filters\QueryFilter;
 
-Post::filters([QueryFilter::class])->simplePaginate();
+Model::filters([QueryFilter::class])->simplePaginate();
 ```
 
 ## Selection
@@ -108,7 +108,7 @@ php artisan orchid:selection MySelection
 namespace App\Orchid\Layouts;
 
 use App\Orchid\Filters\CreatedFilter;
-use App\Orchid\Filters\QueryFilter;
+use App\Orchid\Filters\SearchFilter;
 use Orchid\Screen\Layouts\Selection;
 
 class MySelection extends Selection
@@ -119,7 +119,7 @@ class MySelection extends Selection
     public function filters(): array
     {
         return [
-            QueryFilter::class,
+            SearchFilter::class,
             CreatedFilter::class,
         ];
     }
@@ -129,7 +129,7 @@ class MySelection extends Selection
 После этого мы можем применить его к модели:
 
 ```php
-Post::filters(MySelection::class)->simplePaginate();
+Model::filters(MySelection::class)->simplePaginate();
 ```
 
 Поскольку это слой, его также можно использовать для отображения полей на экране:
@@ -238,12 +238,19 @@ $model->orderBy('content', 'desc');
 Если колонка повторяется, первое упоминание задаёт её место, а последнее — направление.
 Если порядок ещё не задан, сработает `defaultSort('id')`.
 
-Такую сортировку удобно использовать в таблицах. Чтобы сделать заголовок колонки активным
-и добавить поле поиска, вызовите `sort()` и `filter()`.
+Такую сортировку удобно использовать в таблицах. Например, если в `SortableBy` указана
+колонка `name`, вызовите `sort()`, чтобы сделать её заголовок активным.
 
 ```php
 use Orchid\Screen\TD;
 
+TD::make('name')->sort();
+```
+
+Если для колонки разрешён и поиск, добавьте `filter()`. Например, для `content` из модели выше
+это будет выглядеть так.
+
+```php
 TD::make('content')->sort()->filter();
 ```
 
