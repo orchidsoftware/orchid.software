@@ -132,14 +132,17 @@ An empty `display()` array hides the filter from the interface without changing 
 
 ### Parameter Patterns
 
-Use `*` to match multiple request keys. For example, `pattern.*` matches both `pattern.city` and `pattern.name`.
+If your form accepts multiple addresses, you may use `*` in place of the array index to match
+the `city` field in any address.
 
 ```php
 public function parameters(): array
 {
-    return ['pattern.*'];
+    return ['addresses.*.city'];
 }
 ```
+
+Orchid calls `run()` once if the request includes `addresses[0][city]`, `addresses[1][city]`, or both.
 
 ### Customizing Filter Display Values
 

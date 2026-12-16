@@ -93,16 +93,6 @@ public function parameters(): array
 
 Если `display()` возвращает пустой массив, фильтр скрыт в интерфейсе. На условия его применения это не влияет.
 
-Символ `*` позволяет указать несколько ключей одной маской. Например, `pattern.*` подходит
-и для `pattern.city`, и для `pattern.name`.
-
-```php
-public function parameters(): array
-{
-    return ['pattern.*'];
-}
-```
-
 > **Примечание.** Вы можете использовать одни и те же фильтры для разных моделей.
 
 Для использования фильтров требуется подключить трейт `Orchid\Filters\Filterable` в вашу модель и передавать в функцию
@@ -114,6 +104,20 @@ use App\Orchid\Filters\QueryFilter;
 
 Model::filters([QueryFilter::class])->simplePaginate();
 ```
+
+### Маски параметров
+
+Допустим, в форме можно указать несколько адресов. Чтобы фильтр сработал при наличии поля `city`
+хотя бы в одном адресе, укажите `*` вместо индекса массива.
+
+```php
+public function parameters(): array
+{
+    return ['addresses.*.city'];
+}
+```
+
+Если в запросе есть `addresses[0][city]`, `addresses[1][city]` или оба поля, Orchid вызовет `run()` один раз.
 
 ## Selection
 
