@@ -28,78 +28,60 @@ Use the same key in your model attributes, in `TD::make()`, and in the URL. The 
 refers to a relationship. The arrow in `metadata->city` selects [a key inside a JSON column](#json-values).
 
 See [Handling HTTP Parameters](#handling-http-parameters) to allow these parameters on a model.
-For more complex conditions, you can write your own filter.
 
-To create a new Eloquent filter, you can use the `php artisan orchid:filter` command followed by the desired filter
-name. This command will generate a new filter class in the `app/Orchid/Filters` folder.
+## Writing a Filter
 
-Here's an example of creating an `EmailFilter`:
+Extend `Orchid\Screen\Filter` to add a field to a screen. If you only need to change the query,
+extend `Orchid\Filters\QueryFilter`.
+
+To add an email search field, create an `EmailFilter`.
 
 ```shell
 php artisan orchid:filter EmailFilter
 ```
 
-Open the generated class and add the following methods.
+In `app/Orchid/Filters/EmailFilter.php`, define the field in `display()` and the condition in `run()`.
 
 ```php
 namespace App\Orchid\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
-use Orchid\Screen\Field;
 use Orchid\Screen\Fields\Input;
+use Orchid\Screen\Filter;
 
 class EmailFilter extends Filter
 {
-    /**
-     * The array of matched parameters.
-     */
     public function parameters(): array
     {
         return ['email'];
     }
 
-    /**
-     * Apply to the given Eloquent query builder.
-     */
     public function run(Builder $builder): Builder
     {
         return $builder->where('email', $this->request->input('email'));
     }
 
-    /**
-     * Get the display fields.
-     *
-     * @return Field[]
-     */
-    public function display(): array
+    public function display(): iterable
     {
         return [
-            Input::make('email')
-                ->type('text')
-                ->value($this->request->input('email'))
-                ->placeholder('Search...')
-                ->title('Email'),
+            Input::make('email')->title('Email'),
         ];
     }
 }
 ```
 
-To use filters in your own models, you need to connect the trait `Orchid\Filters\Filterable` and pass an array of
-classes to the `filters` function:
+Add the `Orchid\Filters\Filterable` trait to your model, then pass the filter to `filters()`.
 
 ```php
-use App\Model;
+use App\Models\User;
 use App\Orchid\Filters\EmailFilter;
 
-Model::filters([EmailFilter::class])->simplePaginate();
+User::filters([EmailFilter::class])->simplePaginate();
 ```
 
 ### Using Filters for Different Models
 
-One of the great advantages of filters is that you can reuse the same filter class for different models. This allows you
-to define a filter once and apply it to multiple models, reducing code duplication. Simply specify the filter class when
-applying filters to your models:
+You can reuse `EmailFilter` on any model that uses `Filterable` and has an `email` column.
 
 ```php
 $filters = [
@@ -113,16 +95,18 @@ Customer::filters($filters)
     ->simplePaginate();
 ```
 
-### Running the Filter Always
+### Filters Without Fields
 
-By default, Orchid applies a filter on every request. To list users who have verified their email address,
-you only need to implement `run()`.
+A `QueryFilter` can limit a mailing list to users who have verified their email address.
+This filter runs without any input from the user.
 
 ```php
-use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
+namespace App\Orchid\Filters;
 
-class VerifiedUsersFilter extends Filter
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\QueryFilter;
+
+class VerifiedUsersFilter extends QueryFilter
 {
     public function run(Builder $builder): Builder
     {
@@ -131,10 +115,8 @@ class VerifiedUsersFilter extends Filter
 }
 ```
 
-To run a filter only when the request contains at least one of the keys you specify, override `parameters()`.
-For example, `EmailFilter` runs only when the request includes `email`.
-
-An empty `display()` array hides the filter from the interface without changing when it runs.
+By default, Orchid applies a filter on every request. Override `parameters()` to run a filter only when
+the request contains at least one of the specified keys. For example, `EmailFilter` requires `email`.
 
 ### Parameter Patterns
 
@@ -152,78 +134,60 @@ Orchid calls `run()` once if the request includes `addresses[0][city]`, `address
 
 ### Customizing Filter Display Values
 
-By default, the filter value is displayed in the format `name:value`, which works well for a wide range of filters.
-However, when dealing with IDs or system names, you might prefer to display a more user-friendly value.
-
-To achieve this, you can define a `value` method that returns a string. For example:
+The default selection template uses `Filter::value()` to label active filters.
+For example, to display `Email: jane@example.com`, override `value()` in `EmailFilter`.
 
 ```php
 public function value(): string
 {
-    return 'Your custom value';
+    return 'Email: '.$this->request->input('email');
 }
 ```
 
-If the filter is applied, this string will be displayed in the user interface.
-
-This approach is particularly useful when using filters that rely on IDs or system-specific names, allowing you to
-provide more meaningful or descriptive output for the end user.
-
 ## Selection
 
-The "Selection" layer provides a convenient way to group and organize filters for both displaying and applying them to a
-model. This layer acts as an intermediary between the user interface and the model, simplifying the process of managing
-filters.
-
-To create a "Selection" layer, you can use the following command:
+A `Selection` groups filters for a query and a screen. For example, a mailing list can always exclude
+unverified users and let you search the remaining users by email.
 
 ```shell
 php artisan orchid:selection MailingSelection
 ```
 
-This command will generate a new PHP file called `MailingSelection` in the `App\Orchid\Layouts` directory. Inside this
-class, you will find a single method called `filters()`. This method is where you should list all the filters that need
-to be displayed and applied.
-
-For example, let's say you want to display and apply two filters: a email filter and a created filter. Your
-`MailingSelection` class would look like this:
+The generated `filters()` method declares `@return iterable<QueryFilter|class-string<QueryFilter>>`.
+You can return filter instances, class names or both. Since `Orchid\Screen\Filter` extends `QueryFilter`,
+both filters belong in the same selection.
 
 ```php
 namespace App\Orchid\Layouts;
 
 use App\Orchid\Filters\EmailFilter;
-use App\Orchid\Filters\CreatedFilter;
+use App\Orchid\Filters\VerifiedUsersFilter;
 use Orchid\Screen\Layouts\Selection;
 
 class MailingSelection extends Selection
 {
-    /**
-     * @return class-string<\Orchid\Filters\Filter>[]
-     */
-    public function filters(): array
+    public function filters(): iterable
     {
         return [
+            VerifiedUsersFilter::class,
             EmailFilter::class,
-            CreatedFilter::class,
         ];
     }
 }
 ```
 
-Once you have defined your filters in the `MailingSelection` class, you can apply them to a model by using the
-`filters()` method. For example:
+Pass the selection to `filters()` to apply both filters to the query.
 
 ```php
-Model::filters(MailingSelection::class)->simplePaginate();
-```
+use App\Models\User;
+use App\Orchid\Layouts\MailingSelection;
 
-By calling the `filters()` method on your model and passing `MailingSelection::class` as the argument, you can apply the
-filters defined in the `MailingSelection` class to the model.
+User::filters(MailingSelection::class)->simplePaginate();
+```
 
 ### Displaying on a Screen
 
-The "Selection" layer can also be used to display filters on a [screen](/en/docs/screens). In the `layout()` method of
-your screen, you can include the `MailingSelection` class to display the filters on the screen. For example:
+Add the same selection to your [screen](/en/docs/screens) to display the email field.
 
 ```php
 use App\Orchid\Layouts\MailingSelection;
@@ -236,38 +200,25 @@ public function layout(): array
 }
 ```
 
-> Please note that filters with empty fields will not be rendered, ensuring a clean and user-friendly interface.
+Both filters can change the query. Only `EmailFilter` adds a field to the screen.
+Returning an empty array from `display()` hides the filter without changing when it runs.
+
+### Column Filters
+
+Column filters such as `Where` extend `QueryFilter`. To add one to a selection, pass an instance
+such as `new Where('status')` so the filter knows which column to use. If the model already declares
+the same filter in `FilterableBy`, leave it out of the selection to avoid applying the condition twice.
 
 ### Customization with Templates
 
-The appearance of the selection layer can vary, such as being displayed as a drop-down list (the default) or as a form.
-You can define this using the `template` property. For instance:
+The default template, `TEMPLATE_DROP_DOWN`, displays the fields in a dropdown. To show them in a row,
+set the `$template` property on your selection.
 
 ```php
-class MailingSelection extends Selection
-{
-    /**
-     * Template for rendering the selection.
-     *
-     * You can use any Blade template. Defaults:
-     * - `self::TEMPLATE_LINE` for a linear layout
-     * - `self::TEMPLATE_DROP_DOWN` for a dropdown menu
-     */
-    public $template = self::TEMPLATE_DROP_DOWN;
-
-    /**
-     * @return class-string<\Orchid\Filters\Filter>[]
-     */
-    public function filters(): array
-    {
-        return [
-            //...
-        ];
-    }
-}
+public $template = self::TEMPLATE_LINE;
 ```
 
-Moreover, you have the flexibility to define your own `Blade` template within this property.
+You may also set `$template` to the name of a custom Blade view.
 
 ## Handling HTTP Parameters
 

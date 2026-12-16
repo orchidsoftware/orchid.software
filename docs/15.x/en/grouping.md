@@ -220,6 +220,16 @@ public function layout(): array
 }
 ```
 
+## Selection
+
+Use a [selection](/en/docs/filters#selection) to apply a group of filters to a query and display
+their fields on a screen. For example, you can limit a mailing list to verified users and show
+a single field to search by email.
+
+```shell
+php artisan orchid:selection MailingSelection
+```
+
 ## Tabs
 
 Tabs group content and help with navigation. Useful when you want to switch between hiding and displaying a some of

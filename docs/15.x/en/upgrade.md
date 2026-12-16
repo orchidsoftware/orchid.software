@@ -10,7 +10,7 @@ Back up your database and test the upgrade in a separate environment.
 
 ## Requirements and dependencies
 
-Use PHP 8.3 or later and Laravel `^12.4 || ^13.0`. Laravel 10 and 11 are no longer supported.
+Use PHP 8.3 or later and Laravel `^12.4 || ^13.47`. Laravel 10 and 11 are no longer supported.
 When 15.0 is released, require `orchid/platform:^15.0` and update related dependencies together.
 For a development installation, use the current development source rather than an unavailable stable tag.
 
@@ -116,6 +116,79 @@ Update imports, filter declarations and the parent class of custom column filter
 
 Use the exact casing `ILike` for PSR-4 autoloading. Existing URLs still work.
 `WhereDateBetween` accepts `start` and `end`, and `WhereMinMax` accepts `min` and `max`.
+
+## Screen filters
+
+If your filter extends `Filter`, update its import. Your class can stay in `app/Orchid/Filters`.
+
+```diff
+- use Orchid\Filters\Filter;
++ use Orchid\Screen\Filter;
+```
+
+Update the same import in any published `stubs/orchid/platform/filters.stub`.
+For filters that only change the query, you may extend `Orchid\Filters\QueryFilter` directly.
+
+Use `QueryFilter` for parameters that accept both kinds of filter.
+In existing [selections](/en/docs/filters#selection), you can remove `@return Filter[]` and the unused
+`Filter` import to inherit the return type from `Selection`.
+
+If you published `selection.stub`, import `Orchid\Filters\QueryFilter` and replace `@return Filter[]`
+with `@return iterable<QueryFilter|class-string<QueryFilter>>`. This allows both instances and class names.
+
+## Column filters on screens
+
+`ColumnFilter` now extends `QueryFilter`. A selection still applies column filters to the query,
+but only subclasses of `Orchid\Screen\Filter` can add fields.
+
+If you only use `Where` or `Like` in `FilterableBy`, keep those entries. To show a field in a table
+header, configure it with `TD::filter()`.
+
+Check custom column filters that define `display()`. Their fields will disappear from the selection
+until you switch the parent class to `Filter`. For example, if `StatusFilter` extended `Where`,
+remove the constructor that passed `status` to `Where` and move the condition into `run()`.
+
+```php
+namespace App\Orchid\Filters;
+
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Screen\Fields\Select;
+use Orchid\Screen\Filter;
+
+class StatusFilter extends Filter
+{
+    public function parameters(): array
+    {
+        return ['filter.status'];
+    }
+
+    public function isApply(): bool
+    {
+        return $this->request->input('filter.status') !== null;
+    }
+
+    public function run(Builder $builder): Builder
+    {
+        return $builder->where('status', $this->request->input('filter.status'));
+    }
+
+    public function display(): iterable
+    {
+        return [
+            Select::make('filter.status')
+                ->empty('All statuses')
+                ->options([
+                    'active' => 'Active',
+                    'blocked' => 'Blocked',
+                ]),
+        ];
+    }
+}
+```
+
+This preserves `?filter[status]=active` and skips the condition when `status` is missing or `null`.
+If you use this filter in a selection, remove the equivalent `status` entry from `FilterableBy`
+to avoid applying the same condition twice.
 
 ## Custom filter parameters
 

@@ -10,7 +10,7 @@ CRUD, тогда это может показаться излишним. Поэ
 обновление и удаление.
 
 Весь процесс можно описать одним файлом. А когда вам нужно больше возможностей, вы можете легко переключиться на
-использование платформы. Все поля, фильтры и признаки совместимы.
+использование платформы. Выберите версию CRUD, совместимую с вашей версией платформы.
 
 15.x меняет публичный API расширений. Перед установкой проверьте ограничения Composer пакета
 и совместимость выбранной версии CRUD с платформой 15.x.
@@ -205,45 +205,34 @@ public function rules(Model $model): array
 
 ## Определение фильтров
 
-Каждый ресурс содержит метод `filters`. Ожидается, что будет возвращен список имен классов, которые должны быть
-отображены и, при необходимости, заменены для просматриваемой модели.
+Перечислите доступные фильтры ресурса в методе `filters()`. Например, создадим
+[фильтр для экрана](/ru/docs/filters#klassiceskii-filtr), чтобы искать пользователей по электронной почте.
 
-```php
-/**
- * Get the filters available for the resource.
- *
- * @return array
- */
-public function filters(): array
-{
-    return [];
-}
+```shell
+php artisan orchid:filter EmailFilter
 ```
 
-Для создания нового фильтра используйте команду:
-
-```bash
-php artisan orchid:filter QueryFilter
-```
-
-В результате чего будет создан фильтр класса в папке `app/Http/Filters`. Чтобы использовать фильтры на собственном
-ресурсе, вам необходимо:
+Опишите поле и условие поиска в `app/Orchid/Filters/EmailFilter.php` и добавьте фильтр в ресурс.
 
 ```php
+use App\Orchid\Filters\EmailFilter;
+
 public function filters(): array
 {
     return [
-        QueryFilter::class
+        EmailFilter::class,
     ];
 }
 ```
 
-Мы предлагаем несколько готовых фильтров:
+В Orchid CRUD есть и готовые фильтры.
 
 - `Orchid\Crud\Filters\DefaultSorted` - Настройка сортировки столбцов по умолчанию
 - `Orchid\Crud\Filters\WithTrashed` - Для отображения удаленных записей
 
 ```php
+use Orchid\Crud\Filters\DefaultSorted;
+
 public function filters(): array
 {
     return [
@@ -251,8 +240,6 @@ public function filters(): array
     ];
 }
 ```
-
-Подробнее можно узнать на [странице фильтрации](https://orchid.software/ru/docs/filters/#klassiceskii-filtr) Orchid.
 
 ## Навигация
 

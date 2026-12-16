@@ -28,64 +28,66 @@ description: Фильтры помогают пользователю быстр
 
 ## Классический фильтр
 
-Для сложных условий вы можете создать собственный фильтр Eloquent. Например, найдём записи,
-у которых значение колонки `demo` совпадает с параметром `query`. Для создания фильтра выполните команду.
+Чтобы добавить поле на экран, наследуйте фильтр от `Orchid\Screen\Filter`.
+Если нужно только изменить запрос, используйте `Orchid\Filters\QueryFilter`.
+
+Создадим фильтр для поиска пользователей по адресу электронной почты.
 
 ```shell
-php artisan orchid:filter QueryFilter
+php artisan orchid:filter EmailFilter
 ```
 
-Это создаст класс фильтра в папке `app/Orchid/Filters`. Пример фильтра:
+В файле `app/Orchid/Filters/EmailFilter.php` опишите поле в `display()`, а условие поиска в `run()`.
 
 ```php
 namespace App\Orchid\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
-use Orchid\Screen\Field;
 use Orchid\Screen\Fields\Input;
+use Orchid\Screen\Filter;
 
-class QueryFilter extends Filter
+class EmailFilter extends Filter
 {
     public function parameters(): array
     {
-        return ['query'];
+        return ['email'];
     }
 
-    /**
-     * @param Builder $builder
-     *
-     * @return Builder
-     */
     public function run(Builder $builder): Builder
     {
-        return $builder->where('demo', $this->request->input('query'));
+        return $builder->where('email', $this->request->input('email'));
     }
 
-    /**
-     * @return Field[]
-     */
-    public function display(): array
+    public function display(): iterable
     {
         return [
-            Input::make('query')
-                ->type('text')
-                ->value($this->request->input('query'))
-                ->placeholder('Search...')
-                ->title('Search'),
+            Input::make('email')->title('Email'),
         ];
     }
 }
 ```
 
-По умолчанию Orchid применяет фильтр при каждом запросе. Например, чтобы показать только пользователей,
-которые подтвердили адрес электронной почты, достаточно реализовать `run()`.
+Добавьте трейт `Orchid\Filters\Filterable` в модель и передайте фильтр в `filters()`.
 
 ```php
-use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
+use App\Models\User;
+use App\Orchid\Filters\EmailFilter;
 
-class VerifiedUsersFilter extends Filter
+User::filters([EmailFilter::class])->simplePaginate();
+```
+
+### Фильтры без полей
+
+С помощью `QueryFilter` включим в рассылку только тех пользователей, которые подтвердили
+адрес электронной почты. Этому фильтру не нужны данные из формы.
+
+```php
+namespace App\Orchid\Filters;
+
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\QueryFilter;
+
+class VerifiedUsersFilter extends QueryFilter
 {
     public function run(Builder $builder): Builder
     {
@@ -94,23 +96,10 @@ class VerifiedUsersFilter extends Filter
 }
 ```
 
-Если фильтр должен зависеть от параметров запроса, переопределите `parameters()`.
-Фильтр сработает, когда в запросе есть хотя бы один из указанных ключей.
-Например, `QueryFilter` срабатывает только при наличии `query`.
+По умолчанию Orchid применяет фильтр при каждом запросе. Переопределите `parameters()`, чтобы фильтр
+срабатывал при наличии хотя бы одного из указанных ключей. Например, для `EmailFilter` нужен параметр `email`.
 
-Если `display()` возвращает пустой массив, фильтр скрыт в интерфейсе. На условия его применения это не влияет.
-
-> **Примечание.** Вы можете использовать одни и те же фильтры для разных моделей.
-
-Для использования фильтров требуется подключить трейт `Orchid\Filters\Filterable` в вашу модель и передавать в функцию
-`filters` массив классов:
-
-```php
-use App\Model;
-use App\Orchid\Filters\QueryFilter;
-
-Model::filters([QueryFilter::class])->simplePaginate();
-```
+Один и тот же фильтр можно использовать для разных моделей.
 
 ### Маски параметров
 
@@ -126,58 +115,80 @@ public function parameters(): array
 
 Если в запросе есть `addresses[0][city]`, `addresses[1][city]` или оба поля, Orchid вызовет `run()` один раз.
 
-## Selection
+### Подпись активного фильтра
 
-Когда вам нужно отобразить фильтры и применить их к модели, их удобнее сгруппировать, создав отдельный слой «Selection».
-Для создания нового слоя выполните команду:
+По умолчанию `Selection` берёт подпись активного фильтра из `Filter::value()`.
+Например, чтобы показать `Email: jane@example.com`, переопределите `value()` в `EmailFilter`.
 
-```shell
-php artisan orchid:selection MySelection
+```php
+public function value(): string
+{
+    return 'Email: '.$this->request->input('email');
+}
 ```
 
-В этом классе есть один-единственный метод, в котором необходимо перечислить все фильтры, которые должны отображаться и
-применяться, например:
+## Selection
+
+`Selection` объединяет фильтры для запроса и экрана. Например, в списке получателей рассылки
+оставим только пользователей с подтверждённым адресом и добавим поиск по электронной почте.
+
+```shell
+php artisan orchid:selection MailingSelection
+```
+
+В сгенерированном методе `filters()` аннотация `@return iterable<QueryFilter|class-string<QueryFilter>>`
+разрешает возвращать экземпляры фильтров и имена классов. Включим в группу оба фильтра,
+поскольку `Orchid\Screen\Filter` наследует `QueryFilter`.
 
 ```php
 namespace App\Orchid\Layouts;
 
-use App\Orchid\Filters\CreatedFilter;
-use App\Orchid\Filters\SearchFilter;
+use App\Orchid\Filters\EmailFilter;
+use App\Orchid\Filters\VerifiedUsersFilter;
 use Orchid\Screen\Layouts\Selection;
 
-class MySelection extends Selection
+class MailingSelection extends Selection
 {
-    /**
-     * @return class-string<\Orchid\Filters\Filter>[]
-     */
-    public function filters(): array
+    public function filters(): iterable
     {
         return [
-            SearchFilter::class,
-            CreatedFilter::class,
+            VerifiedUsersFilter::class,
+            EmailFilter::class,
         ];
     }
 }
 ```
 
-После этого мы можем применить его к модели:
+Передайте группу в `filters()`, чтобы применить оба фильтра к запросу.
 
 ```php
-Model::filters(MySelection::class)->simplePaginate();
+use App\Models\User;
+use App\Orchid\Layouts\MailingSelection;
+
+User::filters(MailingSelection::class)->simplePaginate();
 ```
 
-Поскольку это слой, его также можно использовать для отображения полей на экране:
+Чтобы показать поле поиска, добавьте ту же группу на [экран](/ru/docs/screens).
 
 ```php
-use App\Orchid\Layouts\MySelection;
+use App\Orchid\Layouts\MailingSelection;
 
 public function layout(): array
 {
     return [
-        MySelection::class,
+        MailingSelection::class,
     ];
 }
 ```
+
+Оба фильтра влияют на запрос. На экране появится только поле `EmailFilter`.
+Чтобы скрыть фильтр, сохранив его действие, верните пустой массив из `display()`.
+
+### Фильтры колонок
+
+Фильтры колонок наследуют `QueryFilter`. В `Selection` передайте экземпляр фильтра с именем
+колонки, например `new Where('status')`. Если вы уже указали тот же фильтр в атрибуте
+`FilterableBy` модели, не добавляйте его в группу, иначе условие попадёт в запрос дважды.
 
 ## Автоматическая HTTP фильтрация и сортировка
 

@@ -86,37 +86,12 @@ public function layout(): array
 
 ## Набор фильтров
 
-Для группировки фильтров, их сброса и применения, существует отдельный слой `Selection`, в котором они указываются.
+[Группа фильтров](/ru/docs/filters#selection) позволяет применить фильтры к запросу и вывести их поля
+на экране. Например, можно включить в рассылку только пользователей с подтверждённым адресом
+и показать одно поле для поиска по электронной почте.
 
-Для создания исполните команду:
-
-```php
-php artisan orchid:selection MySelection
-```
-
-Пример класса:
-
-```php
-namespace App\Orchid\Layouts;
-
-use Orchid\Filters\Filter;
-use App\Orchid\Filters\CreatedFilter;
-use App\Orchid\Filters\SearchFilter;
-use Orchid\Screen\Layouts\Selection;
-
-class MySelection extends Selection
-{
-    /**
-     * @return Filter[]
-     */
-    public function filters(): array
-    {
-        return [
-          SearchFilter::class,
-          CreatedFilter::class
-        ];
-    }
-}
+```shell
+php artisan orchid:selection MailingSelection
 ```
 
 ## Табы

@@ -10,7 +10,7 @@ description: Обновление приложения 14.x для работы 
 
 ## Требования и зависимости
 
-Нужны PHP 8.3 или новее и Laravel `^12.4 || ^13.0`. Laravel 10 и 11 больше не поддерживаются.
+Нужны PHP 8.3 или новее и Laravel `^12.4 || ^13.47`. Laravel 10 и 11 больше не поддерживаются.
 После выпуска 15.0 укажите `orchid/platform:^15.0` и обновите связанные зависимости вместе.
 Для проверки разрабатываемой версии используйте текущие исходники, а не ещё не выпущенный стабильный тег.
 
@@ -116,6 +116,80 @@ class Post extends Model
 
 Для автозагрузки по PSR-4 соблюдайте регистр в имени `ILike`. Менять URL не нужно.
 `WhereDateBetween` по-прежнему принимает `start` и `end`, а `WhereMinMax` — `min` и `max`.
+
+## Фильтры на экране
+
+Если ваш фильтр наследует `Filter`, замените импорт. Сам класс можно оставить в `app/Orchid/Filters`.
+
+```diff
+- use Orchid\Filters\Filter;
++ use Orchid\Screen\Filter;
+```
+
+Если вы опубликовали шаблон `stubs/orchid/platform/filters.stub`, замените импорт и в нём.
+Фильтры, которые только меняют запрос, можно наследовать от `Orchid\Filters\QueryFilter`.
+
+Если метод принимает оба вида фильтров, укажите для параметра тип `QueryFilter`.
+В существующих [группах фильтров](/ru/docs/filters#selection) можно удалить аннотацию `@return Filter[]`
+и неиспользуемый импорт `Filter`, чтобы унаследовать тип из `Selection`.
+
+Если вы публиковали `selection.stub`, импортируйте в нём `Orchid\Filters\QueryFilter` и замените
+`@return Filter[]` на `@return iterable<QueryFilter|class-string<QueryFilter>>`.
+Такой тип допускает и экземпляры фильтров, и имена классов.
+
+## Фильтры колонок на экране
+
+Теперь `ColumnFilter` наследует `QueryFilter`. Группа по-прежнему применяет фильтры колонок к запросу,
+но выводит поля только у наследников `Orchid\Screen\Filter`.
+
+Если вы используете `Where` или `Like` только в `FilterableBy`, оставьте эти записи.
+Чтобы показать поле в заголовке таблицы, настройте его через `TD::filter()`.
+
+Проверьте собственные фильтры колонок с методом `display()`. Их поля исчезнут из `Selection`,
+пока вы не смените родительский класс на `Filter`. Например, если `StatusFilter` наследовал `Where`,
+удалите конструктор, который передавал `status` в `Where`, и опишите условие в `run()`.
+
+```php
+namespace App\Orchid\Filters;
+
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Screen\Fields\Select;
+use Orchid\Screen\Filter;
+
+class StatusFilter extends Filter
+{
+    public function parameters(): array
+    {
+        return ['filter.status'];
+    }
+
+    public function isApply(): bool
+    {
+        return $this->request->input('filter.status') !== null;
+    }
+
+    public function run(Builder $builder): Builder
+    {
+        return $builder->where('status', $this->request->input('filter.status'));
+    }
+
+    public function display(): iterable
+    {
+        return [
+            Select::make('filter.status')
+                ->empty('Все статусы')
+                ->options([
+                    'active' => 'Активен',
+                    'blocked' => 'Заблокирован',
+                ]),
+        ];
+    }
+}
+```
+
+Ссылка `?filter[status]=active` продолжит работать. Если параметр отсутствует или равен `null`,
+фильтр пропустит условие. При добавлении фильтра в `Selection` удалите соответствующую запись
+`status` из `FilterableBy`, иначе условие попадёт в запрос дважды.
 
 ## Параметры собственных фильтров
 
