@@ -259,8 +259,8 @@ class AtLeast extends ColumnFilter
 {
     protected function apply(Builder $query, string $column): void
     {
-        $value = $this->getHttpValue();
-        abort_unless(is_numeric($value), 400, 'Expected a number.');
+        $value = filter_var($this->getHttpValue(), FILTER_VALIDATE_INT);
+        abort_if($value === false, 400, 'Expected an integer.');
 
         $query->where($column, '>=', $value);
     }
