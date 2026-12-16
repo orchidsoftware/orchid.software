@@ -487,6 +487,9 @@
                     <a href="#default-sorting">Default Sorting</a>
                 </li>
                             <li class="item" data-level="h3">
+                    <a href="#including-relationships">Including relationships</a>
+                </li>
+                            <li class="item" data-level="h3">
                     <a href="#filters-and-sorts-for-a-single-query">Filters and sorts for a single query</a>
                 </li>
                             <li class="item" data-level="h3">
@@ -880,6 +883,50 @@ example:</p>
 <p>You can also specify the sort direction as a second parameter. For instance:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'desc'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
+<h3><a href='#including-relationships' id='including-relationships'>Including relationships</a></h3>
+<p>Suppose your articles have comments and you’d like readers to request the author of each comment.
+Use the <code>Includable</code> attribute to specify which relationships they may request.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
+
+<span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">Includable</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
+
+#[<span class="hl-function">Includable</span>([<span class="hl-value">'author'</span>, <span class="hl-value">'comments'</span>, <span class="hl-value">'comments.author'</span>])]
+<span class="hl-keyword">class</span> <span class="hl-type">Article</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
+{
+    <span class="hl-keyword">use</span> <span class="hl-type">Filterable</span>;
+
+    <span class="hl-comment">// ...</span>
+}
+</code></pre>
+<p>Call <code>filter()</code> to eager load the requested relationships for the articles on the current page.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">index</span>()
+{
+    <span class="hl-keyword">return</span> <span class="hl-type">Article</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+}
+</code></pre>
+<pre><code data-lang="txt" class="notranslate">GET /articles?include=comments
+GET /articles?include=author,comments.author
+</code></pre>
+<p>Separate relationships with commas and use dot notation for nested relationships. The second request
+loads each article’s author, its comments, and the author of each comment. Allowing <code>comments</code> alone
+doesn’t allow <code>comments.author</code>. Orchid ignores paths that aren’t listed.</p>
+<p>If Laravel has already resolved the article through route model binding, call <code>loadIncludes()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">show</span>(<span class="hl-injection"><span class="hl-type">Article</span> $article</span>)
+{
+    <span class="hl-keyword">return</span> $article<span class="hl-delimeter">-&gt;</span><span class="hl-function">loadIncludes</span>();
+}
+</code></pre>
+<p>For <code>GET /articles/1?include=comments.author</code>, Orchid uses Eloquent’s <code>loadMissing()</code> to load only
+the missing relationships. If the comments are already loaded, only their authors are queried.</p>
+<p>To allow only the article’s author on a particular endpoint, pass a list of relationships.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">Article</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-argument">includable</span>: [<span class="hl-value">'author'</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+<span class="hl-type">Article</span><span class="hl-delimeter">::</span><span class="hl-function">filterOnly</span>(<span class="hl-argument">includable</span>: [<span class="hl-value">'author'</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+$article<span class="hl-delimeter">-&gt;</span><span class="hl-function">loadIncludes</span>([<span class="hl-value">'author'</span>]);
+</code></pre>
+<p>The first query keeps the model’s filters and sorts. The second ignores them. Pass <code>includable: []</code>
+to disable requested relationships without affecting those you explicitly load with <code>with()</code>.</p>
 <h3><a href='#filters-and-sorts-for-a-single-query' id='filters-and-sorts-for-a-single-query'>Filters and sorts for a single query</a></h3>
 <p>Use the <code>filterableBy</code> and <code>sortableBy</code> arguments to limit which columns a screen accepts.
 For example, <code>withCount('posts')</code> adds <code>posts_count</code> to this query. You can allow sorting by that
@@ -990,9 +1037,9 @@ service container and calls the method with the Eloquent query, the key and the 
 }
 </code></pre>
 <h2><a href='#attribute-inheritance' id='attribute-inheritance'>Attribute inheritance</a></h2>
-<p>Declare <code>FilterableBy</code> and <code>SortableBy</code> on the model class. Each list inherits independently from the nearest
+<p>Declare <code>FilterableBy</code>, <code>SortableBy</code> and <code>Includable</code> on the model class. Each list inherits independently from the nearest
 ancestor that declares its attribute. A child declaration replaces the entire list.
-<code>#[FilterableBy([])]</code> or <code>#[SortableBy([])]</code> explicitly disables the inherited list.
+<code>#[FilterableBy([])]</code>, <code>#[SortableBy([])]</code> or <code>#[Includable([])]</code> explicitly disables the inherited list.
 Without a declaration anywhere in the hierarchy, that list is empty. Lists are never automatically merged.</p>
 <p>The old <code>$allowedFilters</code> and <code>$allowedSorts</code> properties are no longer read. Migrate child overrides as well, or they inherit the parent’s attribute. See the <a href="/en/docs/15.x/upgrade">15.x upgrade guide</a>.
 URL allowlists do not replace authorization or tenant restrictions in your application.</p>

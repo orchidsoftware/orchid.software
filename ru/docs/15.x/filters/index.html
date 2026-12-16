@@ -469,6 +469,9 @@
                     <a href="#avtomaticeskaia-http-filtraciia-i-sortirovka">Автоматическая HTTP фильтрация и сортировка</a>
                 </li>
                             <li class="item" data-level="h3">
+                    <a href="#zagruzka-sviazei">Загрузка связей</a>
+                </li>
+                            <li class="item" data-level="h3">
                     <a href="#filtry-i-sortirovki-dlia-odnogo-zaprosa">Фильтры и сортировки для одного запроса</a>
                 </li>
                             <li class="item" data-level="h3">
@@ -755,6 +758,49 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</
 <p>Если для колонки разрешён и поиск, добавьте <code>filter()</code>. Вот пример для колонки <code>content</code> модели <code>Post</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'content'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>();
 </code></pre>
+<h3><a href='#zagruzka-sviazei' id='zagruzka-sviazei'>Загрузка связей</a></h3>
+<p>Допустим, у статей есть комментарии. Чтобы читатель мог запросить автора каждого комментария, перечислите доступные связи в атрибуте <code>Includable</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
+
+<span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\Attributes\<span class="hl-type">Includable</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filterable</span>;
+
+#[<span class="hl-function">Includable</span>([<span class="hl-value">'author'</span>, <span class="hl-value">'comments'</span>, <span class="hl-value">'comments.author'</span>])]
+<span class="hl-keyword">class</span> <span class="hl-type">Article</span> <span class="hl-keyword">extends</span> <span class="hl-template">Model</span>
+{
+    <span class="hl-keyword">use</span> <span class="hl-type">Filterable</span>;
+
+    <span class="hl-comment">// ...</span>
+}
+</code></pre>
+<p>Метод <code>filter()</code> загрузит запрошенные связи для статей на текущей странице.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">index</span>()
+{
+    <span class="hl-keyword">return</span> <span class="hl-type">Article</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+}
+</code></pre>
+<pre><code data-lang="txt" class="notranslate">GET /articles?include=comments
+GET /articles?include=author,comments.author
+</code></pre>
+<p>Разделяйте связи запятыми, а вложенные связи указывайте через точку. Во втором примере вместе
+со статьями загрузятся их авторы, комментарии и авторы комментариев. Если разрешить только
+<code>comments</code>, запросить <code>comments.author</code> не получится. Orchid игнорирует пути, которых нет в списке.</p>
+<p>Если Laravel уже нашёл статью по параметру маршрута, вызовите <code>loadIncludes()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">show</span>(<span class="hl-injection"><span class="hl-type">Article</span> $article</span>)
+{
+    <span class="hl-keyword">return</span> $article<span class="hl-delimeter">-&gt;</span><span class="hl-function">loadIncludes</span>();
+}
+</code></pre>
+<p>Для запроса <code>GET /articles/1?include=comments.author</code> Orchid вызовет метод Eloquent <code>loadMissing()</code>.
+Если комментарии уже загружены, понадобится только один запрос за их авторами.</p>
+<p>Чтобы в конкретном методе контроллера разрешить загрузку только автора статьи, передайте список связей.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">Article</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-argument">includable</span>: [<span class="hl-value">'author'</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+<span class="hl-type">Article</span><span class="hl-delimeter">::</span><span class="hl-function">filterOnly</span>(<span class="hl-argument">includable</span>: [<span class="hl-value">'author'</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+$article<span class="hl-delimeter">-&gt;</span><span class="hl-function">loadIncludes</span>([<span class="hl-value">'author'</span>]);
+</code></pre>
+<p>Первый запрос сохранит фильтры и сортировки модели, второй их проигнорирует. Передайте <code>includable: []</code>,
+чтобы отключить параметр <code>include</code>. Связи, которые вы явно указали в <code>with()</code>, по-прежнему загрузятся.</p>
 <h3><a href='#filtry-i-sortirovki-dlia-odnogo-zaprosa' id='filtry-i-sortirovki-dlia-odnogo-zaprosa'>Фильтры и сортировки для одного запроса</a></h3>
 <p>В аргументах <code>filterableBy</code> и <code>sortableBy</code> можно указать доступные на экране колонки.
 Например, <code>withCount('posts')</code> добавляет к запросу колонку <code>posts_count</code>. Разрешите сортировку
@@ -867,9 +913,9 @@ $posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span
 }
 </code></pre>
 <h2><a href='#nasledovanie-atributov' id='nasledovanie-atributov'>Наследование атрибутов</a></h2>
-<p>Объявляйте <code>FilterableBy</code> и <code>SortableBy</code> над классом модели. Каждый список независимо наследуется от ближайшего
+<p>Объявляйте <code>FilterableBy</code>, <code>SortableBy</code> и <code>Includable</code> над классом модели. Каждый список независимо наследуется от ближайшего
 родителя с соответствующим атрибутом. Объявление в дочерней модели заменяет весь список.
-<code>#[FilterableBy([])]</code> или <code>#[SortableBy([])]</code> явно отключает унаследованный список.
+<code>#[FilterableBy([])]</code>, <code>#[SortableBy([])]</code> или <code>#[Includable([])]</code> явно отключает унаследованный список.
 Если объявления нет во всей иерархии, список пуст. Автоматического объединения нет.</p>
 <p>Свойства <code>$allowedFilters</code> и <code>$allowedSorts</code> больше не читаются. Перенесите и переопределения в дочерних моделях, иначе начнут действовать атрибуты родителя. См. <a href="/ru/docs/15.x/upgrade">руководство по переходу на 15.x</a>.
 Списки URL-параметров не заменяют авторизацию и ограничения доступа к данным клиента.</p>
