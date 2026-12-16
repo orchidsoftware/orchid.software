@@ -450,6 +450,9 @@
                             <li class="item" data-level="h2">
                     <a href="#klassiceskii-filtr">Классический фильтр</a>
                 </li>
+                            <li class="item" data-level="h3">
+                    <a href="#maski-parametrov">Маски параметров</a>
+                </li>
                             <li class="item" data-level="h2">
                     <a href="#selection">Selection</a>
                 </li>
@@ -536,10 +539,10 @@
 
 <span class="hl-keyword">class</span> <span class="hl-type">QueryFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
 {
-    <span class="hl-comment">/**
-     * <span class="hl-keyword">@var</span> <span class="hl-keyword">array</span>
-     */</span>
-    <span class="hl-keyword">public</span> $parameters <span class="hl-operator">=</span> [<span class="hl-value">'query'</span>];
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): <span class="hl-keyword">array</span>
+    {
+        <span class="hl-keyword">return</span> [<span class="hl-value">'query'</span>];
+    }
 
     <span class="hl-comment">/**
      * <span class="hl-keyword">@param</span> <span class="hl-type">Builder</span> $builder
@@ -566,8 +569,22 @@
     }
 }
 </code></pre>
-<p>Фильтр сработает при наличии хотя бы одного параметра, указанного в массиве <code>$parameters</code>. Если массив будет пуст, то
-фильтр будет работать при каждом запросе.</p>
+<p>По умолчанию Orchid применяет фильтр при каждом запросе. Например, чтобы показать только пользователей, которые подтвердили адрес электронной почты, достаточно реализовать <code>run()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filter</span>;
+
+<span class="hl-keyword">class</span> <span class="hl-type">VerifiedUsersFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
+{
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">run</span>(<span class="hl-injection"><span class="hl-type">Builder</span> $builder</span>): <span class="hl-type">Builder</span>
+    {
+        <span class="hl-keyword">return</span> $builder<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereNotNull</span>(<span class="hl-value">'email_verified_at'</span>);
+    }
+}
+</code></pre>
+<p>Если фильтр должен зависеть от параметров запроса, переопределите <code>parameters()</code>.
+Фильтр сработает, когда в запросе есть хотя бы один из указанных ключей.
+Например, <code>QueryFilter</code> срабатывает только при наличии <code>query</code>.</p>
+<p>Если <code>display()</code> возвращает пустой массив, фильтр скрыт в интерфейсе. На условия его применения это не влияет.</p>
 <blockquote>
 <p><strong>Примечание.</strong> Вы можете использовать одни и те же фильтры для разных моделей.</p>
 </blockquote>
@@ -578,6 +595,15 @@
 
 <span class="hl-type">Model</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>([<span class="hl-type">QueryFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
+<h3><a href='#maski-parametrov' id='maski-parametrov'>Маски параметров</a></h3>
+<p>Допустим, в форме можно указать несколько адресов. Чтобы фильтр сработал при наличии поля <code>city</code>
+хотя бы в одном адресе, укажите <code>*</code> вместо индекса массива.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): <span class="hl-keyword">array</span>
+{
+    <span class="hl-keyword">return</span> [<span class="hl-value">'addresses.*.city'</span>];
+}
+</code></pre>
+<p>Если в запросе есть <code>addresses[0][city]</code>, <code>addresses[1][city]</code> или оба поля, Orchid вызовет <code>run()</code> один раз.</p>
 <h2><a href='#selection' id='selection'>Selection</a></h2>
 <p>Когда вам нужно отобразить фильтры и применить их к модели, их удобнее сгруппировать, создав отдельный слой «Selection».
 Для создания нового слоя выполните команду:</p>

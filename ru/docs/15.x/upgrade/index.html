@@ -466,6 +466,9 @@
                     <a href="#url-filtry-i-sortirovka">URL-фильтры и сортировка</a>
                 </li>
                             <li class="item" data-level="h2">
+                    <a href="#parametry-sobstvennyx-filtrov">Параметры собственных фильтров</a>
+                </li>
+                            <li class="item" data-level="h2">
                     <a href="#lokalnye-scopes">Локальные scopes</a>
                 </li>
                             <li class="item" data-level="h2">
@@ -638,6 +641,19 @@ Pivot вложений больше не требует собственного
 </table>
 <p>Для автозагрузки по PSR-4 соблюдайте регистр в имени <code>ILike</code>. Менять URL не нужно.
 <code>WhereDateBetween</code> по-прежнему принимает <code>start</code> и <code>end</code>, а <code>WhereMinMax</code> — <code>min</code> и <code>max</code>.</p>
+<h2><a href='#parametry-sobstvennyx-filtrov' id='parametry-sobstvennyx-filtrov'>Параметры собственных фильтров</a></h2>
+<p>Orchid больше не читает свойство <code>$parameters</code>. Если в фильтре указано только <code>public $parameters = ['email'];</code>,
+он теперь сработает даже без <code>email</code> в запросе. Чтобы сохранить прежнее поведение, удалите свойство
+и перенесите ключи в метод <code>parameters()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): <span class="hl-keyword">array</span>
+{
+    <span class="hl-keyword">return</span> [<span class="hl-value">'email'</span>];
+}
+</code></pre>
+<p>По умолчанию <code>Filter::parameters()</code> возвращает <code>[]</code>. Если фильтр должен срабатывать при каждом запросе, метод можно опустить. В <code>ColumnFilter</code> он уже реализован для указанной колонки.</p>
+<p>В существующих методах замените тип результата <code>?array</code> на <code>array</code>, а <code>return null;</code> на <code>return [];</code>.
+Проверьте фильтры, созданные командой <code>orchid:filter</code>, и файл <code>stubs/orchid/platform/filters.stub</code>,
+если вы публиковали шаблоны.</p>
 <h2><a href='#lokalnye-scopes' id='lokalnye-scopes'>Локальные scopes</a></h2>
 <p>Scopes Orchid используют атрибут Laravel <code>Scope</code>. Вызовы <code>Post::filters()</code> и <code>User::countByDays()</code> сохраняются.
 Переведите собственные переопределения <code>scope...</code> и прямые вызовы родителей на новые имена методов:</p>

@@ -564,7 +564,7 @@ name. This command will generate a new filter class in the <code>app/Orchid/Filt
     <span class="hl-comment">/**
      * The array of matched parameters.
      */</span>
-    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): ?<span class="hl-keyword">array</span>
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): <span class="hl-keyword">array</span>
     {
         <span class="hl-keyword">return</span> [<span class="hl-value">'email'</span>];
     }
@@ -616,31 +616,30 @@ applying filters to your models:</p>
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <h3><a href='#running-the-filter-always' id='running-the-filter-always'>Running the Filter Always</a></h3>
-<p>By default, filters are applied only when the corresponding parameters are specified. However, if you want a filter to
-run on every request, you can return an empty array from the <code>parameters()</code> method (or set the public <code>$parameters</code>
-property to an empty array). This way, the filter will be applied to all queries. For instance:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): ?<span class="hl-keyword">array</span>
+<p>By default, Orchid applies a filter on every request. To list users who have verified their email address, you only need to implement <code>run()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filter</span>;
+
+<span class="hl-keyword">class</span> <span class="hl-type">VerifiedUsersFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
 {
-    <span class="hl-keyword">return</span> [];
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">run</span>(<span class="hl-injection"><span class="hl-type">Builder</span> $builder</span>): <span class="hl-type">Builder</span>
+    {
+        <span class="hl-keyword">return</span> $builder<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereNotNull</span>(<span class="hl-value">'email_verified_at'</span>);
+    }
 }
 </code></pre>
-<p>Additionally, if the array returned by the <code>display</code> method is empty, the filter will not appear in the interface but
-will still remain functional in queries. This allows for flexible configurations where certain filters operate silently
-in the background.</p>
+<p>To run a filter only when the request contains at least one of the keys you specify, override <code>parameters()</code>.
+For example, <code>EmailFilter</code> runs only when the request includes <code>email</code>.</p>
+<p>An empty <code>display()</code> array hides the filter from the interface without changing when it runs.</p>
 <h3><a href='#parameter-patterns' id='parameter-patterns'>Parameter Patterns</a></h3>
-<p>Filter provides the capability to define parameter patterns using a convenient syntax. This allows you to create custom
-patterns and perform advanced filtering based on specific patterns. For example:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
- * The array of matched parameters.
- *
- * <span class="hl-keyword">@var</span> <span class="hl-keyword">null</span>|<span class="hl-keyword">array</span>
- */</span>
-<span class="hl-keyword">public</span> $parameters <span class="hl-operator">=</span> [
-    <span class="hl-value">'pattern.*'</span>,
-];
+<p>If your form accepts multiple addresses, you may use <code>*</code> in place of the array index to match
+the <code>city</code> field in any address.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): <span class="hl-keyword">array</span>
+{
+    <span class="hl-keyword">return</span> [<span class="hl-value">'addresses.*.city'</span>];
+}
 </code></pre>
-<p>In the above example, the filter will match any parameter that follows the pattern <code>pattern.*</code>. This allows you to
-handle a wide range of dynamic parameters in your filters.</p>
+<p>Orchid calls <code>run()</code> once if the request includes <code>addresses[0][city]</code>, <code>addresses[1][city]</code>, or both.</p>
 <h3><a href='#customizing-filter-display-values' id='customizing-filter-display-values'>Customizing Filter Display Values</a></h3>
 <p>By default, the filter value is displayed in the format <code>name:value</code>, which works well for a wide range of filters.
 However, when dealing with IDs or system names, you might prefer to display a more user-friendly value.</p>
