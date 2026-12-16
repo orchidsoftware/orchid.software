@@ -466,6 +466,12 @@
                     <a href="#url-filtry-i-sortirovka">URL-фильтры и сортировка</a>
                 </li>
                             <li class="item" data-level="h2">
+                    <a href="#filtry-na-ekrane">Фильтры на экране</a>
+                </li>
+                            <li class="item" data-level="h2">
+                    <a href="#filtry-kolonok-na-ekrane">Фильтры колонок на экране</a>
+                </li>
+                            <li class="item" data-level="h2">
                     <a href="#parametry-sobstvennyx-filtrov">Параметры собственных фильтров</a>
                 </li>
                             <li class="item" data-level="h2">
@@ -501,7 +507,7 @@
 <p>15.x находится в разработке. До проверки изменений используйте выпущенную версию в рабочем приложении.
 Сделайте резервную копию базы и выполните обновление в отдельном окружении.</p>
 <h2><a href='#trebovaniia-i-zavisimosti' id='trebovaniia-i-zavisimosti'>Требования и зависимости</a></h2>
-<p>Нужны PHP 8.3 или новее и Laravel <code>^12.4 || ^13.0</code>. Laravel 10 и 11 больше не поддерживаются.
+<p>Нужны PHP 8.3 или новее и Laravel <code>^12.4 || ^13.47</code>. Laravel 10 и 11 больше не поддерживаются.
 После выпуска 15.0 укажите <code>orchid/platform:^15.0</code> и обновите связанные зависимости вместе.
 Для проверки разрабатываемой версии используйте текущие исходники, а не ещё не выпущенный стабильный тег.</p>
 <h2><a href='#sxema-bazy-i-identifikatory' id='sxema-bazy-i-identifikatory'>Схема базы и идентификаторы</a></h2>
@@ -641,6 +647,65 @@ Pivot вложений больше не требует собственного
 </table>
 <p>Для автозагрузки по PSR-4 соблюдайте регистр в имени <code>ILike</code>. Менять URL не нужно.
 <code>WhereDateBetween</code> по-прежнему принимает <code>start</code> и <code>end</code>, а <code>WhereMinMax</code> — <code>min</code> и <code>max</code>.</p>
+<h2><a href='#filtry-na-ekrane' id='filtry-na-ekrane'>Фильтры на экране</a></h2>
+<p>Если ваш фильтр наследует <code>Filter</code>, замените импорт. Сам класс можно оставить в <code>app/Orchid/Filters</code>.</p>
+<pre><code data-lang="diff" class="notranslate"><span class="hl-deletion">-  use Orchid\Filters\Filter;</span>
+<span class="hl-addition">+  use Orchid\Screen\Filter;</span>
+</code></pre>
+<p>Если вы опубликовали шаблон <code>stubs/orchid/platform/filters.stub</code>, замените импорт и в нём.
+Фильтры, которые только меняют запрос, можно наследовать от <code>Orchid\Filters\QueryFilter</code>.</p>
+<p>Если метод принимает оба вида фильтров, укажите для параметра тип <code>QueryFilter</code>.
+В существующих <a href="/ru/docs/15.x/filters#selection">группах фильтров</a> можно удалить аннотацию <code>@return Filter[]</code>
+и неиспользуемый импорт <code>Filter</code>, чтобы унаследовать тип из <code>Selection</code>.</p>
+<p>Если вы публиковали <code>selection.stub</code>, импортируйте в нём <code>Orchid\Filters\QueryFilter</code> и замените
+<code>@return Filter[]</code> на <code>@return iterable&lt;QueryFilter|class-string&lt;QueryFilter&gt;&gt;</code>.
+Такой тип допускает и экземпляры фильтров, и имена классов.</p>
+<h2><a href='#filtry-kolonok-na-ekrane' id='filtry-kolonok-na-ekrane'>Фильтры колонок на экране</a></h2>
+<p>Теперь <code>ColumnFilter</code> наследует <code>QueryFilter</code>. Группа по-прежнему применяет фильтры колонок к запросу, но выводит поля только у наследников <code>Orchid\Screen\Filter</code>.</p>
+<p>Если вы используете <code>Where</code> или <code>Like</code> только в <code>FilterableBy</code>, оставьте эти записи.
+Чтобы показать поле в заголовке таблицы, настройте его через <code>TD::filter()</code>.</p>
+<p>Проверьте собственные фильтры колонок с методом <code>display()</code>. Их поля исчезнут из <code>Selection</code>,
+пока вы не смените родительский класс на <code>Filter</code>. Например, если <code>StatusFilter</code> наследовал <code>Where</code>,
+удалите конструктор, который передавал <code>status</code> в <code>Where</code>, и опишите условие в <code>run()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Filters;
+
+<span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Select</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Filter</span>;
+
+<span class="hl-keyword">class</span> <span class="hl-type">StatusFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
+{
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): <span class="hl-keyword">array</span>
+    {
+        <span class="hl-keyword">return</span> [<span class="hl-value">'filter.status'</span>];
+    }
+
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">isApply</span>(): <span class="hl-keyword">bool</span>
+    {
+        <span class="hl-keyword">return</span> <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'filter.status'</span>) <span class="hl-operator">!==</span> <span class="hl-keyword"><span class="hl-constant">null</span></span>;
+    }
+
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">run</span>(<span class="hl-injection"><span class="hl-type">Builder</span> $builder</span>): <span class="hl-type">Builder</span>
+    {
+        <span class="hl-keyword">return</span> $builder<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'status'</span>, <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'filter.status'</span>));
+    }
+
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">display</span>(): <span class="hl-type">iterable</span>
+    {
+        <span class="hl-keyword">return</span> [
+            <span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'filter.status'</span>)
+                <span class="hl-delimeter">-&gt;</span><span class="hl-keyword"><span class="hl-function">empty</span></span>(<span class="hl-value">'Все статусы'</span>)
+                <span class="hl-delimeter">-&gt;</span><span class="hl-function">options</span>([
+                    <span class="hl-value">'active'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'Активен'</span>,
+                    <span class="hl-value">'blocked'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'Заблокирован'</span>,
+                ]),
+        ];
+    }
+}
+</code></pre>
+<p>Ссылка <code>?filter[status]=active</code> продолжит работать. Если параметр отсутствует или равен <code>null</code>,
+фильтр пропустит условие. При добавлении фильтра в <code>Selection</code> удалите соответствующую запись
+<code>status</code> из <code>FilterableBy</code>, иначе условие попадёт в запрос дважды.</p>
 <h2><a href='#parametry-sobstvennyx-filtrov' id='parametry-sobstvennyx-filtrov'>Параметры собственных фильтров</a></h2>
 <p>Orchid больше не читает свойство <code>$parameters</code>. Если в фильтре указано только <code>public $parameters = ['email'];</code>,
 он теперь сработает даже без <code>email</code> в запросе. Чтобы сохранить прежнее поведение, удалите свойство

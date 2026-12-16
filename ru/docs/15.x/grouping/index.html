@@ -534,31 +534,10 @@
 }
 </code></pre>
 <h2><a href='#nabor-filtrov' id='nabor-filtrov'>Набор фильтров</a></h2>
-<p>Для группировки фильтров, их сброса и применения, существует отдельный слой <code>Selection</code>, в котором они указываются.</p>
-<p>Для создания исполните команду:</p>
-<pre><code data-lang="php" class="notranslate">php artisan orchid:selection MySelection
-</code></pre>
-<p>Пример класса:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Layouts;
-
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filter</span>;
-<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">CreatedFilter</span>;
-<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">SearchFilter</span>;
-<span class="hl-keyword">use</span> Orchid\Screen\Layouts\<span class="hl-type">Selection</span>;
-
-<span class="hl-keyword">class</span> <span class="hl-type">MySelection</span> <span class="hl-keyword">extends</span> <span class="hl-template">Selection</span>
-{
-    <span class="hl-comment">/**
-     * <span class="hl-keyword">@return</span> <span class="hl-type">Filter</span>[]
-     */</span>
-    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
-    {
-        <span class="hl-keyword">return</span> [
-          <span class="hl-type">SearchFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-          <span class="hl-type">CreatedFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>
-        ];
-    }
-}
+<p><a href="/ru/docs/15.x/filters#selection">Группа фильтров</a> позволяет применить фильтры к запросу и вывести их поля
+на экране. Например, можно включить в рассылку только пользователей с подтверждённым адресом
+и показать одно поле для поиска по электронной почте.</p>
+<pre><code data-lang="shell" class="notranslate">php artisan orchid:selection MailingSelection
 </code></pre>
 <h2><a href='#taby' id='taby'>Табы</a></h2>
 <p>Табы группируют контент и помогают в навигации. Полезны, когда Вы хотите переключаться между скрытием и отображением

@@ -517,7 +517,7 @@
 CRUD, тогда это может показаться излишним. Поэтому мы создали новый пакет, предназначенный для разработчиков, которые
 хотят быстро создать пользовательский интерфейс для моделей Eloquent с такими функциями, как создание, чтение, обновление и удаление.</p>
 <p>Весь процесс можно описать одним файлом. А когда вам нужно больше возможностей, вы можете легко переключиться на
-использование платформы. Все поля, фильтры и признаки совместимы.</p>
+использование платформы. Выберите версию CRUD, совместимую с вашей версией платформы.</p>
 <p>15.x меняет публичный API расширений. Перед установкой проверьте ограничения Composer пакета
 и совместимость выбранной версии CRUD с платформой 15.x.</p>
 <h2><a href='#ustanovka' id='ustanovka'>Установка</a></h2>
@@ -667,43 +667,34 @@ Eloquent соответствует ресурс:</p>
 </code></pre>
 <p>Вы можете узнать больше на <a href="https://laravel.com/docs/validation#available-validation-rules">странице validation</a>.</p>
 <h2><a href='#opredelenie-filtrov' id='opredelenie-filtrov'>Определение фильтров</a></h2>
-<p>Каждый ресурс содержит метод <code>filters</code>. Ожидается, что будет возвращен список имен классов, которые должны быть
-отображены и, при необходимости, заменены для просматриваемой модели.</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
- * Get the filters available for the resource.
- *
- * <span class="hl-keyword">@return</span> <span class="hl-keyword">array</span>
- */</span>
+<p>Перечислите доступные фильтры ресурса в методе <code>filters()</code>. Например, создадим
+<a href="/ru/docs/15.x/filters#klassiceskii-filtr">фильтр для экрана</a>, чтобы искать пользователей по электронной почте.</p>
+<pre><code data-lang="shell" class="notranslate">php artisan orchid:filter EmailFilter
+</code></pre>
+<p>Опишите поле и условие поиска в <code>app/Orchid/Filters/EmailFilter.php</code> и добавьте фильтр в ресурс.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">EmailFilter</span>;
+
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
 {
-    <span class="hl-keyword">return</span> [];
-}
-</code></pre>
-<p>Для создания нового фильтра используйте команду:</p>
-<pre><code data-lang="shell" class="notranslate">php artisan orchid:filter QueryFilter
-</code></pre>
-<p>В результате чего будет создан фильтр класса в папке <code>app/Http/Filters</code>. Чтобы использовать фильтры на собственном
-ресурсе, вам необходимо:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
-{
     <span class="hl-keyword">return</span> [
-        <span class="hl-type">QueryFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>
+        <span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
     ];
 }
 </code></pre>
-<p>Мы предлагаем несколько готовых фильтров:</p>
+<p>В Orchid CRUD есть и готовые фильтры.</p>
 <ul>
 <li><code>Orchid\Crud\Filters\DefaultSorted</code> – Настройка сортировки столбцов по умолчанию</li>
 <li><code>Orchid\Crud\Filters\WithTrashed</code> – Для отображения удаленных записей</li>
 </ul>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Crud\Filters\<span class="hl-type">DefaultSorted</span>;
+
+<span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [
         <span class="hl-constant">new</span> <span class="hl-type">DefaultSorted</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'desc'</span>),
     ];
 }
 </code></pre>
-<p>Подробнее можно узнать на <a href="/ru/docs/15.x/filters#klassiceskii-filtr">странице фильтрации</a> Orchid.</p>
 <h2><a href='#navigaciia' id='navigaciia'>Навигация</a></h2>
 <p>Если вы не хотите, чтобы ресурс отображался в навигации, вы можете переопределить метод <code>displayInNavigation</code> своего
 класса ресурсов:</p>

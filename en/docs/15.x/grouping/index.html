@@ -463,6 +463,9 @@
                     <a href="#tabmenu">TabMenu</a>
                 </li>
                             <li class="item" data-level="h2">
+                    <a href="#selection">Selection</a>
+                </li>
+                            <li class="item" data-level="h2">
                     <a href="#tabs">Tabs</a>
                 </li>
                             <li class="item" data-level="h2">
@@ -633,6 +636,12 @@ navigation items in this class by implementing the <code>navigations</code> meth
         <span class="hl-type">ExampleNavigation</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>
     ];
 }
+</code></pre>
+<h2><a href='#selection' id='selection'>Selection</a></h2>
+<p>Use a <a href="/en/docs/15.x/filters#selection">selection</a> to apply a group of filters to a query and display
+their fields on a screen. For example, you can limit a mailing list to verified users and show
+a single field to search by email.</p>
+<pre><code data-lang="shell" class="notranslate">php artisan orchid:selection MailingSelection
 </code></pre>
 <h2><a href='#tabs' id='tabs'>Tabs</a></h2>
 <p>Tabs group content and help with navigation. Useful when you want to switch between hiding and displaying a some of

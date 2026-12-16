@@ -660,42 +660,34 @@ described in the <code>rules</code> method:</p>
 </code></pre>
 <p>You can learn more on the Laravel <a href="https://laravel.com/docs/validation#available-validation-rules">validation page</a>.</p>
 <h2><a href='#defining-filters' id='defining-filters'>Defining Filters</a></h2>
-<p>Each resource contains a <code>filters</code> method. Which expects you to return a list of class names that should be rendered
-and, if necessary, swapped out for the viewed model.</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
- * Get the filters available for the resource.
- *
- * <span class="hl-keyword">@return</span> <span class="hl-keyword">array</span>
- */</span>
+<p>Use the <code>filters()</code> method to list the filters available on a resource. For example, create a
+<a href="/en/docs/15.x/filters#writing-a-filter">screen filter</a> to search by email.</p>
+<pre><code data-lang="shell" class="notranslate">php artisan orchid:filter EmailFilter
+</code></pre>
+<p>Define the field and query in <code>app/Orchid/Filters/EmailFilter.php</code>, then add the filter to your resource.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">EmailFilter</span>;
+
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
 {
-    <span class="hl-keyword">return</span> [];
-}
-</code></pre>
-<p>To create a new filter, there is a command:</p>
-<pre><code data-lang="shell" class="notranslate">php artisan orchid:filter QueryFilter
-</code></pre>
-<p>This will create a class filter in the <code>app/Http/Filters</code> folder. To use filters in your own resource, you need:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
-{
     <span class="hl-keyword">return</span> [
-        <span class="hl-type">QueryFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>
+        <span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
     ];
 }
 </code></pre>
-<p>We already offer some prepared filters:</p>
+<p>Orchid CRUD also provides two built-in filters.</p>
 <ul>
 <li><code>Orchid\Crud\Filters\DefaultSorted</code> – Setting default column sorting</li>
 <li><code>Orchid\Crud\Filters\WithTrashed</code> – To display deleted records</li>
 </ul>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Crud\Filters\<span class="hl-type">DefaultSorted</span>;
+
+<span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [
         <span class="hl-constant">new</span> <span class="hl-type">DefaultSorted</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'desc'</span>),
     ];
 }
 </code></pre>
-<p>You can learn more on the Orchid <a href="/en/docs/15.x/filters#eloquent-filter">filtration page</a>.</p>
 <h2><a href='#navigation' id='navigation'>Navigation</a></h2>
 <p>If you do not want a resource to appear in the navigation, you may override the <code>displayInNavigation</code> method of your
 resource class:</p>

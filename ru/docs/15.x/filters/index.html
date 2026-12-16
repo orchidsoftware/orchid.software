@@ -451,10 +451,19 @@
                     <a href="#klassiceskii-filtr">Классический фильтр</a>
                 </li>
                             <li class="item" data-level="h3">
+                    <a href="#filtry-bez-polei">Фильтры без полей</a>
+                </li>
+                            <li class="item" data-level="h3">
                     <a href="#maski-parametrov">Маски параметров</a>
+                </li>
+                            <li class="item" data-level="h3">
+                    <a href="#podpis-aktivnogo-filtra">Подпись активного фильтра</a>
                 </li>
                             <li class="item" data-level="h2">
                     <a href="#selection">Selection</a>
+                </li>
+                            <li class="item" data-level="h3">
+                    <a href="#filtry-kolonok">Фильтры колонок</a>
                 </li>
                             <li class="item" data-level="h2">
                     <a href="#avtomaticeskaia-http-filtraciia-i-sortirovka">Автоматическая HTTP фильтрация и сортировка</a>
@@ -526,54 +535,53 @@
 <p>В разделе <a href="/ru/docs/15.x/filters#avtomaticeskaia-http-filtraciia-i-sortirovka">«Автоматическая HTTP фильтрация и сортировка»</a>
 показано, как разрешить эти параметры в модели.</p>
 <h2><a href='#klassiceskii-filtr' id='klassiceskii-filtr'>Классический фильтр</a></h2>
-<p>Для сложных условий вы можете создать собственный фильтр Eloquent. Например, найдём записи, у которых значение колонки <code>demo</code> совпадает с параметром <code>query</code>. Для создания фильтра выполните команду.</p>
-<pre><code data-lang="shell" class="notranslate">php artisan orchid:filter QueryFilter
+<p>Чтобы добавить поле на экран, наследуйте фильтр от <code>Orchid\Screen\Filter</code>.
+Если нужно только изменить запрос, используйте <code>Orchid\Filters\QueryFilter</code>.</p>
+<p>Создадим фильтр для поиска пользователей по адресу электронной почты.</p>
+<pre><code data-lang="shell" class="notranslate">php artisan orchid:filter EmailFilter
 </code></pre>
-<p>Это создаст класс фильтра в папке <code>app/Orchid/Filters</code>. Пример фильтра:</p>
+<p>В файле <code>app/Orchid/Filters/EmailFilter.php</code> опишите поле в <code>display()</code>, а условие поиска в <code>run()</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Filters;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filter</span>;
-<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Field</span>;
 <span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Input</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Filter</span>;
 
-<span class="hl-keyword">class</span> <span class="hl-type">QueryFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
+<span class="hl-keyword">class</span> <span class="hl-type">EmailFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
 {
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): <span class="hl-keyword">array</span>
     {
-        <span class="hl-keyword">return</span> [<span class="hl-value">'query'</span>];
+        <span class="hl-keyword">return</span> [<span class="hl-value">'email'</span>];
     }
 
-    <span class="hl-comment">/**
-     * <span class="hl-keyword">@param</span> <span class="hl-type">Builder</span> $builder
-     *
-     * <span class="hl-keyword">@return</span> <span class="hl-type">Builder</span>
-     */</span>
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">run</span>(<span class="hl-injection"><span class="hl-type">Builder</span> $builder</span>): <span class="hl-type">Builder</span>
     {
-        <span class="hl-keyword">return</span> $builder<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'demo'</span>, <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'query'</span>));
+        <span class="hl-keyword">return</span> $builder<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'email'</span>, <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'email'</span>));
     }
 
-    <span class="hl-comment">/**
-     * <span class="hl-keyword">@return</span> <span class="hl-type">Field</span>[]
-     */</span>
-    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">display</span>(): <span class="hl-keyword">array</span>
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">display</span>(): <span class="hl-type">iterable</span>
     {
         <span class="hl-keyword">return</span> [
-            <span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'query'</span>)
-                <span class="hl-delimeter">-&gt;</span><span class="hl-function">type</span>(<span class="hl-value">'text'</span>)
-                <span class="hl-delimeter">-&gt;</span><span class="hl-function">value</span>(<span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'query'</span>))
-                <span class="hl-delimeter">-&gt;</span><span class="hl-function">placeholder</span>(<span class="hl-value">'Search...'</span>)
-                <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'Search'</span>),
+            <span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'email'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'Email'</span>),
         ];
     }
 }
 </code></pre>
-<p>По умолчанию Orchid применяет фильтр при каждом запросе. Например, чтобы показать только пользователей, которые подтвердили адрес электронной почты, достаточно реализовать <code>run()</code>.</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
-<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">Filter</span>;
+<p>Добавьте трейт <code>Orchid\Filters\Filterable</code> в модель и передайте фильтр в <code>filters()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Models\<span class="hl-type">User</span>;
+<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">EmailFilter</span>;
 
-<span class="hl-keyword">class</span> <span class="hl-type">VerifiedUsersFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
+<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>([<span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
+</code></pre>
+<h3><a href='#filtry-bez-polei' id='filtry-bez-polei'>Фильтры без полей</a></h3>
+<p>С помощью <code>QueryFilter</code> включим в рассылку только тех пользователей, которые подтвердили
+адрес электронной почты. Этому фильтру не нужны данные из формы.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Filters;
+
+<span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
+<span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">QueryFilter</span>;
+
+<span class="hl-keyword">class</span> <span class="hl-type">VerifiedUsersFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">QueryFilter</span>
 {
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">run</span>(<span class="hl-injection"><span class="hl-type">Builder</span> $builder</span>): <span class="hl-type">Builder</span>
     {
@@ -581,20 +589,9 @@
     }
 }
 </code></pre>
-<p>Если фильтр должен зависеть от параметров запроса, переопределите <code>parameters()</code>.
-Фильтр сработает, когда в запросе есть хотя бы один из указанных ключей.
-Например, <code>QueryFilter</code> срабатывает только при наличии <code>query</code>.</p>
-<p>Если <code>display()</code> возвращает пустой массив, фильтр скрыт в интерфейсе. На условия его применения это не влияет.</p>
-<blockquote>
-<p><strong>Примечание.</strong> Вы можете использовать одни и те же фильтры для разных моделей.</p>
-</blockquote>
-<p>Для использования фильтров требуется подключить трейт <code>Orchid\Filters\Filterable</code> в вашу модель и передавать в функцию
-<code>filters</code> массив классов:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\<span class="hl-type">Model</span>;
-<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">QueryFilter</span>;
-
-<span class="hl-type">Model</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>([<span class="hl-type">QueryFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
-</code></pre>
+<p>По умолчанию Orchid применяет фильтр при каждом запросе. Переопределите <code>parameters()</code>, чтобы фильтр
+срабатывал при наличии хотя бы одного из указанных ключей. Например, для <code>EmailFilter</code> нужен параметр <code>email</code>.</p>
+<p>Один и тот же фильтр можно использовать для разных моделей.</p>
 <h3><a href='#maski-parametrov' id='maski-parametrov'>Маски параметров</a></h3>
 <p>Допустим, в форме можно указать несколько адресов. Чтобы фильтр сработал при наличии поля <code>city</code>
 хотя бы в одном адресе, укажите <code>*</code> вместо индекса массива.</p>
@@ -604,46 +601,60 @@
 }
 </code></pre>
 <p>Если в запросе есть <code>addresses[0][city]</code>, <code>addresses[1][city]</code> или оба поля, Orchid вызовет <code>run()</code> один раз.</p>
-<h2><a href='#selection' id='selection'>Selection</a></h2>
-<p>Когда вам нужно отобразить фильтры и применить их к модели, их удобнее сгруппировать, создав отдельный слой «Selection».
-Для создания нового слоя выполните команду:</p>
-<pre><code data-lang="shell" class="notranslate">php artisan orchid:selection MySelection
+<h3><a href='#podpis-aktivnogo-filtra' id='podpis-aktivnogo-filtra'>Подпись активного фильтра</a></h3>
+<p>По умолчанию <code>Selection</code> берёт подпись активного фильтра из <code>Filter::value()</code>.
+Например, чтобы показать <code>Email: jane@example.com</code>, переопределите <code>value()</code> в <code>EmailFilter</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">value</span>(): <span class="hl-keyword">string</span>
+{
+    <span class="hl-keyword">return</span> <span class="hl-value">'Email: '</span><span class="hl-delimeter">.</span><span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'email'</span>);
+}
 </code></pre>
-<p>В этом классе есть один-единственный метод, в котором необходимо перечислить все фильтры, которые должны отображаться и
-применяться, например:</p>
+<h2><a href='#selection' id='selection'>Selection</a></h2>
+<p><code>Selection</code> объединяет фильтры для запроса и экрана. Например, в списке получателей рассылки
+оставим только пользователей с подтверждённым адресом и добавим поиск по электронной почте.</p>
+<pre><code data-lang="shell" class="notranslate">php artisan orchid:selection MailingSelection
+</code></pre>
+<p>В сгенерированном методе <code>filters()</code> аннотация <code>@return iterable&lt;QueryFilter|class-string&lt;QueryFilter&gt;&gt;</code>
+разрешает возвращать экземпляры фильтров и имена классов. Включим в группу оба фильтра, поскольку <code>Orchid\Screen\Filter</code> наследует <code>QueryFilter</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Layouts;
 
-<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">CreatedFilter</span>;
-<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">SearchFilter</span>;
+<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">EmailFilter</span>;
+<span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">VerifiedUsersFilter</span>;
 <span class="hl-keyword">use</span> Orchid\Screen\Layouts\<span class="hl-type">Selection</span>;
 
-<span class="hl-keyword">class</span> <span class="hl-type">MySelection</span> <span class="hl-keyword">extends</span> <span class="hl-template">Selection</span>
+<span class="hl-keyword">class</span> <span class="hl-type">MailingSelection</span> <span class="hl-keyword">extends</span> <span class="hl-template">Selection</span>
 {
-    <span class="hl-comment">/**
-     * <span class="hl-keyword">@return</span> <span class="hl-type">class</span>-<span class="hl-keyword">string</span>&lt;\Orchid\<span class="hl-type">Filter</span>s\<span class="hl-type">Filter</span>&gt;[]
-     */</span>
-    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-type">iterable</span>
     {
         <span class="hl-keyword">return</span> [
-            <span class="hl-type">SearchFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
-            <span class="hl-type">CreatedFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+            <span class="hl-type">VerifiedUsersFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+            <span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
         ];
     }
 }
 </code></pre>
-<p>После этого мы можем применить его к модели:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">Model</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-type">MySelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
+<p>Передайте группу в <code>filters()</code>, чтобы применить оба фильтра к запросу.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Models\<span class="hl-type">User</span>;
+<span class="hl-keyword">use</span> App\Orchid\Layouts\<span class="hl-type">MailingSelection</span>;
+
+<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
-<p>Поскольку это слой, его также можно использовать для отображения полей на экране:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Layouts\<span class="hl-type">MySelection</span>;
+<p>Чтобы показать поле поиска, добавьте ту же группу на <a href="/ru/docs/15.x/screens">экран</a>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Layouts\<span class="hl-type">MailingSelection</span>;
 
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">layout</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [
-        <span class="hl-type">MySelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
+        <span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
     ];
 }
 </code></pre>
+<p>Оба фильтра влияют на запрос. На экране появится только поле <code>EmailFilter</code>.
+Чтобы скрыть фильтр, сохранив его действие, верните пустой массив из <code>display()</code>.</p>
+<h3><a href='#filtry-kolonok' id='filtry-kolonok'>Фильтры колонок</a></h3>
+<p>Фильтры колонок наследуют <code>QueryFilter</code>. В <code>Selection</code> передайте экземпляр фильтра с именем
+колонки, например <code>new Where('status')</code>. Если вы уже указали тот же фильтр в атрибуте
+<code>FilterableBy</code> модели, не добавляйте его в группу, иначе условие попадёт в запрос дважды.</p>
 <h2><a href='#avtomaticeskaia-http-filtraciia-i-sortirovka' id='avtomaticeskaia-http-filtraciia-i-sortirovka'>Автоматическая HTTP фильтрация и сортировка</a></h2>
 <p>Чтобы модель реагировала на параметры HTTP-запроса, добавьте трейт <code>Filterable</code> и укажите доступные колонки.
 В атрибуте <code>FilterableBy</code> для каждой колонки задайте класс фильтра, а в <code>SortableBy</code> перечислите колонки, по которым можно сортировать записи.</p>

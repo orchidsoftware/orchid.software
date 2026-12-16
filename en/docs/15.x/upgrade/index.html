@@ -460,6 +460,12 @@
                     <a href="#url-filters-and-sort-columns">URL filters and sort columns</a>
                 </li>
                             <li class="item" data-level="h2">
+                    <a href="#screen-filters">Screen filters</a>
+                </li>
+                            <li class="item" data-level="h2">
+                    <a href="#column-filters-on-screens">Column filters on screens</a>
+                </li>
+                            <li class="item" data-level="h2">
                     <a href="#custom-filter-parameters">Custom filter parameters</a>
                 </li>
                             <li class="item" data-level="h2">
@@ -495,7 +501,7 @@
 <p>15.x is in development. Keep production applications on a released version until you have verified the changes below.
 Back up your database and test the upgrade in a separate environment.</p>
 <h2><a href='#requirements-and-dependencies' id='requirements-and-dependencies'>Requirements and dependencies</a></h2>
-<p>Use PHP 8.3 or later and Laravel <code>^12.4 || ^13.0</code>. Laravel 10 and 11 are no longer supported.
+<p>Use PHP 8.3 or later and Laravel <code>^12.4 || ^13.47</code>. Laravel 10 and 11 are no longer supported.
 When 15.0 is released, require <code>orchid/platform:^15.0</code> and update related dependencies together.
 For a development installation, use the current development source rather than an unavailable stable tag.</p>
 <h2><a href='#database-schema-and-identifiers' id='database-schema-and-identifiers'>Database schema and identifiers</a></h2>
@@ -636,6 +642,64 @@ See <a href="/en/docs/15.x/filters">URL filters</a> for supported filter classes
 </table>
 <p>Use the exact casing <code>ILike</code> for PSR-4 autoloading. Existing URLs still work.
 <code>WhereDateBetween</code> accepts <code>start</code> and <code>end</code>, and <code>WhereMinMax</code> accepts <code>min</code> and <code>max</code>.</p>
+<h2><a href='#screen-filters' id='screen-filters'>Screen filters</a></h2>
+<p>If your filter extends <code>Filter</code>, update its import. Your class can stay in <code>app/Orchid/Filters</code>.</p>
+<pre><code data-lang="diff" class="notranslate"><span class="hl-deletion">-  use Orchid\Filters\Filter;</span>
+<span class="hl-addition">+  use Orchid\Screen\Filter;</span>
+</code></pre>
+<p>Update the same import in any published <code>stubs/orchid/platform/filters.stub</code>.
+For filters that only change the query, you may extend <code>Orchid\Filters\QueryFilter</code> directly.</p>
+<p>Use <code>QueryFilter</code> for parameters that accept both kinds of filter.
+In existing <a href="/en/docs/15.x/filters#selection">selections</a>, you can remove <code>@return Filter[]</code> and the unused
+<code>Filter</code> import to inherit the return type from <code>Selection</code>.</p>
+<p>If you published <code>selection.stub</code>, import <code>Orchid\Filters\QueryFilter</code> and replace <code>@return Filter[]</code>
+with <code>@return iterable&lt;QueryFilter|class-string&lt;QueryFilter&gt;&gt;</code>. This allows both instances and class names.</p>
+<h2><a href='#column-filters-on-screens' id='column-filters-on-screens'>Column filters on screens</a></h2>
+<p><code>ColumnFilter</code> now extends <code>QueryFilter</code>. A selection still applies column filters to the query, but only subclasses of <code>Orchid\Screen\Filter</code> can add fields.</p>
+<p>If you only use <code>Where</code> or <code>Like</code> in <code>FilterableBy</code>, keep those entries. To show a field in a table
+header, configure it with <code>TD::filter()</code>.</p>
+<p>Check custom column filters that define <code>display()</code>. Their fields will disappear from the selection
+until you switch the parent class to <code>Filter</code>. For example, if <code>StatusFilter</code> extended <code>Where</code>,
+remove the constructor that passed <code>status</code> to <code>Where</code> and move the condition into <code>run()</code>.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Filters;
+
+<span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Select</span>;
+<span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Filter</span>;
+
+<span class="hl-keyword">class</span> <span class="hl-type">StatusFilter</span> <span class="hl-keyword">extends</span> <span class="hl-template">Filter</span>
+{
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">parameters</span>(): <span class="hl-keyword">array</span>
+    {
+        <span class="hl-keyword">return</span> [<span class="hl-value">'filter.status'</span>];
+    }
+
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">isApply</span>(): <span class="hl-keyword">bool</span>
+    {
+        <span class="hl-keyword">return</span> <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'filter.status'</span>) <span class="hl-operator">!==</span> <span class="hl-keyword"><span class="hl-constant">null</span></span>;
+    }
+
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">run</span>(<span class="hl-injection"><span class="hl-type">Builder</span> $builder</span>): <span class="hl-type">Builder</span>
+    {
+        <span class="hl-keyword">return</span> $builder<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'status'</span>, <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">request</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">input</span>(<span class="hl-value">'filter.status'</span>));
+    }
+
+    <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">display</span>(): <span class="hl-type">iterable</span>
+    {
+        <span class="hl-keyword">return</span> [
+            <span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'filter.status'</span>)
+                <span class="hl-delimeter">-&gt;</span><span class="hl-keyword"><span class="hl-function">empty</span></span>(<span class="hl-value">'All statuses'</span>)
+                <span class="hl-delimeter">-&gt;</span><span class="hl-function">options</span>([
+                    <span class="hl-value">'active'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'Active'</span>,
+                    <span class="hl-value">'blocked'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'Blocked'</span>,
+                ]),
+        ];
+    }
+}
+</code></pre>
+<p>This preserves <code>?filter[status]=active</code> and skips the condition when <code>status</code> is missing or <code>null</code>.
+If you use this filter in a selection, remove the equivalent <code>status</code> entry from <code>FilterableBy</code>
+to avoid applying the same condition twice.</p>
 <h2><a href='#custom-filter-parameters' id='custom-filter-parameters'>Custom filter parameters</a></h2>
 <p>Orchid no longer reads the <code>$parameters</code> property. If your filter only declares
 <code>public $parameters = ['email'];</code>, it now runs even when the request omits <code>email</code>.
