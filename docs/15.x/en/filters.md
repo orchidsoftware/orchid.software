@@ -70,6 +70,10 @@ class EmailFilter extends Filter
 }
 ```
 
+In a screen filter, `parameters()` lists the request keys used to fill the form, display the active value
+and reset the filter. By default, the filter runs when any listed key is present. Omit `parameters()`
+to run it on every request.
+
 Add the `Orchid\Filters\Filterable` trait to your model, then pass the filter to `filter()`.
 
 ```php
@@ -115,22 +119,30 @@ class VerifiedUsersFilter extends QueryFilter
 }
 ```
 
-By default, Orchid applies a filter on every request. Override `parameters()` to run a filter only when
-the request contains at least one of the specified keys. For example, `EmailFilter` requires `email`.
-
-### Parameter Patterns
-
-If your form accepts multiple addresses, you may use `*` in place of the array index to match
-the `city` field in any address.
+A `QueryFilter` runs on every request by default. To let users opt in with `?verified=1`,
+add `shouldApply()` to `VerifiedUsersFilter`.
 
 ```php
-public function parameters(): array
+public function shouldApply(): bool
 {
-    return ['addresses.*.city'];
+    return $this->request->boolean('verified');
 }
 ```
 
-Orchid calls `run()` once if the request includes `addresses[0][city]`, `addresses[1][city]`, or both.
+### Parameter Patterns
+
+Use `matches()` to check several request keys or match nested input. For example, a city filter
+can accept either `city` or the city of any address.
+
+```php
+public function shouldApply(): bool
+{
+    return $this->matches('city', 'addresses.*.city');
+}
+```
+
+Orchid calls `run()` once even when both `addresses[0][city]` and `addresses[1][city]` are present.
+Screen filters can use the same patterns in `parameters()`.
 
 ### Customizing Filter Display Values
 
@@ -212,7 +224,10 @@ Returning an empty array from `display()` hides the filter without changing when
 
 ### Column Filters
 
-Column filters such as `Where` extend `QueryFilter`. To add one to a selection, pass an instance
+A `ColumnFilter` such as `Where` runs when `getHttpValue()` returns a non-null value. Zero and `false`
+are valid values. Override `getHttpValue()` to read another input or `shouldApply()` to change when the filter runs.
+
+To add a column filter to a selection, pass an instance
 such as `new Where('status')` so the filter knows which column to use. If the model already declares
 the same filter in `FilterableBy`, leave it out of the selection to avoid applying the condition twice.
 

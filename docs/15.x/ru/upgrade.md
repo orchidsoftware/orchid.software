@@ -185,7 +185,7 @@ class StatusFilter extends Filter
         return ['filter.status'];
     }
 
-    public function isApply(): bool
+    public function shouldApply(): bool
     {
         return $this->request->input('filter.status') !== null;
     }
@@ -215,9 +215,10 @@ class StatusFilter extends Filter
 
 ## Параметры собственных фильтров
 
-Orchid больше не читает свойство `$parameters`. Если в фильтре указано только `public $parameters = ['email'];`,
-он теперь сработает даже без `email` в запросе. Чтобы сохранить прежнее поведение, удалите свойство
-и перенесите ключи в метод `parameters()`.
+Переименуйте `isApply()` в `shouldApply()` в фильтрах и во всех местах вызова.
+Проверьте также вызовы `parent::isApply()` и опубликованные шаблоны `Selection`.
+
+Только `Orchid\Screen\Filter` использует `parameters()`. Замените свойство `$parameters` методом.
 
 ```php
 public function parameters(): array
@@ -226,12 +227,23 @@ public function parameters(): array
 }
 ```
 
-По умолчанию `Filter::parameters()` возвращает `[]`. Если фильтр должен срабатывать при каждом запросе,
-метод можно опустить. В `ColumnFilter` он уже реализован для указанной колонки.
+Замените тип результата `?array` на `array`, а `return null;` на `return [];`. По умолчанию метод возвращает
+пустой массив. Если экранный фильтр срабатывает всегда, метод можно опустить. Проверьте фильтры, созданные
+командой `orchid:filter`, и файл `stubs/orchid/platform/filters.stub`, если вы публиковали шаблоны.
 
-В существующих методах замените тип результата `?array` на `array`, а `return null;` на `return [];`.
-Проверьте фильтры, созданные командой `orchid:filter`, и файл `stubs/orchid/platform/filters.stub`,
-если вы публиковали шаблоны.
+Если фильтр наследует `QueryFilter` напрямую, перенесите условие в `shouldApply()`.
+Если оставить только `parameters()`, фильтр будет срабатывать при каждом запросе.
+
+```php
+public function shouldApply(): bool
+{
+    return $this->matches('email', 'contacts.*.email');
+}
+```
+
+Фильтр колонки срабатывает, если `getHttpValue()` возвращает значение, отличное от `null`.
+Если в наследнике `ColumnFilter` метод `parameters()` задавал отдельный обязательный ключ,
+проверьте его в `shouldApply()`. Это особенно важно, если `getHttpValue()` возвращает значение по умолчанию.
 
 ## Локальные scopes
 
