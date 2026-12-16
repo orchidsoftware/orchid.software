@@ -111,6 +111,9 @@ foreach (['en', 'ru'] as $locale) {
         'filters'    => [
             'FilterableBy',
             'SortableBy',
+            'Includable',
+            'GET /articles/1?include=comments.author',
+            '$article->loadIncludes()',
             'use Orchid\\Filters\\QueryFilter;',
             'use Orchid\\Screen\\Filter;',
             'User::filter(MailingSelection::class)',
