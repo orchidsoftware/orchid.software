@@ -108,11 +108,11 @@ $check(str_contains($preview->filter('#docs-version option[selected]')->text(), 
 foreach (['en', 'ru'] as $locale) {
     foreach ([
         'presenters' => ['UsePresenter', 'Presentable'],
-        'filters'    => ['AllowedFilters', 'AllowedSorts'],
+        'filters'    => ['FilterableBy', 'SortableBy', 'QueryFilter', 'MailingSelection'],
         'field'      => ['KeyValue', 'BlockEditor', 'Repeater'],
         'charts'     => ['labels', 'datasets'],
         'side-menu'  => ['SideMenu', 'navigations'],
-        'upgrade'    => ['UUID', 'Permissions'],
+        'upgrade'    => ['UUID', 'Permissions', 'ColumnFilter', 'filter.status'],
     ] as $article => $terms) {
         $path = "/$locale/docs/15.x/$article";
         $page = new Crawler($get($path));

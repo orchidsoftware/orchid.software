@@ -117,6 +117,61 @@ class Post extends Model
 Для автозагрузки по PSR-4 соблюдайте регистр в имени `ILike`. Менять URL не нужно.
 `WhereDateBetween` по-прежнему принимает `start` и `end`, а `WhereMinMax` — `min` и `max`.
 
+## Фильтры колонок на экране
+
+Теперь `ColumnFilter` наследует `Orchid\Filters\QueryFilter`. [Группа фильтров](/ru/docs/filters#selection)
+по-прежнему применяет фильтры колонок к запросу, но выводит поля только у наследников `Orchid\Filters\Filter`.
+Если метод принимает оба вида фильтров, укажите для его параметра тип `QueryFilter`.
+
+Если вы используете `Where` или `Like` только в `FilterableBy`, оставьте эти записи.
+Чтобы показать поле в заголовке таблицы, настройте его через `TD::filter()`.
+
+Проверьте собственные фильтры колонок с методом `display()`. Их поля исчезнут из `Selection`,
+пока вы не смените родительский класс на `Filter`. Например, если `StatusFilter` наследовал `Where`,
+удалите конструктор, который передавал `status` в `Where`, и опишите условие в `run()`.
+
+```php
+namespace App\Orchid\Filters;
+
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Filter;
+use Orchid\Screen\Fields\Select;
+
+class StatusFilter extends Filter
+{
+    public function parameters(): array
+    {
+        return ['filter.status'];
+    }
+
+    public function isApply(): bool
+    {
+        return $this->request->input('filter.status') !== null;
+    }
+
+    public function run(Builder $builder): Builder
+    {
+        return $builder->where('status', $this->request->input('filter.status'));
+    }
+
+    public function display(): iterable
+    {
+        return [
+            Select::make('filter.status')
+                ->empty('Все статусы')
+                ->options([
+                    'active' => 'Активен',
+                    'blocked' => 'Заблокирован',
+                ]),
+        ];
+    }
+}
+```
+
+Ссылка `?filter[status]=active` продолжит работать. Если параметр отсутствует или равен `null`,
+фильтр пропустит условие. При добавлении фильтра в `Selection` удалите соответствующую запись
+`status` из `FilterableBy`, иначе условие попадёт в запрос дважды.
+
 ## Параметры собственных фильтров
 
 Orchid больше не читает свойство `$parameters`. Если в фильтре указано только `public $parameters = ['email'];`,

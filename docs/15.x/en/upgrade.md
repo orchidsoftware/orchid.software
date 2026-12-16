@@ -117,6 +117,61 @@ Update imports, filter declarations and the parent class of custom column filter
 Use the exact casing `ILike` for PSR-4 autoloading. Existing URLs still work.
 `WhereDateBetween` accepts `start` and `end`, and `WhereMinMax` accepts `min` and `max`.
 
+## Column filters on screens
+
+`ColumnFilter` now extends `Orchid\Filters\QueryFilter`. A [selection](/en/docs/filters#selection)
+still applies column filters to the query, but it only renders fields from `Orchid\Filters\Filter`.
+Use `QueryFilter` in type hints that accept both kinds of filter.
+
+If you only use `Where` or `Like` in `FilterableBy`, keep those entries. To show a field in a table
+header, configure it with `TD::filter()`.
+
+Check custom column filters that define `display()`. Their fields will disappear from the selection
+until you switch the parent class to `Filter`. For example, if `StatusFilter` extended `Where`,
+remove the constructor that passed `status` to `Where` and move the condition into `run()`.
+
+```php
+namespace App\Orchid\Filters;
+
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Filter;
+use Orchid\Screen\Fields\Select;
+
+class StatusFilter extends Filter
+{
+    public function parameters(): array
+    {
+        return ['filter.status'];
+    }
+
+    public function isApply(): bool
+    {
+        return $this->request->input('filter.status') !== null;
+    }
+
+    public function run(Builder $builder): Builder
+    {
+        return $builder->where('status', $this->request->input('filter.status'));
+    }
+
+    public function display(): iterable
+    {
+        return [
+            Select::make('filter.status')
+                ->empty('All statuses')
+                ->options([
+                    'active' => 'Active',
+                    'blocked' => 'Blocked',
+                ]),
+        ];
+    }
+}
+```
+
+This preserves `?filter[status]=active` and skips the condition when `status` is missing or `null`.
+If you use this filter in a selection, remove the equivalent `status` entry from `FilterableBy`
+to avoid applying the same condition twice.
+
 ## Custom filter parameters
 
 Orchid no longer reads the `$parameters` property. If your filter only declares
