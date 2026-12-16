@@ -132,22 +132,15 @@ Orchid calls `run()` once if the request includes `addresses[0][city]`, `address
 
 ### Customizing Filter Display Values
 
-By default, the filter value is displayed in the format `name:value`, which works well for a wide range of filters.
-However, when dealing with IDs or system names, you might prefer to display a more user-friendly value.
-
-To achieve this, you can define a `value` method that returns a string. For example:
+The default selection template uses `Filter::value()` to label active filters.
+For example, to display `Email: jane@example.com`, override `value()` in `EmailFilter`.
 
 ```php
 public function value(): string
 {
-    return 'Your custom value';
+    return 'Email: '.$this->request->input('email');
 }
 ```
-
-If the filter is applied, this string will be displayed in the user interface.
-
-This approach is particularly useful when using filters that rely on IDs or system-specific names, allowing you to
-provide more meaningful or descriptive output for the end user.
 
 ## Selection
 
@@ -203,9 +196,8 @@ public function layout(): array
 }
 ```
 
-Both filters can change the query, but only `EmailFilter` displays a field. A selection renders
-instances of `Filter` whose `isDisplay()` returns `true`. Returning `[]` from `display()` hides the fields
-without disabling the filter. If no filters are visible, Orchid omits the panel.
+Both filters can change the query. Only `EmailFilter` adds a field to the screen.
+Returning an empty array from `display()` hides the filter without changing when it runs.
 
 ### Column Filters
 

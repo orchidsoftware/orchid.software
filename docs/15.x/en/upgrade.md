@@ -10,7 +10,7 @@ Back up your database and test the upgrade in a separate environment.
 
 ## Requirements and dependencies
 
-Use PHP 8.3 or later and Laravel `^12.4 || ^13.0`. Laravel 10 and 11 are no longer supported.
+Use PHP 8.3 or later and Laravel `^12.4 || ^13.47`. Laravel 10 and 11 are no longer supported.
 When 15.0 is released, require `orchid/platform:^15.0` and update related dependencies together.
 For a development installation, use the current development source rather than an unavailable stable tag.
 
@@ -122,6 +122,9 @@ Use the exact casing `ILike` for PSR-4 autoloading. Existing URLs still work.
 `ColumnFilter` now extends `Orchid\Filters\QueryFilter`. A [selection](/en/docs/filters#selection)
 still applies column filters to the query, but it only renders fields from `Orchid\Filters\Filter`.
 Use `QueryFilter` in type hints that accept both kinds of filter.
+
+If your selection's `filters()` method declares `@return Filter[]`, remove the annotation to inherit
+the return type from `Selection`. The inherited type allows filter instances, class names or both.
 
 If you only use `Where` or `Like` in `FilterableBy`, keep those entries. To show a field in a table
 header, configure it with `TD::filter()`.
