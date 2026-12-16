@@ -78,18 +78,25 @@ class QueryFilter extends Filter
 }
 ```
 
-Фильтр срабатывает, если в запросе есть хотя бы один из ключей, которые возвращает `parameters()`.
-В примере выше фильтр сработает только при наличии `query`.
-
-В собственном фильтре на основе `Filter` реализуйте метод `parameters(): array`.
-Чтобы фильтр срабатывал при каждом запросе, верните пустой массив.
+По умолчанию Orchid применяет фильтр при каждом запросе. Например, чтобы показать только пользователей,
+которые подтвердили адрес электронной почты, достаточно реализовать `run()`.
 
 ```php
-public function parameters(): array
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Filter;
+
+class VerifiedUsersFilter extends Filter
 {
-    return [];
+    public function run(Builder $builder): Builder
+    {
+        return $builder->whereNotNull('email_verified_at');
+    }
 }
 ```
+
+Если фильтр должен зависеть от параметров запроса, переопределите `parameters()`.
+Фильтр сработает, когда в запросе есть хотя бы один из указанных ключей.
+Например, `QueryFilter` срабатывает только при наличии `query`.
 
 Если `display()` возвращает пустой массив, фильтр скрыт в интерфейсе. На условия его применения это не влияет.
 

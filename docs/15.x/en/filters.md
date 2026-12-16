@@ -115,18 +115,24 @@ Customer::filters($filters)
 
 ### Running the Filter Always
 
-Orchid runs a filter when the request contains at least one key returned by `parameters()`.
-For example, the email filter above runs only when the request includes `email`.
-
-Every custom filter extending `Filter` must implement `parameters(): array`.
-Return an empty array to run the filter on every request.
+By default, Orchid applies a filter on every request. To list users who have verified their email address,
+you only need to implement `run()`.
 
 ```php
-public function parameters(): array
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Filter;
+
+class VerifiedUsersFilter extends Filter
 {
-    return [];
+    public function run(Builder $builder): Builder
+    {
+        return $builder->whereNotNull('email_verified_at');
+    }
 }
 ```
+
+To run a filter only when the request contains at least one of the keys you specify, override `parameters()`.
+For example, `EmailFilter` runs only when the request includes `email`.
 
 An empty `display()` array hides the filter from the interface without changing when it runs.
 
