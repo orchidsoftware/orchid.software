@@ -330,6 +330,68 @@ TD::make('name')->sort();
 TD::make('content')->sort()->filter();
 ```
 
+### Загрузка связей
+
+Допустим, у статей есть комментарии. Чтобы читатель мог запросить автора каждого комментария,
+перечислите доступные связи в атрибуте `Includable`.
+
+```php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\Includable;
+use Orchid\Filters\Filterable;
+
+#[Includable(['author', 'comments', 'comments.author'])]
+class Article extends Model
+{
+    use Filterable;
+
+    // ...
+}
+```
+
+Метод `filter()` загрузит запрошенные связи для статей на текущей странице.
+
+```php
+public function index()
+{
+    return Article::filter()->paginate();
+}
+```
+
+```http
+GET /articles?include=comments
+GET /articles?include=author,comments.author
+```
+
+Разделяйте связи запятыми, а вложенные связи указывайте через точку. Во втором примере вместе
+со статьями загрузятся их авторы, комментарии и авторы комментариев. Если разрешить только
+`comments`, запросить `comments.author` не получится. Orchid игнорирует пути, которых нет в списке.
+
+Если Laravel уже нашёл статью по параметру маршрута, вызовите `loadIncludes()`.
+
+```php
+public function show(Article $article)
+{
+    return $article->loadIncludes();
+}
+```
+
+Для запроса `GET /articles/1?include=comments.author` Orchid вызовет метод Eloquent `loadMissing()`.
+Если комментарии уже загружены, понадобится только один запрос за их авторами.
+
+Чтобы в конкретном методе контроллера разрешить загрузку только автора статьи, передайте список связей.
+
+```php
+Article::filter(includable: ['author'])->paginate();
+Article::filterOnly(includable: ['author'])->paginate();
+$article->loadIncludes(['author']);
+```
+
+Первый запрос сохранит фильтры и сортировки модели, второй их проигнорирует. Передайте `includable: []`,
+чтобы отключить параметр `include`. Связи, которые вы явно указали в `with()`, по-прежнему загрузятся.
+
 ### Фильтры и сортировки для одного запроса
 
 В аргументах `filterableBy` и `sortableBy` можно указать доступные на экране колонки.
@@ -492,9 +554,9 @@ final class TitleSort
 
 ## Наследование атрибутов
 
-Объявляйте `FilterableBy` и `SortableBy` над классом модели. Каждый список независимо наследуется от ближайшего
+Объявляйте `FilterableBy`, `SortableBy` и `Includable` над классом модели. Каждый список независимо наследуется от ближайшего
 родителя с соответствующим атрибутом. Объявление в дочерней модели заменяет весь список.
-`#[FilterableBy([])]` или `#[SortableBy([])]` явно отключает унаследованный список.
+`#[FilterableBy([])]`, `#[SortableBy([])]` или `#[Includable([])]` явно отключает унаследованный список.
 Если объявления нет во всей иерархии, список пуст. Автоматического объединения нет.
 
 Свойства `$allowedFilters` и `$allowedSorts` больше не читаются. Перенесите и переопределения в дочерних моделях,

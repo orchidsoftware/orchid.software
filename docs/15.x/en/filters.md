@@ -497,6 +497,68 @@ You can also specify the sort direction as a second parameter. For instance:
 Post::filter()->defaultSort('id', 'desc')->paginate();
 ```
 
+### Including relationships
+
+Suppose your articles have comments and you'd like readers to request the author of each comment.
+Use the `Includable` attribute to specify which relationships they may request.
+
+```php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Orchid\Filters\Attributes\Includable;
+use Orchid\Filters\Filterable;
+
+#[Includable(['author', 'comments', 'comments.author'])]
+class Article extends Model
+{
+    use Filterable;
+
+    // ...
+}
+```
+
+Call `filter()` to eager load the requested relationships for the articles on the current page.
+
+```php
+public function index()
+{
+    return Article::filter()->paginate();
+}
+```
+
+```http
+GET /articles?include=comments
+GET /articles?include=author,comments.author
+```
+
+Separate relationships with commas and use dot notation for nested relationships. The second request
+loads each article's author, its comments, and the author of each comment. Allowing `comments` alone
+doesn't allow `comments.author`. Orchid ignores paths that aren't listed.
+
+If Laravel has already resolved the article through route model binding, call `loadIncludes()`.
+
+```php
+public function show(Article $article)
+{
+    return $article->loadIncludes();
+}
+```
+
+For `GET /articles/1?include=comments.author`, Orchid uses Eloquent's `loadMissing()` to load only
+the missing relationships. If the comments are already loaded, only their authors are queried.
+
+To allow only the article's author on a particular endpoint, pass a list of relationships.
+
+```php
+Article::filter(includable: ['author'])->paginate();
+Article::filterOnly(includable: ['author'])->paginate();
+$article->loadIncludes(['author']);
+```
+
+The first query keeps the model's filters and sorts. The second ignores them. Pass `includable: []`
+to disable requested relationships without affecting those you explicitly load with `with()`.
+
 ### Filters and sorts for a single query
 
 Use the `filterableBy` and `sortableBy` arguments to limit which columns a screen accepts.
@@ -656,9 +718,9 @@ final class TitleSort
 
 ## Attribute inheritance
 
-Declare `FilterableBy` and `SortableBy` on the model class. Each list inherits independently from the nearest
+Declare `FilterableBy`, `SortableBy` and `Includable` on the model class. Each list inherits independently from the nearest
 ancestor that declares its attribute. A child declaration replaces the entire list.
-`#[FilterableBy([])]` or `#[SortableBy([])]` explicitly disables the inherited list.
+`#[FilterableBy([])]`, `#[SortableBy([])]` or `#[Includable([])]` explicitly disables the inherited list.
 Without a declaration anywhere in the hierarchy, that list is empty. Lists are never automatically merged.
 
 The old `$allowedFilters` and `$allowedSorts` properties are no longer read. Migrate child overrides as well,
