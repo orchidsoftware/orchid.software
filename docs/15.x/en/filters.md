@@ -70,6 +70,10 @@ class EmailFilter extends Filter
 }
 ```
 
+In a screen filter, `parameters()` lists the request keys used to fill the form, display the active value
+and reset the filter. By default, the filter runs when any listed key is present. Omit `parameters()`
+to run it on every request.
+
 Add the `Orchid\Filters\Filterable` trait to your model, then pass the filter to `filter()`.
 
 ```php
@@ -115,22 +119,31 @@ class VerifiedUsersFilter extends QueryFilter
 }
 ```
 
-By default, Orchid applies a filter on every request. Override `parameters()` to run a filter only when
-the request contains at least one of the specified keys. For example, `EmailFilter` requires `email`.
+A query filter runs on every request by default. To require a request key, return it from `parameters()`.
+For example, `return ['verified'];` matches both `?verified=1` and `?verified=0`.
+
+To apply the filter only when the user opts in, add `shouldApply()` to `VerifiedUsersFilter`.
+
+```php
+public function shouldApply(): bool
+{
+    return $this->request->boolean('verified');
+}
+```
 
 ### Parameter Patterns
 
-If your form accepts multiple addresses, you may use `*` in place of the array index to match
-the `city` field in any address.
+List several keys in `parameters()` to match any of them. Use `*` in place of an array index.
+For example, a city filter can accept `city` or the city of any address.
 
 ```php
 public function parameters(): array
 {
-    return ['addresses.*.city'];
+    return ['city', 'addresses.*.city'];
 }
 ```
 
-Orchid calls `run()` once if the request includes `addresses[0][city]`, `addresses[1][city]`, or both.
+Orchid calls `run()` once even when both `addresses[0][city]` and `addresses[1][city]` are present.
 
 ### Customizing Filter Display Values
 
@@ -212,7 +225,11 @@ Returning an empty array from `display()` hides the filter without changing when
 
 ### Column Filters
 
-Column filters such as `Where` extend `QueryFilter`. To add one to a selection, pass an instance
+A column filter such as `Where` skips missing and null values. Zero and `false` are valid.
+Override `getHttpValue()` to read another input. If you also declare keys in `parameters()`,
+the request must contain at least one of them.
+
+To add a column filter to a selection, pass an instance
 such as `new Where('status')` so the filter knows which column to use. If the model already declares
 the same filter in `FilterableBy`, leave it out of the selection to avoid applying the condition twice.
 
@@ -226,6 +243,31 @@ public $template = self::TEMPLATE_LINE;
 ```
 
 You may also set `$template` to the name of a custom Blade view.
+
+#### Custom Column Filters
+
+To use the same condition on several columns, extend `ColumnFilter` and implement `apply()`.
+Orchid resolves relationships and JSON paths before passing the column to your method.
+
+```php
+namespace App\Filters;
+
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\ColumnFilter;
+
+class AtLeast extends ColumnFilter
+{
+    protected function apply(Builder $query, string $column): void
+    {
+        $value = filter_var($this->getHttpValue(), FILTER_VALIDATE_INT);
+        abort_if($value === false, 400, 'Expected an integer.');
+
+        $query->where($column, '>=', $value);
+    }
+}
+```
+
+With `#[FilterableBy(['rating' => AtLeast::class])]`, the request `?filter[rating]=4` returns posts rated four or higher.
 
 ## Handling HTTP Parameters
 
@@ -290,16 +332,8 @@ For example, the following URL selects prices from 10 through 20, including both
 $model->whereBetween('price', [10, 20]);
 ```
 
-For case-insensitive search on PostgreSQL, use `ILike`:
-
-```php
-'title' => \Orchid\Filters\Types\ILike::class,
-```
-
-Example: `?filter[title]=hello` applies `ILIKE` on the `title` column.
-
-> **Note.** `ILike` is intended for PostgreSQL. On MySQL, use `Like` (which is case-insensitive by default with typical
-> collations).
+Use `Like` for substring searches. Laravel automatically uses `ILIKE` on PostgreSQL.
+On MySQL, case sensitivity depends on the column's collation.
 
 Call `filter()` before paginating the results.
 
