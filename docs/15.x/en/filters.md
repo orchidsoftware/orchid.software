@@ -118,8 +118,8 @@ Customer::filters($filters)
 Orchid runs a filter when the request contains at least one key returned by `parameters()`.
 For example, the email filter above runs only when the request includes `email`.
 
-Return an empty array to run the filter on every request. This is also the default for a filter
-that inherits `Filter::parameters()` and leaves `$parameters` empty.
+Every custom filter extending `Filter` must implement `parameters(): array`.
+Return an empty array to run the filter on every request.
 
 ```php
 public function parameters(): array
@@ -132,11 +132,13 @@ An empty `display()` array hides the filter from the interface without changing 
 
 ### Parameter Patterns
 
-If you inherit `Filter::parameters()`, you can declare keys on the `$parameters` property.
-For example, this filter matches both `pattern.city` and `pattern.name`.
+Use `*` to match multiple request keys. For example, `pattern.*` matches both `pattern.city` and `pattern.name`.
 
 ```php
-public $parameters = ['pattern.*'];
+public function parameters(): array
+{
+    return ['pattern.*'];
+}
 ```
 
 ### Customizing Filter Display Values
