@@ -168,11 +168,11 @@ use App\Orchid\Layouts\MailingSelection;
 User::filter(MailingSelection::class)->simplePaginate();
 ```
 
-Чтобы применить только фильтры группы, вызовите `applyFilters()`. Поиск по почте продолжит работать,
+Чтобы применить только фильтры группы, вызовите `filterOnly()`. Поиск по почте продолжит работать,
 а фильтры колонок и сортировка модели из URL применяться не будут.
 
 ```php
-User::applyFilters(MailingSelection::class)->simplePaginate();
+User::filterOnly(MailingSelection::class)->simplePaginate();
 ```
 
 Чтобы показать поле поиска, добавьте ту же группу на [экран](/ru/docs/screens).
@@ -427,10 +427,11 @@ TD::make('metadata->city', 'Город')
 ```
 
 Теперь путь к городу проходит через `address` и выглядит так — `metadata->address->city`.
-В этом примере разрешим поиск по части названия города и сортировку только для одного запроса.
+С помощью `filterOnly()` разрешим поиск и сортировку только по городу. Остальные настройки модели
+не применяются. Если пропустить `sortableBy`, Orchid проигнорирует сортировку из URL.
 
 ```php
-$users = User::query()->filter(
+$users = User::query()->filterOnly(
     filterableBy: ['metadata->address->city' => Like::class],
     sortableBy: ['metadata->address->city'],
 );

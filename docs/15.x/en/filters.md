@@ -185,11 +185,11 @@ use App\Orchid\Layouts\MailingSelection;
 User::filter(MailingSelection::class)->simplePaginate();
 ```
 
-To apply only the filters in the selection, use `applyFilters()`. The email field still works,
+To apply only the filters in the selection, use `filterOnly()`. The email field still works,
 but Orchid skips the model's automatic column filters and sorting.
 
 ```php
-User::applyFilters(MailingSelection::class)->simplePaginate();
+User::filterOnly(MailingSelection::class)->simplePaginate();
 ```
 
 ### Displaying on a Screen
@@ -593,10 +593,11 @@ inside an `address` object.
 ```
 
 Follow the keys in order to get `metadata->address->city`.
-For this query only, allow users to search by part of the city name and sort by city.
+Use `filterOnly()` to allow users to search and sort by city without inheriting the model's other filters or sorts.
+If you omit `sortableBy`, no sorting from the URL is applied.
 
 ```php
-$users = User::query()->filter(
+$users = User::query()->filterOnly(
     filterableBy: ['metadata->address->city' => Like::class],
     sortableBy: ['metadata->address->city'],
 );

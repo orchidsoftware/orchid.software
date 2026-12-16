@@ -89,14 +89,15 @@ class Post extends Model
 | --- | --- |
 | `Post::filters()` | `Post::filter()` |
 | `Post::filters($filters)` | `Post::filter($filters)` |
-| `Post::filtersApply($filters)` | `Post::applyFilters($filters)` |
-| `Post::filtersApplySelection(PostSelection::class)` | `Post::applyFilters(PostSelection::class)` |
+| `Post::filtersApply($filters)` | `Post::filterOnly($filters)` |
+| `Post::filtersApplySelection(PostSelection::class)` | `Post::filterOnly(PostSelection::class)` |
 
-Метод `filter()` учитывает фильтры колонок и сортировку из URL. Метод `applyFilters()` применяет
+Метод `filter()` учитывает фильтры колонок и сортировку из URL. Метод `filterOnly()` применяет
 только переданные фильтры. Вызовы `filtersApply()` без аргументов можно удалить.
 
 Если вы используете именованные аргументы, замените `kit:` и `class:` на `filters:`.
-Проверьте, нет ли в моделях или построителях запросов собственных методов `filter()` или `scopeFilter()`.
+Проверьте, нет ли в моделях или построителях запросов собственных методов
+`filter()`, `filterOnly()`, `scopeFilter()` или `scopeFilterOnly()`.
 
 Orchid больше не вызывает `getOptionsFilter()`. Перенесите постоянные списки в атрибуты, описанные ниже.
 Если список зависит от запроса, передайте его в `filter()` через аргументы `filterableBy:` и `sortableBy:`.

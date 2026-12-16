@@ -89,14 +89,14 @@ and the `filters()` method on CRUD resources unchanged.
 | --- | --- |
 | `Post::filters()` | `Post::filter()` |
 | `Post::filters($filters)` | `Post::filter($filters)` |
-| `Post::filtersApply($filters)` | `Post::applyFilters($filters)` |
-| `Post::filtersApplySelection(PostSelection::class)` | `Post::applyFilters(PostSelection::class)` |
+| `Post::filtersApply($filters)` | `Post::filterOnly($filters)` |
+| `Post::filtersApplySelection(PostSelection::class)` | `Post::filterOnly(PostSelection::class)` |
 
-Use `filter()` to include automatic column filters and sorting from the URL. Use `applyFilters()`
+Use `filter()` to include automatic column filters and sorting from the URL. Use `filterOnly()`
 to run only the filters you pass in. You can remove empty `filtersApply()` calls.
 
 If you use named arguments, change `kit:` and `class:` to `filters:`. Check models and query builders
-for an existing `filter()` method or `scopeFilter()` before upgrading.
+for existing `filter()`, `filterOnly()`, `scopeFilter()` or `scopeFilterOnly()` methods before upgrading.
 
 Orchid no longer calls `getOptionsFilter()`. Move fixed lists to the attributes below.
 For dynamic lists, pass `filterableBy:` and `sortableBy:` to `filter()` for each query.
