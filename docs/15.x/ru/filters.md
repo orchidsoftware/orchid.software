@@ -47,10 +47,10 @@ use Orchid\Screen\Fields\Input;
 
 class QueryFilter extends Filter
 {
-    /**
-     * @var array
-     */
-    public $parameters = ['query'];
+    public function parameters(): array
+    {
+        return ['query'];
+    }
 
     /**
      * @param Builder $builder
@@ -78,8 +78,27 @@ class QueryFilter extends Filter
 }
 ```
 
-Фильтр сработает при наличии хотя бы одного параметра, указанного в массиве `$parameters`. Если массив будет пуст, то
-фильтр будет работать при каждом запросе.
+Фильтр срабатывает, если в запросе есть хотя бы один из ключей, которые возвращает `parameters()`.
+В примере выше фильтр сработает только при наличии `query`.
+
+Чтобы фильтр срабатывал при каждом запросе, верните пустой массив. Так же ведёт себя фильтр,
+который наследует `Filter::parameters()` и оставляет свойство `$parameters` пустым.
+
+```php
+public function parameters(): array
+{
+    return [];
+}
+```
+
+Если `display()` возвращает пустой массив, фильтр скрыт в интерфейсе. На условия его применения это не влияет.
+
+Если вы наследуете `Filter::parameters()`, ключи можно указать в свойстве `$parameters`.
+Например, фильтр с такой маской сработает и для `pattern.city`, и для `pattern.name`.
+
+```php
+public $parameters = ['pattern.*'];
+```
 
 > **Примечание.** Вы можете использовать одни и те же фильтры для разных моделей.
 

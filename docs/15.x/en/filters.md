@@ -54,7 +54,7 @@ class EmailFilter extends Filter
     /**
      * The array of matched parameters.
      */
-    public function parameters(): ?array
+    public function parameters(): array
     {
         return ['email'];
     }
@@ -115,39 +115,29 @@ Customer::filters($filters)
 
 ### Running the Filter Always
 
-By default, filters are applied only when the corresponding parameters are specified. However, if you want a filter to
-run on every request, you can return an empty array from the `parameters()` method (or set the public `$parameters`
-property to an empty array). This way, the filter will be applied to all queries. For instance:
+Orchid runs a filter when the request contains at least one key returned by `parameters()`.
+For example, the email filter above runs only when the request includes `email`.
+
+Return an empty array to run the filter on every request. This is also the default for a filter
+that inherits `Filter::parameters()` and leaves `$parameters` empty.
 
 ```php
-public function parameters(): ?array
+public function parameters(): array
 {
     return [];
 }
 ```
 
-Additionally, if the array returned by the `display` method is empty, the filter will not appear in the interface but
-will still remain functional in queries. This allows for flexible configurations where certain filters operate silently
-in the background.
+An empty `display()` array hides the filter from the interface without changing when it runs.
 
 ### Parameter Patterns
 
-Filter provides the capability to define parameter patterns using a convenient syntax. This allows you to create custom
-patterns and perform advanced filtering based on specific patterns. For example:
+If you inherit `Filter::parameters()`, you can declare keys on the `$parameters` property.
+For example, this filter matches both `pattern.city` and `pattern.name`.
 
 ```php
-/**
- * The array of matched parameters.
- *
- * @var null|array
- */
-public $parameters = [
-    'pattern.*',
-];
+public $parameters = ['pattern.*'];
 ```
-
-In the above example, the filter will match any parameter that follows the pattern `pattern.*`. This allows you to
-handle a wide range of dynamic parameters in your filters.
 
 ### Customizing Filter Display Values
 
