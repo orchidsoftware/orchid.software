@@ -47,8 +47,7 @@ class Post extends Model
 }
 ```
 
-Now, when calling the `filters` method, the database query will be modified. In the data source method of the
-`PostListScreen` screen, it will look like this:
+Call `filter()` in `PostListScreen::query()` to apply the sort order from the URL.
 
 ```php
 /**
@@ -59,7 +58,7 @@ Now, when calling the `filters` method, the database query will be modified. In 
 public function query(): array
 {
     return [
-        'posts' => Post::filters()->defaultSort('id')->paginate(),
+        'posts' => Post::filter()->defaultSort('id')->paginate(),
     ];
 }
 ```

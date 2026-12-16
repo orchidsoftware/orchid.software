@@ -47,7 +47,7 @@ class Post extends Model
 }
 ```
 
-Теперь при вызове метода `filters()` Orchid применит сортировку из URL к запросу Eloquent.
+Теперь при вызове метода `filter()` Orchid применит сортировку из URL к запросу Eloquent.
 В методе `query()` экрана `PostListScreen` это будет выглядеть следующим образом.
 
 ```php
@@ -59,7 +59,7 @@ class Post extends Model
 public function query(): array
 {
     return [
-        'posts' => Post::filters()->defaultSort('id')->paginate(),
+        'posts' => Post::filter()->defaultSort('id')->paginate(),
     ];
 }
 ```

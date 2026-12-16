@@ -130,12 +130,12 @@ by the city in their profile, use the same path you allowed in the
 TD::make('profile.city')->filter()->sort();
 ```
 
-In your screen's `query()` method, call `filters()` to apply the filter and sort order.
+In your screen's `query()` method, call `filter()` to apply the filter and sort order.
 Load the profiles with `with('profile')` so the table can display each city without running
 a separate query for every row.
 
 ```php
-$users = User::with('profile')->filters()->paginate();
+$users = User::with('profile')->filter()->paginate();
 ```
 
 When working with filters, it is possible to use the `filterValue()` method, which allows you to modify the displayed

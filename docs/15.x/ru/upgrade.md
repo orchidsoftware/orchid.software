@@ -80,6 +80,27 @@ class Post extends Model
 Без объявления или аргумента `presenter()` выбрасывает исключение. Проверьте presenter, которые перенаправляли
 методы модели. См. [presenters](/ru/docs/presenters) и [контракт поиска](/ru/docs/global-search).
 
+## Фильтры Eloquent
+
+В моделях и запросах Eloquent замените `filters()` на `filter()`. Оставьте `Selection::filters()`
+и метод `filters()` в ресурсах CRUD без изменений.
+
+| Было | Стало |
+| --- | --- |
+| `Post::filters()` | `Post::filter()` |
+| `Post::filters($filters)` | `Post::filter($filters)` |
+| `Post::filtersApply($filters)` | `Post::applyFilters($filters)` |
+| `Post::filtersApplySelection(PostSelection::class)` | `Post::applyFilters(PostSelection::class)` |
+
+Метод `filter()` учитывает фильтры колонок и сортировку из URL. Метод `applyFilters()` применяет
+только переданные фильтры. Вызовы `filtersApply()` без аргументов можно удалить.
+
+Если вы используете именованные аргументы, замените `kit:` и `class:` на `filters:`.
+Проверьте, нет ли в моделях или построителях запросов собственных методов `filter()` или `scopeFilter()`.
+
+Orchid больше не вызывает `getOptionsFilter()`. Перенесите постоянные списки в атрибуты, описанные ниже.
+Если список зависит от запроса, передайте его в `filter()` через аргументы `filterableBy:` и `sortableBy:`.
+
 ## URL-фильтры и сортировка
 
 Замените `$allowedFilters` и `$allowedSorts` атрибутами класса:
@@ -213,8 +234,9 @@ public function parameters(): array
 
 ## Локальные scopes
 
-Scopes Orchid используют атрибут Laravel `Scope`. Вызовы `Post::filters()` и `User::countByDays()` сохраняются.
-Переведите собственные переопределения `scope...` и прямые вызовы родителей на новые имена методов:
+Локальные области запросов Orchid теперь используют атрибут Laravel `Scope`.
+Вызовы вроде `User::countByDays()` сохраняются. Обновите переопределения и вызовы родительских методов.
+Например, вместо `scopeFilters()` используйте `filter()`.
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Scope;
