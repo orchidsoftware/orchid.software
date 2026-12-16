@@ -67,13 +67,13 @@ class EmailFilter extends Filter
 }
 ```
 
-Добавьте трейт `Orchid\Filters\Filterable` в модель и передайте фильтр в `filters()`.
+Добавьте трейт `Orchid\Filters\Filterable` в модель и передайте фильтр в `filter()`.
 
 ```php
 use App\Models\User;
 use App\Orchid\Filters\EmailFilter;
 
-User::filters([EmailFilter::class])->simplePaginate();
+User::filter([EmailFilter::class])->simplePaginate();
 ```
 
 ### Фильтры без полей
@@ -159,13 +159,20 @@ class MailingSelection extends Selection
 }
 ```
 
-Передайте группу в `filters()`, чтобы применить оба фильтра к запросу.
+Метод `filter()` применит оба фильтра группы вместе с фильтрами колонок и сортировкой из URL.
 
 ```php
 use App\Models\User;
 use App\Orchid\Layouts\MailingSelection;
 
-User::filters(MailingSelection::class)->simplePaginate();
+User::filter(MailingSelection::class)->simplePaginate();
+```
+
+Чтобы применить только фильтры группы, вызовите `filterOnly()`. Поиск по почте продолжит работать,
+а фильтры колонок и сортировка модели из URL применяться не будут.
+
+```php
+User::filterOnly(MailingSelection::class)->simplePaginate();
 ```
 
 Чтобы показать поле поиска, добавьте ту же группу на [экран](/ru/docs/screens).
@@ -234,10 +241,10 @@ class Post extends Model
 }
 ```
 
-Теперь вызовите метод `filters()` при построении запроса.
+Теперь вызовите метод `filter()` при построении запроса.
 
 ```php
-Post::filters()->defaultSort('id')->paginate();
+Post::filter()->defaultSort('id')->paginate();
 ```
 
 Посмотрим, как параметры из адресной строки влияют на запрос к базе данных.
@@ -278,7 +285,7 @@ $model->where('rating', '>=', 4)
 ])]
 ```
 
-Теперь `User::filters()` выберет пользователей из Парижа по запросу `?filter[profile.city]=Paris`.
+Теперь `User::filter()` выберет пользователей из Парижа по запросу `?filter[profile.city]=Paris`.
 
 Вернёмся к модели `Post`. Чтобы отсортировать публикации по убыванию, добавьте `-` перед именем колонки.
 
@@ -332,7 +339,7 @@ TD::make('content')->sort()->filter();
 ```php
 $users = User::query()
     ->withCount('posts')
-    ->filters(
+    ->filter(
         filterableBy: ['name' => Like::class],
         sortableBy: ['name', 'posts_count'],
     )
@@ -344,14 +351,14 @@ Alex. Первыми будут пользователи с наибольшим
 
 Каждый аргумент заменяет соответствующий список модели только для этого запроса. Пропустите
 аргумент, чтобы сохранить список модели, или передайте `[]`, чтобы его отключить. Например,
-`filters(sortableBy: ['posts_count'])` сохраняет фильтры модели и разрешает сортировку только
+`filter(sortableBy: ['posts_count'])` сохраняет фильтры модели и разрешает сортировку только
 по количеству публикаций.
 
 ### Передача HTTP-запроса
 
-По умолчанию `filters()` использует текущий HTTP-запрос Laravel. Чтобы выбрать другой запрос,
+По умолчанию `filter()` использует текущий HTTP-запрос Laravel. Чтобы выбрать другой запрос,
 передайте его в `HttpFilter`. Orchid читает значения фильтров и порядок сортировки при вызове
-`filters()`, поэтому учитывает изменения, внесённые после создания `HttpFilter`.
+`filter()`, поэтому учитывает изменения, внесённые после создания `HttpFilter`.
 
 ```php
 use Orchid\Filters\HttpFilter;
@@ -360,10 +367,10 @@ $filter = new HttpFilter($request);
 
 $request->merge(['sort' => '-created_at']);
 
-$posts = Post::filters(httpFilter: $filter)->get();
+$posts = Post::filter(httpFilter: $filter)->get();
 ```
 
-Фильтры колонок и пользовательские фильтры, переданные в `filters()` напрямую или через
+Фильтры колонок и пользовательские фильтры, переданные в `filter()` напрямую или через
 `Selection`, получают один и тот же HTTP-запрос. В пользовательском фильтре можно прочитать
 заголовок через `$this->request->header('X-Locale')`. Если фильтр изменит запрос, следующие
 фильтры увидят изменения.
@@ -391,7 +398,7 @@ $posts = Post::filters(httpFilter: $filter)->get();
 #[SortableBy(['metadata->city'])]
 ```
 
-Теперь по запросу `?filter[metadata->city]=Paris` метод `User::filters()` выберет пользователей из Парижа.
+Теперь по запросу `?filter[metadata->city]=Paris` метод `User::filter()` выберет пользователей из Парижа.
 Параметр `?sort=metadata->city` отсортирует пользователей по городу.
 
 Чтобы вывести город в таблице, приведите `metadata` к типу `array` в модели и укажите тот же путь в `TD::make()`.
@@ -420,10 +427,11 @@ TD::make('metadata->city', 'Город')
 ```
 
 Теперь путь к городу проходит через `address` и выглядит так — `metadata->address->city`.
-В этом примере разрешим поиск по части названия города и сортировку только для одного запроса.
+С помощью `filterOnly()` разрешим поиск и сортировку только по городу. Остальные настройки модели
+не применяются. Если пропустить `sortableBy`, Orchid проигнорирует сортировку из URL.
 
 ```php
-$users = User::query()->filters(
+$users = User::query()->filterOnly(
     filterableBy: ['metadata->address->city' => Like::class],
     sortableBy: ['metadata->address->city'],
 );

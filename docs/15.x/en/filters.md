@@ -70,13 +70,13 @@ class EmailFilter extends Filter
 }
 ```
 
-Add the `Orchid\Filters\Filterable` trait to your model, then pass the filter to `filters()`.
+Add the `Orchid\Filters\Filterable` trait to your model, then pass the filter to `filter()`.
 
 ```php
 use App\Models\User;
 use App\Orchid\Filters\EmailFilter;
 
-User::filters([EmailFilter::class])->simplePaginate();
+User::filter([EmailFilter::class])->simplePaginate();
 ```
 
 ### Using Filters for Different Models
@@ -88,10 +88,10 @@ $filters = [
     EmailFilter::class,
 ];
 
-User::filters($filters)
+User::filter($filters)
     ->simplePaginate();
 
-Customer::filters($filters)
+Customer::filter($filters)
     ->simplePaginate();
 ```
 
@@ -176,13 +176,20 @@ class MailingSelection extends Selection
 }
 ```
 
-Pass the selection to `filters()` to apply both filters to the query.
+Pass the selection to `filter()` to apply both filters along with the model's URL filters and sorting.
 
 ```php
 use App\Models\User;
 use App\Orchid\Layouts\MailingSelection;
 
-User::filters(MailingSelection::class)->simplePaginate();
+User::filter(MailingSelection::class)->simplePaginate();
+```
+
+To apply only the filters in the selection, use `filterOnly()`. The email field still works,
+but Orchid skips the model's automatic column filters and sorting.
+
+```php
+User::filterOnly(MailingSelection::class)->simplePaginate();
 ```
 
 ### Displaying on a Screen
@@ -294,11 +301,10 @@ Example: `?filter[title]=hello` applies `ILIKE` on the `title` column.
 > **Note.** `ILike` is intended for PostgreSQL. On MySQL, use `Like` (which is case-insensitive by default with typical
 > collations).
 
-Once you have specified the list, using automatic filtering is straightforward. Simply call the `filters()` method, for
-example:
+Call `filter()` before paginating the results.
 
 ```php
-Post::filters()->paginate();
+Post::filter()->paginate();
 ```
 
 Orchid applies the allowed filters from the HTTP request before paginating the results.
@@ -314,13 +320,13 @@ $model->where('id', '=', 1);
 ```
 
 You can also choose a filter for a single query. Each example below shows an independent call
-to `filters()` and the equivalent Eloquent condition.
+to `filter()` and the equivalent Eloquent condition.
 
 To find records whose name contains the letter “A”, use `Like`.
 
 ```php
 // http://example.com/demo?filter[name]=A
-Post::filters(filterableBy: ['name' => Like::class]);
+Post::filter(filterableBy: ['name' => Like::class]);
 
 // Equivalent Eloquent condition
 $model->whereLike('name', '%A%');
@@ -330,7 +336,7 @@ To select several IDs, use `WhereIn` for `id` on this query.
 
 ```php
 // http://example.com/demo?filter[id]=1,2,3,4,5
-Post::filters(filterableBy: ['id' => WhereIn::class]);
+Post::filter(filterableBy: ['id' => WhereIn::class]);
 
 // Equivalent Eloquent condition
 $model->whereIn('id', [1, 2, 3, 4, 5]);
@@ -341,7 +347,7 @@ Both endpoints are included.
 
 ```php
 // http://example.com/demo?filter[id][min]=1&filter[id][max]=5
-Post::filters(filterableBy: ['id' => WhereMinMax::class]);
+Post::filter(filterableBy: ['id' => WhereMinMax::class]);
 
 // Equivalent Eloquent conditions
 $model->where('id', '>=', 1)
@@ -352,7 +358,7 @@ $model->where('id', '>=', 1)
 
 ```php
 // http://example.com/demo?filter[id][]=1&filter[id][]=2&filter[id][]=3
-Post::filters(filterableBy: ['id' => WhereIn::class]);
+Post::filter(filterableBy: ['id' => WhereIn::class]);
 
 // Equivalent Eloquent condition
 $model->whereIn('id', [1, 2, 3]);
@@ -411,7 +417,7 @@ from the column. For example, if `User` has a `profile()` relationship, add `pro
 ])]
 ```
 
-With `?filter[profile.city]=Paris`, `User::filters()` returns only users whose profile lists Paris as their city.
+With `?filter[profile.city]=Paris`, `User::filter()` returns only users whose profile lists Paris as their city.
 
 > See [Filtering a table](/en/docs/table/#filtration) to display the city and add a search field to its heading.
 
@@ -441,11 +447,11 @@ class Post extends Model
 }
 ```
 
-Once you have defined the allowed sortable columns, you can easily enable sorting by calling the `filters()` method.
+Call `filter()` to apply the requested sort order.
 This method will handle the sorting based on the provided HTTP parameter. For instance:
 
 ```php
-Post::filters()->paginate();
+Post::filter()->paginate();
 ```
 
 Now, when you make an HTTP request, the sorting behavior will be as follows:
@@ -482,13 +488,13 @@ you to set a default column for sorting when no specific sorting parameter is pr
 example:
 
 ```php
-Post::filters()->defaultSort('id')->paginate();
+Post::filter()->defaultSort('id')->paginate();
 ```
 
 You can also specify the sort direction as a second parameter. For instance:
 
 ```php
-Post::filters()->defaultSort('id', 'desc')->paginate();
+Post::filter()->defaultSort('id', 'desc')->paginate();
 ```
 
 ### Filters and sorts for a single query
@@ -500,7 +506,7 @@ column here without exposing it on other screens.
 ```php
 $users = User::query()
     ->withCount('posts')
-    ->filters(
+    ->filter(
         filterableBy: ['name' => Like::class],
         sortableBy: ['name', 'posts_count'],
     )
@@ -511,13 +517,13 @@ Use `?filter[name]=Alex&sort=-posts_count` to find users whose names contain Ale
 those who have the most posts.
 
 Each argument replaces the corresponding model list for this query. Omit an argument to keep
-the model's list, or pass `[]` to disable it. For example, `filters(sortableBy: ['posts_count'])`
+the model's list, or pass `[]` to disable it. For example, `filter(sortableBy: ['posts_count'])`
 keeps the model's filters and allows sorting only by post count.
 
 ### Using a specific request
 
-By default, `filters()` reads the current Laravel request. To use a different request, pass it to
-`HttpFilter`. Orchid reads the filter values and sort order when you call `filters()`, so changes
+By default, `filter()` reads the current Laravel request. To use a different request, pass it to
+`HttpFilter`. Orchid reads the filter values and sort order when you call `filter()`, so changes
 made to the request before that call take effect.
 
 ```php
@@ -527,10 +533,10 @@ $filter = new HttpFilter($request);
 
 $request->merge(['sort' => '-created_at']);
 
-$posts = Post::filters(httpFilter: $filter)->get();
+$posts = Post::filter(httpFilter: $filter)->get();
 ```
 
-Column filters and custom filters passed to `filters()`, including those in a selection, share
+Column filters and custom filters passed to `filter()`, including those in a selection, share
 the same request. Use `$this->request->header('X-Locale')` in a custom filter to read a header.
 Changes to the request are visible to subsequent filters.
 
@@ -557,7 +563,7 @@ Allow filtering and sorting by city on the `User` model.
 #[SortableBy(['metadata->city'])]
 ```
 
-With `?filter[metadata->city]=Paris`, `User::filters()` returns users from Paris.
+With `?filter[metadata->city]=Paris`, `User::filter()` returns users from Paris.
 Use `?sort=metadata->city` to sort users by city.
 
 To display the city in a table, cast `metadata` to an `array` on the model and use the same path in `TD::make()`.
@@ -587,10 +593,11 @@ inside an `address` object.
 ```
 
 Follow the keys in order to get `metadata->address->city`.
-For this query only, allow users to search by part of the city name and sort by city.
+Use `filterOnly()` to allow users to search and sort by city without inheriting the model's other filters or sorts.
+If you omit `sortableBy`, no sorting from the URL is applied.
 
 ```php
-$users = User::query()->filters(
+$users = User::query()->filterOnly(
     filterableBy: ['metadata->address->city' => Like::class],
     sortableBy: ['metadata->address->city'],
 );
