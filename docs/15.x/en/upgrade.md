@@ -117,14 +117,29 @@ Update imports, filter declarations and the parent class of custom column filter
 Use the exact casing `ILike` for PSR-4 autoloading. Existing URLs still work.
 `WhereDateBetween` accepts `start` and `end`, and `WhereMinMax` accepts `min` and `max`.
 
+## Screen filters
+
+If your filter extends `Filter`, update its import. Your class can stay in `app/Orchid/Filters`.
+
+```diff
+- use Orchid\Filters\Filter;
++ use Orchid\Screen\Filter;
+```
+
+Update the same import in any published `stubs/orchid/platform/filters.stub`.
+For filters that only change the query, you may extend `Orchid\Filters\QueryFilter` directly.
+
+Use `QueryFilter` for parameters that accept both kinds of filter.
+In existing [selections](/en/docs/filters#selection), you can remove `@return Filter[]` and the unused
+`Filter` import to inherit the return type from `Selection`.
+
+If you published `selection.stub`, import `Orchid\Filters\QueryFilter` and replace `@return Filter[]`
+with `@return iterable<QueryFilter|class-string<QueryFilter>>`. This allows both instances and class names.
+
 ## Column filters on screens
 
-`ColumnFilter` now extends `Orchid\Filters\QueryFilter`. A [selection](/en/docs/filters#selection)
-still applies column filters to the query, but it only renders fields from `Orchid\Filters\Filter`.
-Use `QueryFilter` in type hints that accept both kinds of filter.
-
-If your selection's `filters()` method declares `@return Filter[]`, remove the annotation to inherit
-the return type from `Selection`. The inherited type allows filter instances, class names or both.
+`ColumnFilter` now extends `QueryFilter`. A selection still applies column filters to the query,
+but only subclasses of `Orchid\Screen\Filter` can add fields.
 
 If you only use `Where` or `Like` in `FilterableBy`, keep those entries. To show a field in a table
 header, configure it with `TD::filter()`.
@@ -137,8 +152,8 @@ remove the constructor that passed `status` to `Where` and move the condition in
 namespace App\Orchid\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
 use Orchid\Screen\Fields\Select;
+use Orchid\Screen\Filter;
 
 class StatusFilter extends Filter
 {

@@ -31,8 +31,10 @@ See [Handling HTTP Parameters](#handling-http-parameters) to allow these paramet
 
 ## Writing a Filter
 
-Extend `Orchid\Filters\Filter` to add a field to a screen. For example, to let users search by email,
-create an `EmailFilter`.
+Extend `Orchid\Screen\Filter` to add a field to a screen. If you only need to change the query,
+extend `Orchid\Filters\QueryFilter`.
+
+To add an email search field, create an `EmailFilter`.
 
 ```shell
 php artisan orchid:filter EmailFilter
@@ -44,8 +46,8 @@ In `app/Orchid/Filters/EmailFilter.php`, define the field in `display()` and the
 namespace App\Orchid\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
 use Orchid\Screen\Fields\Input;
+use Orchid\Screen\Filter;
 
 class EmailFilter extends Filter
 {
@@ -93,10 +95,10 @@ Customer::filters($filters)
     ->simplePaginate();
 ```
 
-### Running the Filter Always
+### Filters Without Fields
 
-If a filter only changes the query, extend `Orchid\Filters\QueryFilter`. For example, you can limit
-a mailing list to users who have verified their email address.
+A `QueryFilter` can limit a mailing list to users who have verified their email address.
+This filter runs without any input from the user.
 
 ```php
 namespace App\Orchid\Filters;
@@ -151,7 +153,9 @@ unverified users and let you search the remaining users by email.
 php artisan orchid:selection MailingSelection
 ```
 
-List both filters in the generated `filters()` method.
+The generated `filters()` method declares `@return iterable<QueryFilter|class-string<QueryFilter>>`.
+You can return filter instances, class names or both. Since `Orchid\Screen\Filter` extends `QueryFilter`,
+both filters belong in the same selection.
 
 ```php
 namespace App\Orchid\Layouts;

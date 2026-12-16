@@ -28,8 +28,10 @@ description: Фильтры помогают пользователю быстр
 
 ## Классический фильтр
 
-Чтобы добавить поле на экран, создайте фильтр на основе `Orchid\Filters\Filter`.
-Например, для поиска пользователей по адресу электронной почты создадим `EmailFilter`.
+Чтобы добавить поле на экран, наследуйте фильтр от `Orchid\Screen\Filter`.
+Если нужно только изменить запрос, используйте `Orchid\Filters\QueryFilter`.
+
+Создадим фильтр для поиска пользователей по адресу электронной почты.
 
 ```shell
 php artisan orchid:filter EmailFilter
@@ -41,8 +43,8 @@ php artisan orchid:filter EmailFilter
 namespace App\Orchid\Filters;
 
 use Illuminate\Database\Eloquent\Builder;
-use Orchid\Filters\Filter;
 use Orchid\Screen\Fields\Input;
+use Orchid\Screen\Filter;
 
 class EmailFilter extends Filter
 {
@@ -76,8 +78,8 @@ User::filters([EmailFilter::class])->simplePaginate();
 
 ### Фильтры без полей
 
-Если фильтр только меняет запрос, унаследуйте его от `Orchid\Filters\QueryFilter`.
-Например, включим в рассылку только тех пользователей, которые подтвердили адрес электронной почты.
+С помощью `QueryFilter` включим в рассылку только тех пользователей, которые подтвердили
+адрес электронной почты. Этому фильтру не нужны данные из формы.
 
 ```php
 namespace App\Orchid\Filters;
@@ -134,7 +136,9 @@ public function value(): string
 php artisan orchid:selection MailingSelection
 ```
 
-Перечислите оба фильтра в методе `filters()` созданного класса.
+В сгенерированном методе `filters()` аннотация `@return iterable<QueryFilter|class-string<QueryFilter>>`
+разрешает возвращать экземпляры фильтров и имена классов. Включим в группу оба фильтра,
+поскольку `Orchid\Screen\Filter` наследует `QueryFilter`.
 
 ```php
 namespace App\Orchid\Layouts;

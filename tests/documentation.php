@@ -108,11 +108,25 @@ $check(str_contains($preview->filter('#docs-version option[selected]')->text(), 
 foreach (['en', 'ru'] as $locale) {
     foreach ([
         'presenters' => ['UsePresenter', 'Presentable'],
-        'filters'    => ['FilterableBy', 'SortableBy', 'QueryFilter', 'MailingSelection'],
+        'filters'    => [
+            'FilterableBy',
+            'SortableBy',
+            'use Orchid\\Filters\\QueryFilter;',
+            'use Orchid\\Screen\\Filter;',
+            'MailingSelection',
+            '@return iterable<QueryFilter|class-string<QueryFilter>>',
+        ],
         'field'      => ['KeyValue', 'BlockEditor', 'Repeater'],
         'charts'     => ['labels', 'datasets'],
         'side-menu'  => ['SideMenu', 'navigations'],
-        'upgrade'    => ['UUID', 'Permissions', 'ColumnFilter', 'filter.status'],
+        'upgrade'    => [
+            'UUID',
+            'Permissions',
+            'ColumnFilter',
+            'filter.status',
+            '- use Orchid\\Filters\\Filter;',
+            '+ use Orchid\\Screen\\Filter;',
+        ],
     ] as $article => $terms) {
         $path = "/$locale/docs/15.x/$article";
         $page = new Crawler($get($path));

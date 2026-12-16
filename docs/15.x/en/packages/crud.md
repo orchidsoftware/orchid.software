@@ -208,44 +208,34 @@ You can learn more on the Laravel [validation page](https://laravel.com/docs/val
 
 ## Defining Filters
 
-Each resource contains a `filters` method. Which expects you to return a list of class names that should be rendered
-and, if necessary, swapped out for the viewed model.
+Use the `filters()` method to list the filters available on a resource. For example, create a
+[screen filter](/en/docs/filters#writing-a-filter) to search by email.
 
-```php
-/**
- * Get the filters available for the resource.
- *
- * @return array
- */
-public function filters(): array
-{
-    return [];
-}
+```shell
+php artisan orchid:filter EmailFilter
 ```
 
-To create a new filter, there is a command:
-
-```bash
-php artisan orchid:filter QueryFilter
-```
-
-This will create a class filter in the `app/Http/Filters` folder. To use filters in your own resource, you need:
+Define the field and query in `app/Orchid/Filters/EmailFilter.php`, then add the filter to your resource.
 
 ```php
+use App\Orchid\Filters\EmailFilter;
+
 public function filters(): array
 {
     return [
-        QueryFilter::class
+        EmailFilter::class,
     ];
 }
 ```
 
-We already offer some prepared filters:
+Orchid CRUD also provides two built-in filters.
 
 - `Orchid\Crud\Filters\DefaultSorted` - Setting default column sorting
 - `Orchid\Crud\Filters\WithTrashed` - To display deleted records
 
 ```php
+use Orchid\Crud\Filters\DefaultSorted;
+
 public function filters(): array
 {
     return [
@@ -253,8 +243,6 @@ public function filters(): array
     ];
 }
 ```
-
-You can learn more on the Orchid [filtration page](https://orchid.software/en/docs/filters/#eloquent-filter).
 
 ## Navigation
 
