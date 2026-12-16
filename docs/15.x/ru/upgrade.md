@@ -117,6 +117,26 @@ class Post extends Model
 Для автозагрузки по PSR-4 соблюдайте регистр в имени `ILike`. Менять URL не нужно.
 `WhereDateBetween` по-прежнему принимает `start` и `end`, а `WhereMinMax` — `min` и `max`.
 
+## Параметры собственных фильтров
+
+Orchid больше не читает свойство `$parameters`. Если в фильтре указано только `public $parameters = ['email'];`,
+он теперь сработает даже без `email` в запросе. Чтобы сохранить прежнее поведение, удалите свойство
+и перенесите ключи в метод `parameters()`.
+
+```php
+public function parameters(): array
+{
+    return ['email'];
+}
+```
+
+По умолчанию `Filter::parameters()` возвращает `[]`. Если фильтр должен срабатывать при каждом запросе,
+метод можно опустить. В `ColumnFilter` он уже реализован для указанной колонки.
+
+В существующих методах замените тип результата `?array` на `array`, а `return null;` на `return [];`.
+Проверьте фильтры, созданные командой `orchid:filter`, и файл `stubs/orchid/platform/filters.stub`,
+если вы публиковали шаблоны.
+
 ## Локальные scopes
 
 Scopes Orchid используют атрибут Laravel `Scope`. Вызовы `Post::filters()` и `User::countByDays()` сохраняются.

@@ -47,10 +47,10 @@ use Orchid\Screen\Fields\Input;
 
 class QueryFilter extends Filter
 {
-    /**
-     * @var array
-     */
-    public $parameters = ['query'];
+    public function parameters(): array
+    {
+        return ['query'];
+    }
 
     /**
      * @param Builder $builder
@@ -78,8 +78,27 @@ class QueryFilter extends Filter
 }
 ```
 
-Фильтр сработает при наличии хотя бы одного параметра, указанного в массиве `$parameters`. Если массив будет пуст, то
-фильтр будет работать при каждом запросе.
+По умолчанию Orchid применяет фильтр при каждом запросе. Например, чтобы показать только пользователей,
+которые подтвердили адрес электронной почты, достаточно реализовать `run()`.
+
+```php
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Filter;
+
+class VerifiedUsersFilter extends Filter
+{
+    public function run(Builder $builder): Builder
+    {
+        return $builder->whereNotNull('email_verified_at');
+    }
+}
+```
+
+Если фильтр должен зависеть от параметров запроса, переопределите `parameters()`.
+Фильтр сработает, когда в запросе есть хотя бы один из указанных ключей.
+Например, `QueryFilter` срабатывает только при наличии `query`.
+
+Если `display()` возвращает пустой массив, фильтр скрыт в интерфейсе. На условия его применения это не влияет.
 
 > **Примечание.** Вы можете использовать одни и те же фильтры для разных моделей.
 
@@ -92,6 +111,20 @@ use App\Orchid\Filters\QueryFilter;
 
 Model::filters([QueryFilter::class])->simplePaginate();
 ```
+
+### Маски параметров
+
+Допустим, в форме можно указать несколько адресов. Чтобы фильтр сработал при наличии поля `city`
+хотя бы в одном адресе, укажите `*` вместо индекса массива.
+
+```php
+public function parameters(): array
+{
+    return ['addresses.*.city'];
+}
+```
+
+Если в запросе есть `addresses[0][city]`, `addresses[1][city]` или оба поля, Orchid вызовет `run()` один раз.
 
 ## Selection
 

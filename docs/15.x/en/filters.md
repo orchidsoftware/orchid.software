@@ -54,7 +54,7 @@ class EmailFilter extends Filter
     /**
      * The array of matched parameters.
      */
-    public function parameters(): ?array
+    public function parameters(): array
     {
         return ['email'];
     }
@@ -115,39 +115,40 @@ Customer::filters($filters)
 
 ### Running the Filter Always
 
-By default, filters are applied only when the corresponding parameters are specified. However, if you want a filter to
-run on every request, you can return an empty array from the `parameters()` method (or set the public `$parameters`
-property to an empty array). This way, the filter will be applied to all queries. For instance:
+By default, Orchid applies a filter on every request. To list users who have verified their email address,
+you only need to implement `run()`.
 
 ```php
-public function parameters(): ?array
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\Filter;
+
+class VerifiedUsersFilter extends Filter
 {
-    return [];
+    public function run(Builder $builder): Builder
+    {
+        return $builder->whereNotNull('email_verified_at');
+    }
 }
 ```
 
-Additionally, if the array returned by the `display` method is empty, the filter will not appear in the interface but
-will still remain functional in queries. This allows for flexible configurations where certain filters operate silently
-in the background.
+To run a filter only when the request contains at least one of the keys you specify, override `parameters()`.
+For example, `EmailFilter` runs only when the request includes `email`.
+
+An empty `display()` array hides the filter from the interface without changing when it runs.
 
 ### Parameter Patterns
 
-Filter provides the capability to define parameter patterns using a convenient syntax. This allows you to create custom
-patterns and perform advanced filtering based on specific patterns. For example:
+If your form accepts multiple addresses, you may use `*` in place of the array index to match
+the `city` field in any address.
 
 ```php
-/**
- * The array of matched parameters.
- *
- * @var null|array
- */
-public $parameters = [
-    'pattern.*',
-];
+public function parameters(): array
+{
+    return ['addresses.*.city'];
+}
 ```
 
-In the above example, the filter will match any parameter that follows the pattern `pattern.*`. This allows you to
-handle a wide range of dynamic parameters in your filters.
+Orchid calls `run()` once if the request includes `addresses[0][city]`, `addresses[1][city]`, or both.
 
 ### Customizing Filter Display Values
 
