@@ -132,11 +132,11 @@ class Post extends Model
 | Прежний класс | Новый класс |
 | --- | --- |
 | `Orchid\Filters\BaseHttpEloquentFilter` | `Orchid\Filters\ColumnFilter` |
-| `Orchid\Filters\Types\Ilike` | `Orchid\Filters\Types\ILike` |
+| `Orchid\Filters\Types\Ilike` | `Orchid\Filters\Types\Like` |
 | `Orchid\Filters\Types\WhereDateStartEnd` | `Orchid\Filters\Types\WhereDateBetween` |
 | `Orchid\Filters\Types\WhereMaxMin` | `Orchid\Filters\Types\WhereMinMax` |
 
-Для автозагрузки по PSR-4 соблюдайте регистр в имени `ILike`. Менять URL не нужно.
+Замените `ILike` на `Like`. В PostgreSQL Laravel сам использует `ILIKE`. Менять URL не нужно.
 `WhereDateBetween` по-прежнему принимает `start` и `end`, а `WhereMinMax` — `min` и `max`.
 
 ## Фильтры на экране
@@ -218,7 +218,7 @@ class StatusFilter extends Filter
 Переименуйте `isApply()` в `shouldApply()` в фильтрах и во всех местах вызова.
 Проверьте также вызовы `parent::isApply()` и опубликованные шаблоны `Selection`.
 
-Только `Orchid\Screen\Filter` использует `parameters()`. Замените свойство `$parameters` методом.
+В фильтрах запроса и экранных фильтрах замените свойство `$parameters` методом.
 
 ```php
 public function parameters(): array
@@ -228,22 +228,23 @@ public function parameters(): array
 ```
 
 Замените тип результата `?array` на `array`, а `return null;` на `return [];`. По умолчанию метод возвращает
-пустой массив. Если экранный фильтр срабатывает всегда, метод можно опустить. Проверьте фильтры, созданные
+пустой массив. Если фильтр срабатывает всегда, метод можно опустить. Проверьте фильтры, созданные
 командой `orchid:filter`, и файл `stubs/orchid/platform/filters.stub`, если вы публиковали шаблоны.
 
-Если фильтр наследует `QueryFilter` напрямую, перенесите условие в `shouldApply()`.
-Если оставить только `parameters()`, фильтр будет срабатывать при каждом запросе.
+### Собственные фильтры колонок
 
-```php
-public function shouldApply(): bool
-{
-    return $this->matches('email', 'contacts.*.email');
-}
-```
+В наследниках `ColumnFilter` перенесите условие из `run()` или замыкания `applyToColumn()` в метод
+`protected function apply(Builder $query, string $column): void`. Используйте переданную колонку и добавляйте
+условия прямо в запрос. Связи и пути JSON обработает Orchid. См. [пример фильтра](/ru/docs/filters).
 
-Фильтр колонки срабатывает, если `getHttpValue()` возвращает значение, отличное от `null`.
-Если в наследнике `ColumnFilter` метод `parameters()` задавал отдельный обязательный ключ,
-проверьте его в `shouldApply()`. Это особенно важно, если `getHttpValue()` возвращает значение по умолчанию.
+Если ключ из `parameters()` есть в запросе, фильтру колонки всё равно нужно значение, отличное от `null`.
+Чтобы читать его из другого поля, переопределите `getHttpValue()`. Если вы использовали `applyRange()`,
+перенесите сравнения в `apply()`, а пустые диапазоны пропускайте в `shouldApply()`, чтобы не добавлять
+лишнюю проверку существования связи.
+
+При неверном формате параметров встроенные фильтры колонок возвращают HTTP 400.
+Передавайте одно значение в `Like` и `Where`, плоский список или строку через запятую в `WhereIn`
+и ровно два значения в `WhereBetween`.
 
 ## Локальные scopes
 

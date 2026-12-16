@@ -100,8 +100,10 @@ class VerifiedUsersFilter extends QueryFilter
 }
 ```
 
-По умолчанию `QueryFilter` срабатывает при каждом запросе. Чтобы пользователь мог включить фильтр
-с помощью `?verified=1`, добавьте в `VerifiedUsersFilter` метод `shouldApply()`.
+По умолчанию фильтр применяется при каждом запросе. Чтобы проверять наличие ключа, укажите его в `parameters()`.
+Например, `return ['verified'];` подходит и для `?verified=1`, и для `?verified=0`.
+
+Чтобы включать фильтр при `?verified=1` и пропускать его при `?verified=0`, добавьте метод `shouldApply()`.
 
 ```php
 public function shouldApply(): bool
@@ -112,18 +114,17 @@ public function shouldApply(): bool
 
 ### Маски параметров
 
-Метод `matches()` проверяет, есть ли в запросе хотя бы один из указанных ключей.
-Например, город можно указать в поле `city` или в любом из адресов.
+Если в `parameters()` несколько ключей, достаточно любого из них. Вместо индекса массива можно указать `*`.
+Например, город можно передать в поле `city` или в одном из адресов.
 
 ```php
-public function shouldApply(): bool
+public function parameters(): array
 {
-    return $this->matches('city', 'addresses.*.city');
+    return ['city', 'addresses.*.city'];
 }
 ```
 
 Даже если в запросе есть и `addresses[0][city]`, и `addresses[1][city]`, Orchid вызовет `run()` один раз.
-В экранных фильтрах те же маски можно использовать в `parameters()`.
 
 ### Подпись активного фильтра
 
@@ -203,13 +204,39 @@ public function layout(): array
 
 ### Фильтры колонок
 
-Фильтр колонки, например `Where`, срабатывает, когда `getHttpValue()` возвращает значение, отличное от `null`.
-Ноль и `false` тоже подходят. Чтобы читать значение из другого поля, переопределите `getHttpValue()`.
-Чтобы изменить условие применения фильтра, переопределите `shouldApply()`.
+Фильтр колонки, например `Where`, пропускает отсутствующее значение и `null`. Ноль и `false` допустимы.
+Чтобы читать значение из другого поля, переопределите `getHttpValue()`. Если вы также указали ключи
+в `parameters()`, запрос должен содержать хотя бы один из них.
 
 В `Selection` передайте экземпляр фильтра с именем
 колонки, например `new Where('status')`. Если вы уже указали тот же фильтр в атрибуте
 `FilterableBy` модели, не добавляйте его в группу, иначе условие попадёт в запрос дважды.
+
+#### Собственные фильтры колонок
+
+Чтобы использовать одно условие для разных колонок, унаследуйте фильтр от `ColumnFilter` и реализуйте `apply()`.
+Orchid обработает связи и пути JSON и передаст в метод нужную колонку.
+
+```php
+namespace App\Filters;
+
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\ColumnFilter;
+
+class AtLeast extends ColumnFilter
+{
+    protected function apply(Builder $query, string $column): void
+    {
+        $value = $this->getHttpValue();
+        abort_unless(is_numeric($value), 400, 'Expected a number.');
+
+        $query->where($column, '>=', $value);
+    }
+}
+```
+
+Укажите `#[FilterableBy(['rating' => AtLeast::class])]` на модели.
+Теперь запрос `?filter[rating]=4` вернёт публикации с рейтингом не ниже четырёх.
 
 ## Автоматическая HTTP фильтрация и сортировка
 
@@ -273,7 +300,9 @@ $model->whereIn('user_id', [1, 2, 3]);
 ```
 
 Фильтр `WhereIn` также принимает массив, например `?filter[user_id][]=1&filter[user_id][]=2`.
-Для точного совпадения используйте `Where`, а для поиска без учёта регистра в PostgreSQL — `ILike`.
+Для точного совпадения используйте `Where`, для поиска по части строки — `Like`.
+В PostgreSQL Laravel автоматически использует `ILIKE`. В MySQL чувствительность к регистру зависит от правил
+сравнения столбца.
 
 А если мы хотим найти публикации с рейтингом не ниже четырёх, созданные с начала года?
 У `WhereMinMax` и `WhereDateBetween` можно указать обе границы или любую из них.

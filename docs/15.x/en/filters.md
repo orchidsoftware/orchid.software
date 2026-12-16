@@ -119,8 +119,10 @@ class VerifiedUsersFilter extends QueryFilter
 }
 ```
 
-A `QueryFilter` runs on every request by default. To let users opt in with `?verified=1`,
-add `shouldApply()` to `VerifiedUsersFilter`.
+A query filter runs on every request by default. To require a request key, return it from `parameters()`.
+For example, `return ['verified'];` matches both `?verified=1` and `?verified=0`.
+
+To apply the filter only when the user opts in, add `shouldApply()` to `VerifiedUsersFilter`.
 
 ```php
 public function shouldApply(): bool
@@ -131,18 +133,17 @@ public function shouldApply(): bool
 
 ### Parameter Patterns
 
-Use `matches()` to check several request keys or match nested input. For example, a city filter
-can accept either `city` or the city of any address.
+List several keys in `parameters()` to match any of them. Use `*` in place of an array index.
+For example, a city filter can accept `city` or the city of any address.
 
 ```php
-public function shouldApply(): bool
+public function parameters(): array
 {
-    return $this->matches('city', 'addresses.*.city');
+    return ['city', 'addresses.*.city'];
 }
 ```
 
 Orchid calls `run()` once even when both `addresses[0][city]` and `addresses[1][city]` are present.
-Screen filters can use the same patterns in `parameters()`.
 
 ### Customizing Filter Display Values
 
@@ -224,8 +225,9 @@ Returning an empty array from `display()` hides the filter without changing when
 
 ### Column Filters
 
-A `ColumnFilter` such as `Where` runs when `getHttpValue()` returns a non-null value. Zero and `false`
-are valid values. Override `getHttpValue()` to read another input or `shouldApply()` to change when the filter runs.
+A column filter such as `Where` skips missing and null values. Zero and `false` are valid.
+Override `getHttpValue()` to read another input. If you also declare keys in `parameters()`,
+the request must contain at least one of them.
 
 To add a column filter to a selection, pass an instance
 such as `new Where('status')` so the filter knows which column to use. If the model already declares
@@ -241,6 +243,31 @@ public $template = self::TEMPLATE_LINE;
 ```
 
 You may also set `$template` to the name of a custom Blade view.
+
+#### Custom Column Filters
+
+To use the same condition on several columns, extend `ColumnFilter` and implement `apply()`.
+Orchid resolves relationships and JSON paths before passing the column to your method.
+
+```php
+namespace App\Filters;
+
+use Illuminate\Database\Eloquent\Builder;
+use Orchid\Filters\ColumnFilter;
+
+class AtLeast extends ColumnFilter
+{
+    protected function apply(Builder $query, string $column): void
+    {
+        $value = $this->getHttpValue();
+        abort_unless(is_numeric($value), 400, 'Expected a number.');
+
+        $query->where($column, '>=', $value);
+    }
+}
+```
+
+With `#[FilterableBy(['rating' => AtLeast::class])]`, the request `?filter[rating]=4` returns posts rated four or higher.
 
 ## Handling HTTP Parameters
 
@@ -305,16 +332,8 @@ For example, the following URL selects prices from 10 through 20, including both
 $model->whereBetween('price', [10, 20]);
 ```
 
-For case-insensitive search on PostgreSQL, use `ILike`:
-
-```php
-'title' => \Orchid\Filters\Types\ILike::class,
-```
-
-Example: `?filter[title]=hello` applies `ILIKE` on the `title` column.
-
-> **Note.** `ILike` is intended for PostgreSQL. On MySQL, use `Like` (which is case-insensitive by default with typical
-> collations).
+Use `Like` for substring searches. Laravel automatically uses `ILIKE` on PostgreSQL.
+On MySQL, case sensitivity depends on the column's collation.
 
 Call `filter()` before paginating the results.
 
