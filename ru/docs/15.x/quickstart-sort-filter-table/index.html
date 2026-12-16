@@ -484,7 +484,7 @@ Eloquent. Для того чтобы включить её, необходимо
     ];
 }
 </code></pre>
-<p>Теперь при вызове метода <code>filters()</code> Orchid применит сортировку из URL к запросу Eloquent.
+<p>Теперь при вызове метода <code>filter()</code> Orchid применит сортировку из URL к запросу Eloquent.
 В методе <code>query()</code> экрана <code>PostListScreen</code> это будет выглядеть следующим образом.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
  * Query data.
@@ -494,7 +494,7 @@ Eloquent. Для того чтобы включить её, необходимо
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">query</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [
-        <span class="hl-value">'posts'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>(),
+        <span class="hl-value">'posts'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>(),
     ];
 }
 </code></pre>

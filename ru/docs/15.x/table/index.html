@@ -608,10 +608,10 @@
 <a href="/ru/docs/15.x/filters#avtomaticeskaia-http-filtraciia-i-sortirovka">атрибутах модели</a>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'profile.city'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>();
 </code></pre>
-<p>В методе <code>query()</code> экрана вызовите <code>filters()</code>, чтобы применить фильтр и сортировку.
+<p>В методе <code>query()</code> экрана вызовите <code>filter()</code>, чтобы применить фильтр и сортировку.
 Загрузите профили вместе с пользователями через <code>with('profile')</code>, чтобы таблица могла
 показать город без отдельного запроса для каждой строки.</p>
-<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">with</span>(<span class="hl-value">'profile'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">with</span>(<span class="hl-value">'profile'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
 <h2><a href='#sirina' id='sirina'>Ширина</a></h2>
 <p>Управлять шириной ячейки можно используя метод <code>width</code>:</p>

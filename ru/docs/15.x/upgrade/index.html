@@ -463,6 +463,9 @@
                     <a href="#presenters">Presenters</a>
                 </li>
                             <li class="item" data-level="h2">
+                    <a href="#filtry-eloquent">Фильтры Eloquent</a>
+                </li>
+                            <li class="item" data-level="h2">
                     <a href="#url-filtry-i-sortirovka">URL-фильтры и сортировка</a>
                 </li>
                             <li class="item" data-level="h2">
@@ -599,6 +602,42 @@ Pivot вложений больше не требует собственного
 <p>Дочерняя модель наследует ближайшее объявление. <code>presenter(OtherPresenter::class)</code> переопределяет один вызов.
 Без объявления или аргумента <code>presenter()</code> выбрасывает исключение. Проверьте presenter, которые перенаправляли
 методы модели. См. <a href="/ru/docs/15.x/presenters">presenters</a> и <a href="/ru/docs/15.x/global-search">контракт поиска</a>.</p>
+<h2><a href='#filtry-eloquent' id='filtry-eloquent'>Фильтры Eloquent</a></h2>
+<p>В моделях и запросах Eloquent замените <code>filters()</code> на <code>filter()</code>. Оставьте <code>Selection::filters()</code>
+и метод <code>filters()</code> в ресурсах CRUD без изменений.</p>
+<table>
+<thead>
+<tr>
+<th>Было</th>
+<th>Стало</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Post::filters()</code></td>
+<td><code>Post::filter()</code></td>
+</tr>
+<tr>
+<td><code>Post::filters($filters)</code></td>
+<td><code>Post::filter($filters)</code></td>
+</tr>
+<tr>
+<td><code>Post::filtersApply($filters)</code></td>
+<td><code>Post::filterOnly($filters)</code></td>
+</tr>
+<tr>
+<td><code>Post::filtersApplySelection(PostSelection::class)</code></td>
+<td><code>Post::filterOnly(PostSelection::class)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Метод <code>filter()</code> учитывает фильтры колонок и сортировку из URL. Метод <code>filterOnly()</code> применяет
+только переданные фильтры. Вызовы <code>filtersApply()</code> без аргументов можно удалить.</p>
+<p>Если вы используете именованные аргументы, замените <code>kit:</code> и <code>class:</code> на <code>filters:</code>.
+Проверьте, нет ли в моделях или построителях запросов собственных методов
+<code>filter()</code>, <code>filterOnly()</code>, <code>scopeFilter()</code> или <code>scopeFilterOnly()</code>.</p>
+<p>Orchid больше не вызывает <code>getOptionsFilter()</code>. Перенесите постоянные списки в атрибуты, описанные ниже.
+Если список зависит от запроса, передайте его в <code>filter()</code> через аргументы <code>filterableBy:</code> и <code>sortableBy:</code>.</p>
 <h2><a href='#url-filtry-i-sortirovka' id='url-filtry-i-sortirovka'>URL-фильтры и сортировка</a></h2>
 <p>Замените <code>$allowedFilters</code> и <code>$allowedSorts</code> атрибутами класса:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
@@ -720,8 +759,9 @@ Pivot вложений больше не требует собственного
 Проверьте фильтры, созданные командой <code>orchid:filter</code>, и файл <code>stubs/orchid/platform/filters.stub</code>,
 если вы публиковали шаблоны.</p>
 <h2><a href='#lokalnye-scopes' id='lokalnye-scopes'>Локальные scopes</a></h2>
-<p>Scopes Orchid используют атрибут Laravel <code>Scope</code>. Вызовы <code>Post::filters()</code> и <code>User::countByDays()</code> сохраняются.
-Переведите собственные переопределения <code>scope...</code> и прямые вызовы родителей на новые имена методов:</p>
+<p>Локальные области запросов Orchid теперь используют атрибут Laravel <code>Scope</code>.
+Вызовы вроде <code>User::countByDays()</code> сохраняются. Обновите переопределения и вызовы родительских методов.
+Например, вместо <code>scopeFilters()</code> используйте <code>filter()</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Illuminate\Database\Eloquent\Attributes\<span class="hl-type">Scope</span>;
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Builder</span>;
 

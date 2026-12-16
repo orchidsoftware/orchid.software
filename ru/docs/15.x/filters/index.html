@@ -567,11 +567,11 @@
     }
 }
 </code></pre>
-<p>Добавьте трейт <code>Orchid\Filters\Filterable</code> в модель и передайте фильтр в <code>filters()</code>.</p>
+<p>Добавьте трейт <code>Orchid\Filters\Filterable</code> в модель и передайте фильтр в <code>filter()</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Models\<span class="hl-type">User</span>;
 <span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">EmailFilter</span>;
 
-<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>([<span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
+<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>([<span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <h3><a href='#filtry-bez-polei' id='filtry-bez-polei'>Фильтры без полей</a></h3>
 <p>С помощью <code>QueryFilter</code> включим в рассылку только тех пользователей, которые подтвердили
@@ -633,11 +633,14 @@
     }
 }
 </code></pre>
-<p>Передайте группу в <code>filters()</code>, чтобы применить оба фильтра к запросу.</p>
+<p>Метод <code>filter()</code> применит оба фильтра группы вместе с фильтрами колонок и сортировкой из URL.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Models\<span class="hl-type">User</span>;
 <span class="hl-keyword">use</span> App\Orchid\Layouts\<span class="hl-type">MailingSelection</span>;
 
-<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
+<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
+</code></pre>
+<p>Чтобы применить только фильтры группы, вызовите <code>filterOnly()</code>. Поиск по почте продолжит работать, а фильтры колонок и сортировка модели из URL применяться не будут.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filterOnly</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <p>Чтобы показать поле поиска, добавьте ту же группу на <a href="/ru/docs/15.x/screens">экран</a>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Layouts\<span class="hl-type">MailingSelection</span>;
@@ -694,8 +697,8 @@
     <span class="hl-keyword">use</span> <span class="hl-type">Filterable</span>;
 }
 </code></pre>
-<p>Теперь вызовите метод <code>filters()</code> при построении запроса.</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+<p>Теперь вызовите метод <code>filter()</code> при построении запроса.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
 <p>Посмотрим, как параметры из адресной строки влияют на запрос к базе данных.
 Если пользователь помнит лишь часть текста, ему достаточно ввести её в поле поиска.</p>
@@ -724,7 +727,7 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</sp
     <span class="hl-value">'profile.city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 ])]
 </code></pre>
-<p>Теперь <code>User::filters()</code> выберет пользователей из Парижа по запросу <code>?filter[profile.city]=Paris</code>.</p>
+<p>Теперь <code>User::filter()</code> выберет пользователей из Парижа по запросу <code>?filter[profile.city]=Paris</code>.</p>
 <p>Вернёмся к модели <code>Post</code>. Чтобы отсортировать публикации по убыванию, добавьте <code>-</code> перед именем колонки.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?sort=content</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</span>(<span class="hl-value">'content'</span>, <span class="hl-value">'asc'</span>);
@@ -758,7 +761,7 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</
 по ней только на этом экране.</p>
 <pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">withCount</span>(<span class="hl-value">'posts'</span>)
-    <span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>(
         <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
         <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'name'</span>, <span class="hl-value">'posts_count'</span>],
     )
@@ -767,20 +770,20 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</
 <p>По запросу <code>?filter[name]=Alex&amp;sort=-posts_count</code> вы получите пользователей, чьи имена содержат
 Alex. Первыми будут пользователи с наибольшим количеством публикаций.</p>
 <p>Каждый аргумент заменяет соответствующий список модели только для этого запроса. Пропустите
-аргумент, чтобы сохранить список модели, или передайте <code>[]</code>, чтобы его отключить. Например, <code>filters(sortableBy: ['posts_count'])</code> сохраняет фильтры модели и разрешает сортировку только
+аргумент, чтобы сохранить список модели, или передайте <code>[]</code>, чтобы его отключить. Например, <code>filter(sortableBy: ['posts_count'])</code> сохраняет фильтры модели и разрешает сортировку только
 по количеству публикаций.</p>
 <h3><a href='#peredaca-http-zaprosa' id='peredaca-http-zaprosa'>Передача HTTP-запроса</a></h3>
-<p>По умолчанию <code>filters()</code> использует текущий HTTP-запрос Laravel. Чтобы выбрать другой запрос, передайте его в <code>HttpFilter</code>. Orchid читает значения фильтров и порядок сортировки при вызове
-<code>filters()</code>, поэтому учитывает изменения, внесённые после создания <code>HttpFilter</code>.</p>
+<p>По умолчанию <code>filter()</code> использует текущий HTTP-запрос Laravel. Чтобы выбрать другой запрос, передайте его в <code>HttpFilter</code>. Orchid читает значения фильтров и порядок сортировки при вызове
+<code>filter()</code>, поэтому учитывает изменения, внесённые после создания <code>HttpFilter</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">HttpFilter</span>;
 
 $filter <span class="hl-operator">=</span> <span class="hl-constant">new</span> <span class="hl-type">HttpFilter</span>($request);
 
 $request<span class="hl-delimeter">-&gt;</span><span class="hl-function">merge</span>([<span class="hl-value">'sort'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'-created_at'</span>]);
 
-$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">httpFilter</span>: $filter)<span class="hl-delimeter">-&gt;</span><span class="hl-function">get</span>();
+$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-argument">httpFilter</span>: $filter)<span class="hl-delimeter">-&gt;</span><span class="hl-function">get</span>();
 </code></pre>
-<p>Фильтры колонок и пользовательские фильтры, переданные в <code>filters()</code> напрямую или через
+<p>Фильтры колонок и пользовательские фильтры, переданные в <code>filter()</code> напрямую или через
 <code>Selection</code>, получают один и тот же HTTP-запрос. В пользовательском фильтре можно прочитать
 заголовок через <code>$this-&gt;request-&gt;header('X-Locale')</code>. Если фильтр изменит запрос, следующие
 фильтры увидят изменения.</p>
@@ -800,7 +803,7 @@ $posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span
 <pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'metadata-&gt;city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
 #[<span class="hl-function">SortableBy</span>([<span class="hl-value">'metadata-&gt;city'</span>])]
 </code></pre>
-<p>Теперь по запросу <code>?filter[metadata-&gt;city]=Paris</code> метод <code>User::filters()</code> выберет пользователей из Парижа.
+<p>Теперь по запросу <code>?filter[metadata-&gt;city]=Paris</code> метод <code>User::filter()</code> выберет пользователей из Парижа.
 Параметр <code>?sort=metadata-&gt;city</code> отсортирует пользователей по городу.</p>
 <p>Чтобы вывести город в таблице, приведите <code>metadata</code> к типу <code>array</code> в модели и укажите тот же путь в <code>TD::make()</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'metadata-&gt;city'</span>, <span class="hl-value">'Город'</span>)
@@ -820,8 +823,9 @@ $posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span
 }
 </code></pre>
 <p>Теперь путь к городу проходит через <code>address</code> и выглядит так — <code>metadata-&gt;address-&gt;city</code>.
-В этом примере разрешим поиск по части названия города и сортировку только для одного запроса.</p>
-<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+С помощью <code>filterOnly()</code> разрешим поиск и сортировку только по городу. Остальные настройки модели
+не применяются. Если пропустить <code>sortableBy</code>, Orchid проигнорирует сортировку из URL.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filterOnly</span>(
     <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'metadata-&gt;address-&gt;city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
     <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'metadata-&gt;address-&gt;city'</span>],
 );

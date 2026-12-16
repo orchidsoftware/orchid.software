@@ -583,11 +583,11 @@ refers to a relationship. The arrow in <code>metadata-&gt;city</code> selects <a
     }
 }
 </code></pre>
-<p>Add the <code>Orchid\Filters\Filterable</code> trait to your model, then pass the filter to <code>filters()</code>.</p>
+<p>Add the <code>Orchid\Filters\Filterable</code> trait to your model, then pass the filter to <code>filter()</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Models\<span class="hl-type">User</span>;
 <span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">EmailFilter</span>;
 
-<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>([<span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
+<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>([<span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <h3><a href='#using-filters-for-different-models' id='using-filters-for-different-models'>Using Filters for Different Models</a></h3>
 <p>You can reuse <code>EmailFilter</code> on any model that uses <code>Filterable</code> and has an <code>email</code> column.</p>
@@ -595,10 +595,10 @@ refers to a relationship. The arrow in <code>metadata-&gt;city</code> selects <a
     <span class="hl-type">EmailFilter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 ];
 
-<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>($filters)
+<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>($filters)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 
-<span class="hl-type">Customer</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>($filters)
+<span class="hl-type">Customer</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>($filters)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <h3><a href='#filters-without-fields' id='filters-without-fields'>Filters Without Fields</a></h3>
@@ -661,11 +661,14 @@ both filters belong in the same selection.</p>
     }
 }
 </code></pre>
-<p>Pass the selection to <code>filters()</code> to apply both filters to the query.</p>
+<p>Pass the selection to <code>filter()</code> to apply both filters along with the model’s URL filters and sorting.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Models\<span class="hl-type">User</span>;
 <span class="hl-keyword">use</span> App\Orchid\Layouts\<span class="hl-type">MailingSelection</span>;
 
-<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
+<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
+</code></pre>
+<p>To apply only the filters in the selection, use <code>filterOnly()</code>. The email field still works, but Orchid skips the model’s automatic column filters and sorting.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filterOnly</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <h3><a href='#displaying-on-a-screen' id='displaying-on-a-screen'>Displaying on a Screen</a></h3>
 <p>Add the same selection to your <a href="/en/docs/15.x/screens">screen</a> to display the email field.</p>
@@ -746,9 +749,8 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereBetw
 <p><strong>Note.</strong> <code>ILike</code> is intended for PostgreSQL. On MySQL, use <code>Like</code> (which is case-insensitive by default with typical
 collations).</p>
 </blockquote>
-<p>Once you have specified the list, using automatic filtering is straightforward. Simply call the <code>filters()</code> method, for
-example:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+<p>Call <code>filter()</code> before paginating the results.</p>
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
 <p>Orchid applies the allowed filters from the HTTP request before paginating the results.</p>
 <h4><a href='#query-examples' id='query-examples'>Query Examples</a></h4>
@@ -757,17 +759,17 @@ example:</p>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'='</span>, <span class="hl-number">1</span>);
 </code></pre>
 <p>You can also choose a filter for a single query. Each example below shows an independent call
-to <code>filters()</code> and the equivalent Eloquent condition.</p>
+to <code>filter()</code> and the equivalent Eloquent condition.</p>
 <p>To find records whose name contains the letter “A”, use <code>Like</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[name]=A</span>
-<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
+<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
 
 <span class="hl-comment">// Equivalent Eloquent condition</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike</span>(<span class="hl-value">'name'</span>, <span class="hl-value">'%A%'</span>);
 </code></pre>
 <p>To select several IDs, use <code>WhereIn</code> for <code>id</code> on this query.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[id]=1,2,3,4,5</span>
-<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'id'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereIn</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
+<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'id'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereIn</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
 
 <span class="hl-comment">// Equivalent Eloquent condition</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</span>(<span class="hl-value">'id'</span>, [<span class="hl-number">1</span>, <span class="hl-number">2</span>, <span class="hl-number">3</span>, <span class="hl-number">4</span>, <span class="hl-number">5</span>]);
@@ -775,7 +777,7 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</
 <p>If the user supplies a minimum and a maximum instead, use <code>WhereMinMax</code>.
 Both endpoints are included.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[id][min]=1&amp;filter[id][max]=5</span>
-<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'id'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereMinMax</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
+<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'id'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereMinMax</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
 
 <span class="hl-comment">// Equivalent Eloquent conditions</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-number">1</span>)
@@ -783,7 +785,7 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</sp
 </code></pre>
 <p><code>WhereIn</code> also accepts an array of IDs.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[id][]=1&amp;filter[id][]=2&amp;filter[id][]=3</span>
-<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'id'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereIn</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
+<span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-argument">filterableBy</span>: [<span class="hl-value">'id'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">WhereIn</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>]);
 
 <span class="hl-comment">// Equivalent Eloquent condition</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</span>(<span class="hl-value">'id'</span>, [<span class="hl-number">1</span>, <span class="hl-number">2</span>, <span class="hl-number">3</span>]);
@@ -822,7 +824,7 @@ from the column. For example, if <code>User</code> has a <code>profile()</code> 
     <span class="hl-value">'profile.city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 ])]
 </code></pre>
-<p>With <code>?filter[profile.city]=Paris</code>, <code>User::filters()</code> returns only users whose profile lists Paris as their city.</p>
+<p>With <code>?filter[profile.city]=Paris</code>, <code>User::filter()</code> returns only users whose profile lists Paris as their city.</p>
 <blockquote>
 <p>See <a href="/en/docs/15.x/table#filtration">Filtering a table</a> to display the city and add a search field to its heading.</p>
 </blockquote>
@@ -848,9 +850,9 @@ you can allow sorting by rating or publication date.</p>
     <span class="hl-keyword">use</span> <span class="hl-type">Filterable</span>;
 }
 </code></pre>
-<p>Once you have defined the allowed sortable columns, you can easily enable sorting by calling the <code>filters()</code> method.
+<p>Call <code>filter()</code> to apply the requested sort order.
 This method will handle the sorting based on the provided HTTP parameter. For instance:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
 <p>Now, when you make an HTTP request, the sorting behavior will be as follows:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?sort=created_at</span>
@@ -873,10 +875,10 @@ If a user has several profiles, define <code>profile()</code> with <code>latestO
 <p>If you want to specify a default sorting order for your data, you can use the <code>defaultSort</code> method. This method allows
 you to set a default column for sorting when no specific sorting parameter is provided via the HTTP request. For
 example:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
 <p>You can also specify the sort direction as a second parameter. For instance:</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'desc'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+<pre><code data-lang="php" class="notranslate"><span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'desc'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
 <h3><a href='#filters-and-sorts-for-a-single-query' id='filters-and-sorts-for-a-single-query'>Filters and sorts for a single query</a></h3>
 <p>Use the <code>filterableBy</code> and <code>sortableBy</code> arguments to limit which columns a screen accepts.
@@ -884,7 +886,7 @@ For example, <code>withCount('posts')</code> adds <code>posts_count</code> to th
 column here without exposing it on other screens.</p>
 <pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">withCount</span>(<span class="hl-value">'posts'</span>)
-    <span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+    <span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>(
         <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'name'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
         <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'name'</span>, <span class="hl-value">'posts_count'</span>],
     )
@@ -893,11 +895,11 @@ column here without exposing it on other screens.</p>
 <p>Use <code>?filter[name]=Alex&amp;sort=-posts_count</code> to find users whose names contain Alex, starting with
 those who have the most posts.</p>
 <p>Each argument replaces the corresponding model list for this query. Omit an argument to keep
-the model’s list, or pass <code>[]</code> to disable it. For example, <code>filters(sortableBy: ['posts_count'])</code>
+the model’s list, or pass <code>[]</code> to disable it. For example, <code>filter(sortableBy: ['posts_count'])</code>
 keeps the model’s filters and allows sorting only by post count.</p>
 <h3><a href='#using-a-specific-request' id='using-a-specific-request'>Using a specific request</a></h3>
-<p>By default, <code>filters()</code> reads the current Laravel request. To use a different request, pass it to
-<code>HttpFilter</code>. Orchid reads the filter values and sort order when you call <code>filters()</code>, so changes
+<p>By default, <code>filter()</code> reads the current Laravel request. To use a different request, pass it to
+<code>HttpFilter</code>. Orchid reads the filter values and sort order when you call <code>filter()</code>, so changes
 made to the request before that call take effect.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">HttpFilter</span>;
 
@@ -905,9 +907,9 @@ $filter <span class="hl-operator">=</span> <span class="hl-constant">new</span> 
 
 $request<span class="hl-delimeter">-&gt;</span><span class="hl-function">merge</span>([<span class="hl-value">'sort'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'-created_at'</span>]);
 
-$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>(<span class="hl-argument">httpFilter</span>: $filter)<span class="hl-delimeter">-&gt;</span><span class="hl-function">get</span>();
+$posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-argument">httpFilter</span>: $filter)<span class="hl-delimeter">-&gt;</span><span class="hl-function">get</span>();
 </code></pre>
-<p>Column filters and custom filters passed to <code>filters()</code>, including those in a selection, share
+<p>Column filters and custom filters passed to <code>filter()</code>, including those in a selection, share
 the same request. Use <code>$this-&gt;request-&gt;header('X-Locale')</code> in a custom filter to read a header.
 Changes to the request are visible to subsequent filters.</p>
 <h3><a href='#json-values' id='json-values'>JSON values</a></h3>
@@ -926,7 +928,7 @@ Allow filtering and sorting by city on the <code>User</code> model.</p>
 <pre><code data-lang="php" class="notranslate">#[<span class="hl-function">FilterableBy</span>([<span class="hl-value">'metadata-&gt;city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Where</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])]
 #[<span class="hl-function">SortableBy</span>([<span class="hl-value">'metadata-&gt;city'</span>])]
 </code></pre>
-<p>With <code>?filter[metadata-&gt;city]=Paris</code>, <code>User::filters()</code> returns users from Paris.
+<p>With <code>?filter[metadata-&gt;city]=Paris</code>, <code>User::filter()</code> returns users from Paris.
 Use <code>?sort=metadata-&gt;city</code> to sort users by city.</p>
 <p>To display the city in a table, cast <code>metadata</code> to an <code>array</code> on the model and use the same path in <code>TD::make()</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'metadata-&gt;city'</span>, <span class="hl-value">'City'</span>)
@@ -947,8 +949,9 @@ inside an <code>address</code> object.</p>
 }
 </code></pre>
 <p>Follow the keys in order to get <code>metadata-&gt;address-&gt;city</code>.
-For this query only, allow users to search by part of the city name and sort by city.</p>
-<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>(
+Use <code>filterOnly()</code> to allow users to search and sort by city without inheriting the model’s other filters or sorts.
+If you omit <code>sortableBy</code>, no sorting from the URL is applied.</p>
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filterOnly</span>(
     <span class="hl-argument">filterableBy</span>: [<span class="hl-value">'metadata-&gt;address-&gt;city'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Like</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>],
     <span class="hl-argument">sortableBy</span>: [<span class="hl-value">'metadata-&gt;address-&gt;city'</span>],
 );

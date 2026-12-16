@@ -574,10 +574,10 @@ by the city in their profile, use the same path you allowed in the
 <a href="/en/docs/15.x/filters#handling-http-parameters">model attributes</a>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'profile.city'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>();
 </code></pre>
-<p>In your screen’s <code>query()</code> method, call <code>filters()</code> to apply the filter and sort order.
+<p>In your screen’s <code>query()</code> method, call <code>filter()</code> to apply the filter and sort order.
 Load the profiles with <code>with('profile')</code> so the table can display each city without running
 a separate query for every row.</p>
-<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">with</span>(<span class="hl-value">'profile'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
+<pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">with</span>(<span class="hl-value">'profile'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 </code></pre>
 <p>When working with filters, it is possible to use the <code>filterValue()</code> method, which allows you to modify the displayed
 filter values. For example, you can replace an ID value with a display name. Here is an example of using the

@@ -478,8 +478,7 @@ skip both.</p>
     ];
 }
 </code></pre>
-<p>Now, when calling the <code>filters</code> method, the database query will be modified. In the data source method of the
-<code>PostListScreen</code> screen, it will look like this:</p>
+<p>Call <code>filter()</code> in <code>PostListScreen::query()</code> to apply the sort order from the URL.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
  * Query data.
  *
@@ -488,7 +487,7 @@ skip both.</p>
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">query</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [
-        <span class="hl-value">'posts'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filters</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>(),
+        <span class="hl-value">'posts'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">defaultSort</span>(<span class="hl-value">'id'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>(),
     ];
 }
 </code></pre>
