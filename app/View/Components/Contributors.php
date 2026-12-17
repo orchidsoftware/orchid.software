@@ -15,7 +15,7 @@ class Contributors extends Component
      */
     public function render()
     {
-        $contributors = Http::withBasicAuth('token', config('services.github.token'))
+        $contributors = Http::when(config('services.github.token'), fn ($request, $token) => $request->withBasicAuth('token', $token))
             ->get('https://api.github.com/repos/orchidsoftware/platform/contributors', [
                 'per_page' => 70,
             ])

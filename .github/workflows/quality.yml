@@ -9,7 +9,7 @@ jobs:
   composer:
     uses: orchidsoftware/.github/.github/workflows/composer-validate.yml@1699971b8e0949218ee06cc6f1030b0ddf7ad115
     with:
-      php: '8.5'
+      php: '8.6'
       fail-on-outdated: false
 
   semgrep:
