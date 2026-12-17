@@ -46,6 +46,8 @@ $supplements = [
 
 function git(string $repository, array $arguments): string
 {
+    // Git receives an argument array without a shell. Only local snapshot commands call this helper.
+    // nosemgrep: php.lang.security.exec-use.exec-use
     $process = proc_open(['git', '-C', $repository, ...$arguments], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     $output = stream_get_contents($pipes[1]);
     $error = stream_get_contents($pipes[2]);
@@ -158,6 +160,8 @@ foreach ($snapshots as $version => [$repositoryName, $commit, $root, $evidence])
             file_put_contents($temporary, git($repository, ['show', "$commit:$navigationPath"]));
             $originalNavigation = require $temporary;
         } finally {
+            // Remove only the navigation file created by tempnam above.
+            // nosemgrep: php.lang.security.unlink-use.unlink-use
             unlink($temporary);
         }
         $originalNavigation = $originalNavigation['navigation'] ?? $originalNavigation;
