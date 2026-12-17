@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Upgrade Guide | Orchid - Laravel Admin Panel</title>
 
 
@@ -614,7 +614,8 @@ constant and <code>registerProfileMenu</code> method for service provider in you
 }
 </code></pre>
 <h3><a href='#logout-and-quit-impersonation' id='logout-and-quit-impersonation'>Logout and Quit Impersonation</a></h3>
-<p>the behavior of the “Logout” and “Quit Impersonation” actions must now be specified by the developer. To do this, you can add button definitions to your profile screen.</p>
+<p>the behavior of the “Logout” and “Quit Impersonation” actions must now be specified by the developer. To do this,
+you can add button definitions to your profile screen.</p>
 <p>Here is an example of how you can define these buttons:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\Actions\<span class="hl-type">Button</span>;
 <span class="hl-keyword">use</span> Orchid\Access\<span class="hl-type">Impersonation</span>;
@@ -644,7 +645,8 @@ actions in your Orchid application.</p>
 <h3><a href='#updating-dependencies' id='updating-dependencies'>Updating Dependencies</a></h3>
 <p>In your <code>composer.json</code> file, update the <code>orchid/platform</code> dependency to <code>^13.0</code></p>
 <h3><a href='#jquery' id='jquery'>jQuery</a></h3>
-<p>There is no longer a default jQuery package in this release. If you need it, then you can install it separately, for example by adding a reference to it in the configuration file:</p>
+<p>There is no longer a default jQuery package in this release. If you need it, then you can install it separately,
+for example by adding a reference to it in the configuration file:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'resource'</span> <span class="hl-operator">=&gt;</span> [
     <span class="hl-value">'stylesheets'</span> <span class="hl-operator">=&gt;</span> [],
     <span class="hl-value">'scripts'</span>     <span class="hl-operator">=&gt;</span> [
@@ -659,7 +661,7 @@ behavior where possible. But <code>select2</code> special JS events are no longe
 <h3><a href='#updating-dependencies' id='updating-dependencies'>Updating Dependencies</a></h3>
 <p>In your <code>composer.json</code> file, update the <code>orchid/platform</code> dependency to <code>^12.0</code></p>
 <h3><a href='#laravel-9x' id='laravel-9x'>Laravel 9.x</a></h3>
-<p>Laravel 9 is now required to install or upgrade. Update descriptions for existing projects can be found in the
+<p>Laravel 9&nbsp;is now required to install or upgrade. Update descriptions for existing projects can be found in the
 <a href="https://laravel.com/docs/9.x/upgrade">documentation</a>.</p>
 <h2><a href='#upgrading-to-110-from-10x' id='upgrading-to-110-from-10x'>Upgrading to 11.0 from 10.x</a></h2>
 <h3><a href='#updating-dependencies' id='updating-dependencies'>Updating Dependencies</a></h3>
@@ -804,7 +806,7 @@ But the differences will also be, for example, the writing of nested elements wi
         <span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Sub element item 2'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'heart'</span>),
     ]),
 </code></pre>
-<p>The default for sorting has been changed from 1000 to 0:</p>
+<p>The default for sorting has been changed from 1000&nbsp;to 0:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Example screen'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'monitor'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'platform.example'</span>)
@@ -903,7 +905,7 @@ dismiss them, you need to execute the following <code>SQL</code> code:</p>
 <span class="hl-constant">WHERE</span> migration <span class="hl-operator">=</span> <span class="hl-value">'2020_06_07_184338_added_columns_for_2fa'</span>;
 </code></pre>
 <p>After that, you need to remove the column data from your user model.
-If you copied migration <code>2020_06_07_184338_added_columns_for_2fa</code> in project – don’t forget delete it.</p>
+If you copied migration <code>2020_06_07_184338_added_columns_for_2fa</code> in project – don’t forget delete it.</p>
 <hr>
 <h2><a href='#upgrading-to-80-from-7x' id='upgrading-to-80-from-7x'>Upgrading to 8.0 from 7.x</a></h2>
 <h3><a href='#updating-dependencies' id='updating-dependencies'>Updating Dependencies</a></h3>
@@ -914,7 +916,7 @@ If you copied migration <code>2020_06_07_184338_added_columns_for_2fa</code> in 
 <h3><a href='#settings-model' id='settings-model'>Settings Model</a></h3>
 <p>The settings model has also been removed. Data stored in the database will not be deleted automatically.
 To remove them, you need to execute the following <code>SQL</code> code:</p>
-<p>If you copied migration <code>2015_12_02_181214_create_table_settings</code> in project – don’t forget delete it.</p>
+<p>If you copied migration <code>2015_12_02_181214_create_table_settings</code> in project – don’t forget delete it.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-constant">DROP</span> <span class="hl-constant">TABLE</span> settings;
 
 <span class="hl-constant">DELETE</span> <span class="hl-constant">FROM</span> migrations
@@ -979,7 +981,8 @@ To do this, you need to download it to the service provider:</p>
 }
 </code></pre>
 <h4><a href='#route-methods' id='route-methods'>Route methods</a></h4>
-<p>Methods not used have been removed. It is no longer possible to access screens via the <code>PUT|PATCH|DELETE</code> methods, the call must use <code>GET|POSTS</code> to receive/send data.</p>
+<p>Methods not used have been removed. It is no longer possible to access screens via the <code>PUT|PATCH|DELETE</code> methods,
+the call must use <code>GET|POSTS</code> to receive/send data.</p>
 <pre><code data-lang="php" class="notranslate">Method           | <span class="hl-constant">URI</span>                                  | Name
 -----------------+--------------------------------------+--------------
 <span class="hl-constant">GET</span>|<span class="hl-constant">HEAD</span>|<span class="hl-constant">POST</span>    | dashboard/idea/{method?}             | platform<span class="hl-delimeter">.</span>idea

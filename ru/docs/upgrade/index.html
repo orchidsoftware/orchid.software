@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Руководство по обновлению | Orchid - Laravel Admin Panel</title>
 
 
@@ -599,13 +599,13 @@ often»(«выпускайте раньше, выпускайте чаще») к
 </blockquote>
 <h2><a href='#obnovlenie-do-versii-150-s-versii-14x' id='obnovlenie-do-versii-150-s-versii-14x'>Обновление до версии 15.0 с версии 14.x</a></h2>
 <blockquote>
-<p>🚧 Версия 15.0 находится в разработке и не рекомендуется к использованию. Пользуйтесь стабильным релизом.</p>
+<p>🚧 Версия 15.0&nbsp;находится в разработке и не рекомендуется к использованию. Пользуйтесь стабильным релизом.</p>
 </blockquote>
 <p>Исторически, в развитии Orchid закрепились определённые обозначения: фасад <code>Dashboard</code>, файл конфигурации <code>platform.php</code>
 и применение различных наименований. Ранее мы рассматривали возможность сделать Orchid более модульным, выпустив
 несколько версий с этой целью. Однако данное решение оказалось не самым удачным, и его последствия до сих пор заметны.
-Для новых пользователей непонятно, почему пакет называется <code>orchid</code>, а файл конфигурации — <code>platform.php</code>, и так далее.</p>
-<p>С выпуском версии 15.0 мы внесли критические изменения, включая переименование всех <code>routes</code>, <code>middleware</code>, <code>facade</code>,
+Для новых пользователей непонятно, почему пакет называется <code>orchid</code>, а файл конфигурации — <code>platform.php</code>, и так далее.</p>
+<p>С выпуском версии 15.0&nbsp;мы внесли критические изменения, включая переименование всех <code>routes</code>, <code>middleware</code>, <code>facade</code>,
 файлов конфигурации и префикса шаблонов на <code>orchid</code>. Это существенное изменение, но необходимое для обеспечения будущего
 развития Orchid.</p>
 <p>Для облегчения процесса обновления и гарантирования плавного перехода мы предоставляем пошаговую инструкцию по
@@ -640,7 +640,7 @@ often»(«выпускайте раньше, выпускайте чаще») к
 <p>Все устаревшие методы и константы, такие как <code>MAIN_MENU</code>, были удалены.</p>
 <h3><a href='#elementy-formy' id='elementy-formy'>Элементы формы</a></h3>
 <p>Ранее, чтобы избежать дублирования, элементы формы нужно было оборачивать в динамический компонент. Это позволяло
-управлять отображением — вертикальным или горизонтальным — и выглядело примерно так:</p>
+управлять отображением — вертикальным или горизонтальным — и выглядело примерно так:</p>
 <pre><code data-lang="blade" class="notranslate"><span class="hl-keyword">@component</span>($typeForm, <span class="hl-function">get_defined_vars</span>())
   <span class="hl-start-end-tag">&lt;</span><span class="hl-tag">input</span> name=<span class="hl-value">''</span>&gt;
 <span class="hl-keyword">@endcomponent</span>
@@ -759,7 +759,8 @@ often»(«выпускайте раньше, выпускайте чаще») к
 }
 </code></pre>
 <h3><a href='#avtomaticeskaia-filtraciia-i-sortirovka-http' id='avtomaticeskaia-filtraciia-i-sortirovka-http'>Автоматическая фильтрация и сортировка HTTP</a></h3>
-<p>Ранее автоматические фильтры были основаны на типе данных, вводимых пользователем, что часто вызывало ошибки. Например, когда пользователь использовал запятую для поиска текста, фильтр иногда распознавал ее как массив. Поэтому теперь
+<p>Ранее автоматические фильтры были основаны на типе данных, вводимых пользователем, что часто вызывало ошибки. Например,
+когда пользователь использовал запятую для поиска текста, фильтр иногда распознавал ее как массив. Поэтому теперь
 фильтры должны явно указывать свое поведение:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App;
 
@@ -782,7 +783,7 @@ often»(«выпускайте раньше, выпускайте чаще») к
 точечную нотацию для JSON-полей. Мы работаем над поиском более эффективного и более безопасного способа обработки
 JSON-полей в будущем.</p>
 <h3><a href='#navigaciia' id='navigaciia'>Навигация</a></h3>
-<p>В версии 14.0 мы удалили выпадающее меню профиля. Вместо этого рекомендуется указывать информацию о профиле в главном
+<p>В версии 14.0&nbsp;мы удалили выпадающее меню профиля. Вместо этого рекомендуется указывать информацию о профиле в главном
 меню или на экранах. Убедитесь, что вы удалили все ссылки на константу <code>Dashboard::MENU_PROFILE</code> и метод
 <code>registerProfileMenu</code> в сервис-провайдере из вашего кода.</p>
 <p>Например, следующий элемент больше не будет работать корректно:</p>
@@ -1007,7 +1008,7 @@ composer.json:</p>
         <span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Sub element item 2'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'heart'</span>),
     ]),
 </code></pre>
-<p>Значение по умолчанию для сортировки изменено с 1000 на 0:</p>
+<p>Значение по умолчанию для сортировки изменено с 1000&nbsp;на 0:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Example screen'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'monitor'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'platform.example'</span>)
@@ -1059,7 +1060,7 @@ composer.json:</p>
 }
 </code></pre>
 <h3><a href='#stimulus' id='stimulus'>Stimulus</a></h3>
-<p>Фреймворк Stimulus обновлен до версии 2.0. Обратная совместимость сохранена, но в именах контроллеров избавлены от
+<p>Фреймворк Stimulus обновлен до версии 2.0. Обратная совместимость сохранена, но в именах контроллеров избавлены от
 префиксов:</p>
 <pre><code data-lang="js" class="notranslate"><span class="hl-comment">&lt;!--  before: --&gt;</span>
 <span class="hl-start-end-tag">&lt;</span><span class="hl-tag">div</span> <span class="hl-attribute">data-controller</span><span class="hl-delimeter">=</span><span class="hl-value">"fields--checkbox"</span><span class="hl-start-end-tag">&gt;</span>

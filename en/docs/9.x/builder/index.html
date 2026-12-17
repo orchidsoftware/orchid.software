@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Form builder | Orchid - Laravel Admin Panel</title>
 
 
@@ -501,7 +501,8 @@ define keys in html format, for example:</p>
 <pre><code data-lang="html" class="notranslate">First name: <span class="hl-start-end-tag">&lt;</span><span class="hl-tag">input</span> <span class="hl-attribute">type</span><span class="hl-delimeter">=</span><span class="hl-value">"text"</span> <span class="hl-attribute">name</span><span class="hl-delimeter">=</span><span class="hl-value">"name"</span><span class="hl-start-end-tag">&gt;</span><span class="hl-start-end-tag">&lt;</span><span class="hl-tag">br</span><span class="hl-start-end-tag">&gt;</span>
 </code></pre>
 <p>In this example, the inline attribute is type and name specified directly in the tag.
-And the <code>make()</code> method is only for quick and convenient initialization, since any form that should add or modify data must possess it.</p>
+And the <code>make()</code> method is only for quick and convenient initialization,
+since any form that should add or modify data must possess it.</p>
 <p>We only update that the created class and add the blade template, using the example above:</p>
 <pre><code data-lang="php" class="notranslate">{{ $title }}: &lt;input {{ $attributes }}&gt;&lt;br&gt;
 </code></pre>
@@ -518,7 +519,8 @@ $html <span class="hl-operator">=</span> $input<span class="hl-delimeter">-&gt;<
 
 $html <span class="hl-operator">=</span> $input<span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>();
 </code></pre>
-<p>After we refresh the page, a new title is displayed on it, instead of the default, but neither placeholder nor value was applied.
+<p>After we refresh the page, a new title is displayed on it,
+instead of the default, but neither placeholder nor value was applied.
 It is because they were not specified in the <code>inlineAttributes</code>, fix this:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
  * Attributes available for a particular tag.

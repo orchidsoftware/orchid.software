@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Вложения | Orchid - Laravel Admin Panel</title>
 
 
@@ -360,7 +360,7 @@
                 </li>
                     </ul>
     </nav>
-                            <head></head><body><p>Вложения – это файлы, относящиеся к записи.
+                            <head></head><body><p>Вложения – это файлы, относящиеся к записи.
 Эти файлы могут быть разных форматов и разрешений.
 Каждый формат можно вызывать отдельно, например, принимать только изображения или только документы в записи.</p>
 <p>Вложения могут быть прикреплены к любой модели посредством связей, для этого необходимо добавить трейд:</p>
@@ -400,9 +400,11 @@ $image<span class="hl-delimeter">-&gt;</span><span class="hl-function">url</span
 </code></pre>
 <h2><a href='#povtornaia-zagruzka' id='povtornaia-zagruzka'>Повторная загрузка</a></h2>
 <p>Благодаря хешу, вложения не загружаются повторно, вместо этого создаётся ссылка в базе данных на необходимый
-физический файл, позволяя эффективно использовать ресурсы. Файл будет удалёт только тогда, когда все ссылки будут уничтожены.</p>
+физический файл,
+позволяя эффективно использовать ресурсы. Файл будет удалёт только тогда, когда все ссылки будут уничтожены.</p>
 <h2><a href='#podpiska-na-zagruzku' id='podpiska-na-zagruzku'>Подписка на загрузку</a></h2>
-<p>Различные варианты обработки файлов могут потребовать дополнительной обработки, например, сжатие видео, это возможно благодаря событию, на которое можно подписаться стандартными средствами и выполнить задачу в фоне:</p>
+<p>Различные варианты обработки файлов могут потребовать дополнительной обработки, например, сжатие видео,
+это возможно благодаря событию, на которое можно подписаться стандартными средствами и выполнить задачу в фоне:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Providers;
 
 <span class="hl-keyword">use</span> Illuminate\Foundation\Support\Providers\<span class="hl-type">EventServiceProvider <span class="hl-keyword">as</span> ServiceProvider</span>;

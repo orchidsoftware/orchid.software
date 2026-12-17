@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Тестирование | Orchid - Laravel Admin Panel</title>
 
 
@@ -450,7 +450,7 @@
         <span class="hl-value">'user'</span> <span class="hl-operator">=&gt;</span> <span class="hl-number">1</span>,
     ]);
 </code></pre>
-<p>Метод <code>parameters</code> добавляет значения только к GET параметрам.</p>
+<p>Метод <code>parameters</code> добавляет значения только к GET параметрам.</p>
 <p>Скорее всего, ваши маршруты закрыты от гостей и доступны только авторизованным пользователям. В этом случае нужно
 вызвать метод <code>actingAs</code> передающий пользователя для входа в систему..</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// Create a single App\Models\User instance...</span>
@@ -458,7 +458,7 @@ $user <span class="hl-operator">=</span> <span class="hl-type">User</span><span 
 
 $screen <span class="hl-operator">=</span> <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">screen</span>(<span class="hl-value">'platform.example'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">actingAs</span>($user);
 </code></pre>
-<p>При запросе у вас может возникнуть 403 ошибка – которая означает что у пользователя недостаточно прав.
+<p>При запросе у вас может возникнуть 403&nbsp;ошибка – которая означает что у пользователя недостаточно прав.
 Один из вариантов получить все доступные права через фасад <code>Dashboard</code></p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Support\Facades\<span class="hl-type">Dashboard</span>;
 

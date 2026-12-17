@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Laravel Orchid CRUD | Orchid - Laravel Admin Panel</title>
 
 
@@ -510,7 +510,8 @@
 <span class="hl-keyword">public</span> <span class="hl-keyword">static</span> $model <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>;
 </code></pre>
 <p>Эти классы полностью статичны. У них вообще нет состояния из-за их декларативного характера.
-Они только говорят, что делать и хранят никаких данных. Поэтому, если Вы добавляете пользовательские методы, убедитесь, что они статические.</p>
+Они только говорят, что делать и хранят никаких данных. Поэтому, если Вы добавляете пользовательские методы,
+убедитесь, что они статические.</p>
 <p>Только что созданные ресурсы ничего не содержат. Не волнуйтесь. Скоро мы добавим больше полей в наш ресурс.</p>
 <h2><a href='#registraciia-resursov' id='registraciia-resursov'>Регистрация ресурсов</a></h2>
 <p>Все ресурсы в каталоге <code>app/Orchid/Resources</code> будут автоматически зарегистрированы по умолчанию.
@@ -658,8 +659,8 @@
 </code></pre>
 <p>Мы предлагаем несколько готовых фильтров:</p>
 <ul>
-<li><code>Orchid\Crud\Filters\DefaultSorted</code> – Настройка сортировки столбцов по умолчанию</li>
-<li><code>Orchid\Crud\Filters\WithTrashed</code> – Для отображения удаленных записей</li>
+<li><code>Orchid\Crud\Filters\DefaultSorted</code> – Настройка сортировки столбцов по умолчанию</li>
+<li><code>Orchid\Crud\Filters\WithTrashed</code> – Для отображения удаленных записей</li>
 </ul>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
 {
@@ -827,7 +828,7 @@ Orchid.</p>
 </code></pre>
 <h2><a href='#politiki' id='politiki'>Политики</a></h2>
 <p>Чтобы ограничить, какие пользователи могут просматривать, создавать, обновлять или удалять ресурсы, используются
-<a href="https://laravel.com/docs/authorization#creating-policies">политики авторизации</a> Laravel. Политики — это простые
+<a href="https://laravel.com/docs/authorization#creating-policies">политики авторизации</a> Laravel. Политики — это простые
 классы PHP, которые организуют логику авторизации для конкретной модели или ресурса. Например, если ваше приложение
 является блогом, у вас может быть модель <code>Post</code>  и соответствующий класс <code>PostPolicy</code>.</p>
 <p>Если CRUD обнаружит, что политика была зарегистрирована для модели, он автоматически проверит соответствующие

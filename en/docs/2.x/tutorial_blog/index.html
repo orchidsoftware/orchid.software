@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Blog creation | Orchid - Laravel Admin Panel</title>
 
 
@@ -533,8 +533,8 @@ application.</p>
 </code></pre>
 <p>There are new features aside from standard Laravel:</p>
 <ul>
-<li>setting — the helper that allows to get values from the storage.</li>
-<li>widget — user view and code execution.</li>
+<li>setting — the helper that allows to get values from the storage.</li>
+<li>widget — user view and code execution.</li>
 </ul>
 <h2><a href='#widget' id='widget'>Widget</a></h2>
 <p>Now let’s create our one-level menu widget that we will be able to control from panel:</p>
@@ -720,7 +720,8 @@ We will only need to register it in the config file <code>config/widget.php</cod
     App\Behaviors\Many\<span class="hl-type">Blog</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 ],
 </code></pre>
-<p>After that we must grant our user the rights to redact these posts in the dashboard, we must go to user permissions tab and pick the required access rights.</p>
+<p>After that we must grant our user the rights to redact these posts in the dashboard,
+we must go to user permissions tab and pick the required access rights.</p>
 <blockquote>
 <p><strong>Notice.</strong> If there is no ability to grant the rights to new post type, the configuration file cache must be
 reset by the command <code>php artisan config:clear</code></p>

@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Eloquent Filters | Orchid - Laravel Admin Panel</title>
 
 
@@ -511,8 +511,10 @@
     </nav>
                             <head></head><body><h2><a href='#introduction' id='introduction'>Introduction</a></h2>
 <p>Eloquent Filters are powerful tools for creating complex queries in Laravel. They allow you to easily manage and
-customize your search criteria. You can use Eloquent filters to filter your product catalog based on attributes, brands, and other criteria.</p>
-<p>For example, on a list of users you might want to search by name, filter by the city in a profile, or sort by registration date. Here’s what each action looks like in the address bar.</p>
+customize your search criteria. You can use Eloquent filters to filter your product catalog based on attributes, brands,
+and other criteria.</p>
+<p>For example, on a list of users you might want to search by name, filter by the city in a profile,
+or sort by registration date. Here’s what each action looks like in the address bar.</p>
 <table>
 <thead>
 <tr>
@@ -555,7 +557,8 @@ customize your search criteria. You can use Eloquent filters to filter your prod
 refers to a relationship. The arrow in <code>metadata-&gt;city</code> selects <a href="#json-values">a key inside a JSON column</a>.</p>
 <p>See <a href="#handling-http-parameters">Handling HTTP Parameters</a> to allow these parameters on a model.</p>
 <h2><a href='#writing-a-filter' id='writing-a-filter'>Writing a Filter</a></h2>
-<p>Extend <code>Orchid\Screen\Filter</code> to add a field to a screen. If you only need to change the query, extend <code>Orchid\Filters\QueryFilter</code>.</p>
+<p>Extend <code>Orchid\Screen\Filter</code> to add a field to a screen. If you only need to change the query,
+extend <code>Orchid\Filters\QueryFilter</code>.</p>
 <p>To add an email search field, create an <code>EmailFilter</code>.</p>
 <pre><code data-lang="shell" class="notranslate">php artisan orchid:filter EmailFilter
 </code></pre>
@@ -670,7 +673,8 @@ both filters belong in the same selection.</p>
 
 <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
-<p>To apply only the filters in the selection, use <code>filterOnly()</code>. The email field still works, but Orchid skips the model’s automatic column filters and sorting.</p>
+<p>To apply only the filters in the selection, use <code>filterOnly()</code>. The email field still works,
+but Orchid skips the model’s automatic column filters and sorting.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filterOnly</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <h3><a href='#displaying-on-a-screen' id='displaying-on-a-screen'>Displaying on a Screen</a></h3>
@@ -691,7 +695,8 @@ Returning an empty array from <code>display()</code> hides the filter without ch
 such as <code>new Where('status')</code> so the filter knows which column to use. If the model already declares
 the same filter in <code>FilterableBy</code>, leave it out of the selection to avoid applying the condition twice.</p>
 <h3><a href='#customization-with-templates' id='customization-with-templates'>Customization with Templates</a></h3>
-<p>The default template, <code>TEMPLATE_DROP_DOWN</code>, displays the fields in a dropdown. To show them in a row, set the <code>$template</code> property on your selection.</p>
+<p>The default template, <code>TEMPLATE_DROP_DOWN</code>, displays the fields in a dropdown. To show them in a row,
+set the <code>$template</code> property on your selection.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> $template <span class="hl-operator">=</span> <span class="hl-keyword"><span class="hl-type">self</span></span><span class="hl-delimeter">::</span><span class="hl-constant">TEMPLATE_LINE</span>;
 </code></pre>
 <p>You may also set <code>$template</code> to the name of a custom Blade view.</p>
@@ -737,10 +742,10 @@ Each key is a column name and its value is the filter class that handles it.</p>
     <span class="hl-keyword">use</span> <span class="hl-type">Filterable</span>;
 }
 </code></pre>
-<p>For range filters on a single column (for example, “price between 10 and 20”), use <code>WhereBetween</code>:</p>
+<p>For range filters on a single column (for example, “price between 10&nbsp;and 20”), use <code>WhereBetween</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'price'</span> <span class="hl-operator">=&gt;</span> \Orchid\Filters\Types\<span class="hl-type">WhereBetween</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 </code></pre>
-<p>For example, the following URL selects prices from 10 through 20, including both bounds.</p>
+<p>For example, the following URL selects prices from 10&nbsp;through 20, including both bounds.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// ?filter[price][]=10&amp;filter[price][]=20</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereBetween</span>(<span class="hl-value">'price'</span>, [<span class="hl-number">10</span>, <span class="hl-number">20</span>]);
 </code></pre>
@@ -757,7 +762,8 @@ collations).</p>
 </code></pre>
 <p>Orchid applies the allowed filters from the HTTP request before paginating the results.</p>
 <h4><a href='#query-examples' id='query-examples'>Query Examples</a></h4>
-<p>The filter class determines how Orchid interprets a URL parameter. In the model above, <code>'id' =&gt; Where::class</code> looks for an exact match.</p>
+<p>The filter class determines how Orchid interprets a URL parameter. In the model above,
+<code>'id' =&gt; Where::class</code> looks for an exact match.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[id]=1</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'id'</span>, <span class="hl-value">'='</span>, <span class="hl-number">1</span>);
 </code></pre>
@@ -799,7 +805,7 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</sp
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'rating'</span>, <span class="hl-value">'&lt;='</span>, <span class="hl-number">5</span>);
 </code></pre>
 <p>This query will apply two separate <code>where</code> clauses to the <code>rating</code> column of your model, filtering for records where the
-rating is between 1 and 5.</p>
+rating is between 1&nbsp;and 5.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// http://example.com/demo?filter[rating][min]=1</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'rating'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-number">1</span>);
 </code></pre>
@@ -873,7 +879,8 @@ sets its priority and its last occurrence sets its direction.</p>
 <p><code>?sort=profile.city</code> orders users alphabetically by city. Use <code>?sort=-profile.city</code> to reverse
 the order. Users without a profile stay in the list.</p>
 <p>Sorting supports direct <code>HasOne</code> and non-polymorphic <code>BelongsTo</code> relationships.
-If a user has several profiles, define <code>profile()</code> with <code>latestOfMany()</code> so filtering, sorting, and the table all use the same profile.</p>
+If a user has several profiles, define <code>profile()</code> with <code>latestOfMany()</code> so filtering, sorting,
+and the table all use the same profile.</p>
 <h3><a href='#default-sorting' id='default-sorting'>Default Sorting</a></h3>
 <p>If you want to specify a default sorting order for your data, you can use the <code>defaultSort</code> method. This method allows
 you to set a default column for sorting when no specific sorting parameter is provided via the HTTP request. For
@@ -906,8 +913,8 @@ Use the <code>Includable</code> attribute to specify which relationships they ma
     <span class="hl-keyword">return</span> <span class="hl-type">Article</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 }
 </code></pre>
-<pre><code data-lang="txt" class="notranslate">GET /articles?include=comments
-GET /articles?include=author,comments.author
+<pre><code data-lang="http" class="notranslate"><span class="hl-keyword">GET</span> /articles?include=comments
+<span class="hl-keyword">GET</span> /articles?include=author,comments.author
 </code></pre>
 <p>Separate relationships with commas and use dot notation for nested relationships. The second request
 loads each article’s author, its comments, and the author of each comment. Allowing <code>comments</code> alone
@@ -1014,7 +1021,8 @@ The minus sign reverses the order, so <code>Parma</code> comes before <code>Pari
 </code></pre>
 <p>Older links with <code>?sort=metadata.address.city</code> also work. For filtering, use
 <code>filter[metadata-&gt;address-&gt;city]</code> to distinguish a nested key from a related column.</p>
-<p>List <code>metadata</code> in <code>SortableBy</code> to allow sorting by any nested key. If a key contains a literal dot, declare it explicitly, as in <code>#[SortableBy(['metadata', 'metadata-&gt;section.name'])]</code>.</p>
+<p>List <code>metadata</code> in <code>SortableBy</code> to allow sorting by any nested key. If a key contains a literal dot,
+declare it explicitly, as in <code>#[SortableBy(['metadata', 'metadata-&gt;section.name'])]</code>.</p>
 <p>URL filter values are strings. The database determines how JSON numbers are compared and sorted.</p>
 <h3><a href='#custom-sorting' id='custom-sorting'>Custom sorting</a></h3>
 <p>Suppose featured posts should always come first, even when readers reverse the title order.</p>
@@ -1041,7 +1049,8 @@ service container and calls the method with the Eloquent query, the key and the 
 ancestor that declares its attribute. A child declaration replaces the entire list.
 <code>#[FilterableBy([])]</code>, <code>#[SortableBy([])]</code> or <code>#[Includable([])]</code> explicitly disables the inherited list.
 Without a declaration anywhere in the hierarchy, that list is empty. Lists are never automatically merged.</p>
-<p>The old <code>$allowedFilters</code> and <code>$allowedSorts</code> properties are no longer read. Migrate child overrides as well, or they inherit the parent’s attribute. See the <a href="/en/docs/15.x/upgrade">15.x upgrade guide</a>.
+<p>The old <code>$allowedFilters</code> and <code>$allowedSorts</code> properties are no longer read. Migrate child overrides as well,
+or they inherit the parent’s attribute. See the <a href="/en/docs/15.x/upgrade">15.x upgrade guide</a>.
 URL allowlists do not replace authorization or tenant restrictions in your application.</p>
 </body>
 

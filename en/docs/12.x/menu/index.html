@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Navigation | Orchid - Laravel Admin Panel</title>
 
 
@@ -464,8 +464,8 @@ displayed.</p>
 to a specific place.
 There are several such places:</p>
 <ul>
-<li><strong>registerMainMenu</strong> – The menu is displayed on each page on the left side.</li>
-<li><strong>registerProfileMenu</strong> – The menu displayed when you click on the profile.</li>
+<li><strong>registerMainMenu</strong> – The menu is displayed on each page on the left side.</li>
+<li><strong>registerProfileMenu</strong> – The menu displayed when you click on the profile.</li>
 </ul>
 <blockquote>
 <p><strong>Note.</strong> for each element during creation, the unique key which cannot repeat is generated, but it can be
@@ -482,7 +482,8 @@ changed manually by means of the <code>slug</code> method.</p>
 </code></pre>
 <h2><a href='#active' id='active'>Active</a></h2>
 <p>To determine the link activity, use the <a href="https://github.com/dwightwatson/active">dwightwatson/active</a> package
-Link activity, when using <code>route</code> and <code>url</code> is set automatically, but it is acceptable to change with the help of explicit instructions:</p>
+Link activity, when using <code>route</code> and <code>url</code> is set automatically,
+but it is acceptable to change with the help of explicit instructions:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Example'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'route.idea'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">active</span>(<span class="hl-value">'route.idea*'</span>);

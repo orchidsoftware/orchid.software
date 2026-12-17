@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Меню панели платформы | Orchid - Laravel Admin Panel</title>
 
 
@@ -441,7 +441,7 @@
                 </li>
                     </ul>
     </nav>
-                            <head></head><body><p>Меню панели платформы – это важный элемент графического интерфейса пользователя, потому, что с помощью его
+                            <head></head><body><p>Меню панели платформы – это важный элемент графического интерфейса пользователя, потому, что с помощью его
 осуществляется основная навигация по проекту.</p>
 <p>Для того чтобы добавить новый элемент в меню, нужно сообщить об этом нашему приложению <code>Dashboard</code>.
 Для этого нужно вызвать метод в свойствах меню и передать аргументы:</p>
@@ -474,8 +474,8 @@
 в определенное место.
 Таких мест несколько:</p>
 <ul>
-<li><strong>registerMainMenu</strong> – Меню, отображаемое на каждой странице с левой стороны.</li>
-<li><strong>registerProfileMenu</strong> – Меню, отображаемое при нажатии на профиль.</li>
+<li><strong>registerMainMenu</strong> – Меню, отображаемое на каждой странице с левой стороны.</li>
+<li><strong>registerProfileMenu</strong> – Меню, отображаемое при нажатии на профиль.</li>
 </ul>
 <blockquote>
 <p><strong>Примечание.</strong> для каждого элемента при создании генерируется уникальный ключ, который не может повторяться, но
@@ -492,7 +492,8 @@
 </code></pre>
 <h3><a href='#nastroika-ssylok' id='nastroika-ssylok'>Настройка ссылок</a></h3>
 <p>Для определения активности ссылки используется пакет <a href="https://github.com/dwightwatson/active">dwightwatson/active</a>.
-Активность ссылок, при использовании <code>route</code> и <code>url</code>, устанавливается автоматически, но допустимо изменение с помощью явного указания:</p>
+Активность ссылок, при использовании <code>route</code> и <code>url</code>, устанавливается автоматически,
+но допустимо изменение с помощью явного указания:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Example'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'route.idea'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">active</span>(<span class="hl-value">'route.idea*'</span>);

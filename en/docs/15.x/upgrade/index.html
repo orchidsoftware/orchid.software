@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Upgrade to 15.x | Orchid - Laravel Admin Panel</title>
 
 
@@ -504,14 +504,15 @@
 <p>15.x is in development. Keep production applications on a released version until you have verified the changes below.
 Back up your database and test the upgrade in a separate environment.</p>
 <h2><a href='#requirements-and-dependencies' id='requirements-and-dependencies'>Requirements and dependencies</a></h2>
-<p>Use PHP 8.3 or later and Laravel <code>^12.4 || ^13.47</code>. Laravel 10 and 11 are no longer supported.
-When 15.0 is released, require <code>orchid/platform:^15.0</code> and update related dependencies together.
+<p>Use PHP 8.3&nbsp;or later and Laravel <code>^12.4 || ^13.47</code>. Laravel 10&nbsp;and 11&nbsp;are no longer supported.
+When 15.0&nbsp;is released, require <code>orchid/platform:^15.0</code> and update related dependencies together.
 For a development installation, use the current development source rather than an unavailable stable tag.</p>
 <h2><a href='#database-schema-and-identifiers' id='database-schema-and-identifiers'>Database schema and identifiers</a></h2>
 <p>Existing 14.x databases require an application-specific data migration before they can use the new default models.
 Changed package create-table migrations do not run again after Laravel has recorded them as applied.
 <code>orchid:install</code> is not a converter for existing production data.</p>
-<p>The new schema uses UUID primary keys for <code>roles</code> and <code>attachments</code>. <code>role_users.role_id</code> is a string, <code>attachmentable.attachment_id</code> is a UUID foreign key, and <code>attachmentable.attachmentable_id</code> is a string.
+<p>The new schema uses UUID primary keys for <code>roles</code> and <code>attachments</code>. <code>role_users.role_id</code> is a string,
+<code>attachmentable.attachment_id</code> is a UUID foreign key, and <code>attachmentable.attachmentable_id</code> is a string.
 The attachment pivot no longer needs its own <code>id</code>. Role <code>name</code> is unique and replaces the old <code>slug</code> field.</p>
 <p>Plan and test forward migrations in your application:</p>
 <ol>
@@ -678,12 +679,12 @@ See <a href="/en/docs/15.x/filters">URL filters</a> for supported filter classes
 </tr>
 </tbody>
 </table>
-<p>Use the exact casing <code>ILike</code> for PSR-4 autoloading. Existing URLs still work.
+<p>Use the exact casing <code>ILike</code> for PSR-4&nbsp;autoloading. Existing URLs still work.
 <code>WhereDateBetween</code> accepts <code>start</code> and <code>end</code>, and <code>WhereMinMax</code> accepts <code>min</code> and <code>max</code>.</p>
 <h2><a href='#screen-filters' id='screen-filters'>Screen filters</a></h2>
 <p>If your filter extends <code>Filter</code>, update its import. Your class can stay in <code>app/Orchid/Filters</code>.</p>
-<pre><code data-lang="diff" class="notranslate"><span class="hl-deletion">-  use Orchid\Filters\Filter;</span>
-<span class="hl-addition">+  use Orchid\Screen\Filter;</span>
+<pre><code data-lang="diff" class="notranslate"><span class="diff-deletion">- use Orchid\Filters\Filter;</span>
+<span class="diff-addition">+ use Orchid\Screen\Filter;</span>
 </code></pre>
 <p>Update the same import in any published <code>stubs/orchid/platform/filters.stub</code>.
 For filters that only change the query, you may extend <code>Orchid\Filters\QueryFilter</code> directly.</p>
@@ -693,7 +694,8 @@ In existing <a href="/en/docs/15.x/filters#selection">selections</a>, you can re
 <p>If you published <code>selection.stub</code>, import <code>Orchid\Filters\QueryFilter</code> and replace <code>@return Filter[]</code>
 with <code>@return iterable&lt;QueryFilter|class-string&lt;QueryFilter&gt;&gt;</code>. This allows both instances and class names.</p>
 <h2><a href='#column-filters-on-screens' id='column-filters-on-screens'>Column filters on screens</a></h2>
-<p><code>ColumnFilter</code> now extends <code>QueryFilter</code>. A selection still applies column filters to the query, but only subclasses of <code>Orchid\Screen\Filter</code> can add fields.</p>
+<p><code>ColumnFilter</code> now extends <code>QueryFilter</code>. A selection still applies column filters to the query,
+but only subclasses of <code>Orchid\Screen\Filter</code> can add fields.</p>
 <p>If you only use <code>Where</code> or <code>Like</code> in <code>FilterableBy</code>, keep those entries. To show a field in a table
 header, configure it with <code>TD::filter()</code>.</p>
 <p>Check custom column filters that define <code>display()</code>. Their fields will disappear from the selection

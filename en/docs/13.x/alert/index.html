@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Notifications | Orchid - Laravel Admin Panel</title>
 
 
@@ -468,8 +468,9 @@ Hello &lt;strong&gt;{{ $name }}&lt;/strong&gt;
 </code></pre>
 <p>When a notification is displayed, package sets several keys in the session:</p>
 <ul>
-<li>'flash_notification.message’ – the message to be displayed</li>
-<li>'flash_notification.level’ – a string representing the type of notification (e.g. “info”, “success”, “error”, “warning”)</li>
+<li>‘flash_notification.message’ – the message to be displayed</li>
+<li>‘flash_notification.level’ – a string representing the type of notification (e.g. “info”, “success”, “error”,
+“warning”)</li>
 </ul>
 <p>Package also includes a default display for notifications, which can be included in your blade templates by
 specifying:</p>
@@ -490,7 +491,8 @@ features.</p>
 <span class="hl-type">Toast</span><span class="hl-delimeter">::</span><span class="hl-function">warning</span>(<span class="hl-value">'Invalid input. Please check your form.'</span>)
 </code></pre>
 <p>One of the additional features of toast messages is the ability to specify whether the message should automatically
-hide after a certain period of time or not. By default, toast messages will automatically hide after a few seconds, but you can disable this behavior by using the <code>autoHide</code> method:</p>
+hide after a certain period of time or not. By default, toast messages will automatically hide after a few seconds,
+but you can disable this behavior by using the <code>autoHide</code> method:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Toast</span><span class="hl-delimeter">::</span><span class="hl-function">warning</span>(<span class="hl-value">'Invalid input. Please check your form.'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">autoHide</span>(<span class="hl-constant">false</span>);
 </code></pre>
@@ -539,7 +541,7 @@ This method will receive a <code>$notifiable</code> object and must return a <co
 You can take a look at <a href="https://laravel.com/docs/notifications#sending-notifications">Laravel Notification
 Documentation</a> to learn more about these two
 approaches to sending notifications.</p>
-<p>Here is an example of how to send notifications to a user using the 'notify’ method:</p>
+<p>Here is an example of how to send notifications to a user using the ‘notify’ method:</p>
 <pre><code data-lang="php" class="notranslate">$user <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">find</span>(<span class="hl-number">1</span>);
 
 $user<span class="hl-delimeter">-&gt;</span><span class="hl-function">notify</span>(<span class="hl-constant">new</span> <span class="hl-type">TaskCompleted</span>);

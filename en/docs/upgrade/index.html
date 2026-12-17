@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Upgrade Guide | Orchid - Laravel Admin Panel</title>
 
 
@@ -595,7 +595,7 @@ the production environment.</p>
 <h3><a href='#updating-dependencies' id='updating-dependencies'>Updating Dependencies</a></h3>
 <p>In your <code>composer.json</code> file, update the <code>orchid/platform</code> dependency to <code>^14.0</code></p>
 <h3><a href='#laravel-10x' id='laravel-10x'>Laravel 10.x</a></h3>
-<p>Laravel 10 is now required to install or upgrade. Update descriptions for existing projects can be found in the
+<p>Laravel 10&nbsp;is now required to install or upgrade. Update descriptions for existing projects can be found in the
 <a href="https://laravel.com/docs/10.x/upgrade">documentation</a>.</p>
 <h3><a href='#preserving-state' id='preserving-state'>Preserving State</a></h3>
 <p>One of the main new features of the release is the ability to save the states of public properties between actions on
@@ -629,7 +629,7 @@ methods (query/method), the same solution as with Controller is used. This allow
 <p>It also provides other opportunities that were not explicitly tied to what you’re used to.</p>
 <blockquote>
 <p>Please note that in the past, our tutorials sometimes specified the default model, which sometimes resulted in an
-empty parameter. However, this now triggers a 404 error.</p>
+empty parameter. However, this now triggers a 404&nbsp;error.</p>
 </blockquote>
 <h3><a href='#listener' id='listener'>Listener</a></h3>
 <p>Previously, working with Listeners could sometimes confuse users. Therefore, Listeners no longer have a property that
@@ -696,7 +696,8 @@ screen is passed as the first argument to this method, and the <code>request</co
 </code></pre>
 <h3><a href='#automatic-http-filtering-and-sorting' id='automatic-http-filtering-and-sorting'>Automatic HTTP Filtering and Sorting</a></h3>
 <p>The automatic filters were previously based on the type of data entered by the user, which often led to errors. For
-example, when the user used a comma to search for text, the filter would sometimes recognize it as an array. Therefore, filters now need to specify their behavior explicitly:</p>
+example, when the user used a comma to search for text, the filter would sometimes recognize it as an array. Therefore,
+filters now need to specify their behavior explicitly:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
@@ -770,7 +771,8 @@ lack of a designer.</p>
 ],
 </code></pre>
 <h3><a href='#logout-and-quit-impersonation' id='logout-and-quit-impersonation'>Logout and Quit Impersonation</a></h3>
-<p>The behavior of the “Logout” and “Quit Impersonation” actions must be explicitly defined by the developer. To do this, you can add button definitions to your profile screen.</p>
+<p>The behavior of the “Logout” and “Quit Impersonation” actions must be explicitly defined by the developer. To do this,
+you can add button definitions to your profile screen.</p>
 <p>Here’s an example of how you can define these buttons:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\Actions\<span class="hl-type">Button</span>;
 <span class="hl-keyword">use</span> Orchid\Access\<span class="hl-type">Impersonation</span>;
@@ -816,7 +818,7 @@ behavior where possible. But <code>select2</code> special JS events are no longe
 <h3><a href='#updating-dependencies' id='updating-dependencies'>Updating Dependencies</a></h3>
 <p>In your <code>composer.json</code> file, update the <code>orchid/platform</code> dependency to <code>^12.0</code></p>
 <h3><a href='#laravel-9x' id='laravel-9x'>Laravel 9.x</a></h3>
-<p>Laravel 9 is now required to install or upgrade. Update descriptions for existing projects can be found in the
+<p>Laravel 9&nbsp;is now required to install or upgrade. Update descriptions for existing projects can be found in the
 <a href="https://laravel.com/docs/9.x/upgrade">documentation</a>.</p>
 <h2><a href='#upgrading-to-110-from-10x' id='upgrading-to-110-from-10x'>Upgrading to 11.0 from 10.x</a></h2>
 <h3><a href='#updating-dependencies' id='updating-dependencies'>Updating Dependencies</a></h3>
@@ -958,7 +960,7 @@ elements will be more visual:</p>
         <span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Sub element item 2'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'heart'</span>),
     ]),
 </code></pre>
-<p>The default for sorting has been changed from 1000 to 0:</p>
+<p>The default for sorting has been changed from 1000&nbsp;to 0:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Example screen'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'monitor'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'platform.example'</span>)
@@ -1057,7 +1059,7 @@ them, you need to execute the following <code>SQL</code> code:</p>
 <span class="hl-constant">WHERE</span> migration <span class="hl-operator">=</span> <span class="hl-value">'2020_06_07_184338_added_columns_for_2fa'</span>;
 </code></pre>
 <p>After that, you need to remove the column data from your user model. If you copied migration
-<code>2020_06_07_184338_added_columns_for_2fa</code> in project – don’t forget delete it.</p>
+<code>2020_06_07_184338_added_columns_for_2fa</code> in project – don’t forget delete it.</p>
 <hr>
 <h2><a href='#upgrading-to-80-from-7x' id='upgrading-to-80-from-7x'>Upgrading to 8.0 from 7.x</a></h2>
 <h3><a href='#updating-dependencies' id='updating-dependencies'>Updating Dependencies</a></h3>
@@ -1066,8 +1068,9 @@ them, you need to execute the following <code>SQL</code> code:</p>
 <p>The <code>HTML</code> editor has been removed from the standard distribution. The code has been moved to a separate
 <a href="https://github.com/orchidcommunity/TinyMCE">repository</a>.</p>
 <h3><a href='#settings-model' id='settings-model'>Settings Model</a></h3>
-<p>The settings model has also been removed. Data stored in the database will not be deleted automatically. To remove them, you need to execute the following <code>SQL</code> code:</p>
-<p>If you copied migration <code>2015_12_02_181214_create_table_settings</code> in project – don’t forget delete it.</p>
+<p>The settings model has also been removed. Data stored in the database will not be deleted automatically. To remove them,
+you need to execute the following <code>SQL</code> code:</p>
+<p>If you copied migration <code>2015_12_02_181214_create_table_settings</code> in project – don’t forget delete it.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-constant">DROP</span> <span class="hl-constant">TABLE</span> settings;
 
 <span class="hl-constant">DELETE</span> <span class="hl-constant">FROM</span> migrations

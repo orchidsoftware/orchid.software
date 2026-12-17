@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Поля | Orchid - Laravel Admin Panel</title>
 
 
@@ -411,7 +411,8 @@
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">help</span>(<span class="hl-value">'Article title'</span>);
 </code></pre>
 <blockquote>
-<p>Заметьте многие параметры такие как <code>max</code>,<code>required</code>,<code>title</code>,<code>help</code>,<code>vertical</code>,<code>horizontal</code>; и многие другие, доступны почти каждым <code>полям</code> системы и являются не обязательными</p>
+<p>Заметьте многие параметры такие как <code>max</code>,<code>required</code>,<code>title</code>,<code>help</code>,<code>vertical</code>,<code>horizontal</code>; и многие другие,
+доступны почти каждым <code>полям</code> системы и являются не обязательными</p>
 </blockquote>
 <h2><a href='#wysiwyg' id='wysiwyg'>Wysiwyg</a></h2>
 <p><picture alt='Wysing'><img src="/img/ui/wysing.png" alt="Wysing"></picture></p>
@@ -431,7 +432,9 @@
 <h2><a href='#markdown' id='markdown'>Markdown</a></h2>
 <p><picture alt='Markdown'><img src="/img/ui/markdown.png" alt="Markdown"></picture>
 <picture alt='Markdown2'><img src="/img/ui/markdown2.png" alt="Markdown2"></picture></p>
-<p>Редактор для облегчённого языка разметки, созданный с целью написания максимально читаемого и удобного для правки текста, но пригодного для преобразования в языки для продвинутых публикаций</p>
+<p>Редактор для облегчённого языка разметки,
+созданный с целью написания максимально читаемого и удобного для правки текста,
+но пригодного для преобразования в языки для продвинутых публикаций</p>
 <p>Пример записи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">SimpleMDE</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>()
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">name</span>(<span class="hl-value">'body'</span>)
@@ -480,7 +483,7 @@
 </code></pre>
 <h2><a href='#checkbox' id='checkbox'>Checkbox</a></h2>
 <p>Элемент графического пользовательского интерфейса, позволяющий пользователю управлять параметром с двумя
-состояниями — ☑ включено и ☐ выключено.</p>
+состояниями — ☑ включено и ☐ выключено.</p>
 <p>Пример записи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">CheckBox</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>()
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">name</span>(<span class="hl-value">'free'</span>)
@@ -542,7 +545,8 @@
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'user'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">fromModel</span>(<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>, <span class="hl-value">'email'</span>, <span class="hl-value">'uuid'</span>)
 </code></pre>
-<p>Возможны ситуации когда необходимо добавить некоторое значение которое означает, что поле не выбрано, для этого можно использовать метод <code>empty</code>:</p>
+<p>Возможны ситуации когда необходимо добавить некоторое значение которое означает, что поле не выбрано,
+для этого можно использовать метод <code>empty</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// Для массива</span>
 <span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'user'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">options</span>([
@@ -691,14 +695,14 @@
 </code></pre>
 <p>Доступные модификаторы:</p>
 <ul>
-<li><code>modal('modalName')</code> – создает кнопку вызывающую модальное окно с именем <code>modalName</code> в рамках текущего экрана</li>
-<li><code>right()</code> – Позиционирования элемента по правому краю экрана</li>
-<li><code>block()</code> – Позиционирование элемента по всей ширине экрана</li>
-<li><code>class('class-names')</code> – переписывает стандартные классы для кнопки</li>
-<li><code>link('url')</code> – добавляет ссылку для кнопки. Игнорируется при заданном modal</li>
-<li><code>method('methodName')</code> – при клике форма будет отправлена на заданный метод в рамках текущего экрана</li>
-<li><code>title('Click Me!')</code> – задает название текущей кнопки</li>
-<li><code>icon('icon-wallet)</code> – задает иконку для кнопки</li>
+<li><code>modal('modalName')</code> – создает кнопку вызывающую модальное окно с именем <code>modalName</code> в рамках текущего экрана</li>
+<li><code>right()</code> – Позиционирования элемента по правому краю экрана</li>
+<li><code>block()</code> – Позиционирование элемента по всей ширине экрана</li>
+<li><code>class('class-names')</code> – переписывает стандартные классы для кнопки</li>
+<li><code>link('url')</code> – добавляет ссылку для кнопки. Игнорируется при заданном modal</li>
+<li><code>method('methodName')</code> – при клике форма будет отправлена на заданный метод в рамках текущего экрана</li>
+<li><code>title('Click Me!')</code> – задает название текущей кнопки</li>
+<li><code>icon('icon-wallet)</code> – задает иконку для кнопки</li>
 </ul>
 <h2><a href='#modifikaciia' id='modifikaciia'>Модификация</a></h2>
 <p>Можно определить модификацию значения или других параметров с помощью магического метода <code>modify</code> добавив к этому

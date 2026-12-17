@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Form elements | Orchid - Laravel Admin Panel</title>
 
 
@@ -391,14 +391,14 @@ available in almost every <code>field</code> system and are optional</p>
 </blockquote>
 <p>One of the most universal fields due to the type indication, almost all <code>html</code> values ​​are supported:</p>
 <ul>
-<li><strong>text</strong> – Text field. Designed to enter characters using the keyboard.</li>
-<li><strong>file</strong> – The field to enter the name of the file that is sent to the server.</li>
-<li><strong>hidden</strong> – Hidden field.</li>
-<li><strong>color</strong> – Widget for color selection.</li>
-<li><strong>email</strong> – For email addresses.</li>
-<li><strong>number</strong> – Enter numbers.</li>
-<li><strong>range</strong> – Slider to select numbers in the specified range.</li>
-<li><strong>url</strong> – For web addresses.</li>
+<li><strong>text</strong> – Text field. Designed to enter characters using the keyboard.</li>
+<li><strong>file</strong> – The field to enter the name of the file that is sent to the server.</li>
+<li><strong>hidden</strong> – Hidden field.</li>
+<li><strong>color</strong> – Widget for color selection.</li>
+<li><strong>email</strong> – For email addresses.</li>
+<li><strong>number</strong> – Enter numbers.</li>
+<li><strong>range</strong> – Slider to select numbers in the specified range.</li>
+<li><strong>url</strong> – For web addresses.</li>
 </ul>
 <h3><a href='#textarea' id='textarea'>Textarea</a></h3>
 <p>The <code>textarea</code> field is a form element for creating an area in which you can enter several lines of text.
@@ -412,7 +412,7 @@ server.</p>
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'Short description'</span>);
 </code></pre>
 <h3><a href='#checkbox' id='checkbox'>Checkbox</a></h3>
-<p>A graphical user interface element that allows the user to control a two-state parameter – ☑ on and ☐ off.</p>
+<p>A graphical user interface element that allows the user to control a two-state parameter – ☑ on and ☐ off.</p>
 <p>Example:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">CheckBox</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'free'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">value</span>(<span class="hl-number">1</span>)
@@ -464,7 +464,8 @@ available, you need to set the attribute <code>theme ('modern')</code>.</p>
 <h3><a href='#markdown-editor' id='markdown-editor'>Markdown editor</a></h3>
 <p><picture alt='Markdown'><img src="/img/ui/markdown.png" alt="Markdown"></picture>
 <picture alt='Markdown2'><img src="/img/ui/markdown2.png" alt="Markdown2"></picture></p>
-<p>Editor for lightweight markup language, created with the purpose of writing the most readable and easy to edit text
+<p>Editor for lightweight markup language,
+created with the purpose of writing the most readable and easy to edit text
 but suitable for converting to languages for advanced publications</p>
 <p>Example:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">SimpleMDE</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'markdown'</span>);
@@ -481,10 +482,10 @@ but suitable for converting to languages for advanced publications</p>
 </code></pre>
 <p>The following languages are available:</p>
 <ul>
-<li>Markup – <code>markup</code>, <code>html</code>, <code>xml</code>, <code>svg</code>, <code>mathml</code></li>
-<li>CSS – <code>css</code></li>
-<li>C-like – <code>clike</code></li>
-<li>JavaScript – <code>javascript</code>, <code>js</code></li>
+<li>Markup – <code>markup</code>, <code>html</code>, <code>xml</code>, <code>svg</code>, <code>mathml</code></li>
+<li>CSS – <code>css</code></li>
+<li>C-like – <code>clike</code></li>
+<li>JavaScript – <code>javascript</code>, <code>js</code></li>
 </ul>
 <p>The indication of the number of lines is supported:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Code</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'code'</span>)
@@ -615,7 +616,8 @@ comma-separated list of MIME types or file extensions.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'user'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">fromModel</span>(<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>, <span class="hl-value">'email'</span>, <span class="hl-value">'uuid'</span>)
 </code></pre>
-<p>There are situations when you need to add some value which means that the field is not selected, for this you can use the <code>empty</code> method:</p>
+<p>There are situations when you need to add some value which means that the field is not selected,
+for this you can use the <code>empty</code> method:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// for array</span>
 <span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'user'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">options</span>([
@@ -646,7 +648,8 @@ comma-separated list of MIME types or file extensions.</p>
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">fromModel</span>(<span class="hl-type">Idea</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>, <span class="hl-value">'name'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'Select your idea'</span>),
 </code></pre>
-<p>To modify the load, you can use an indication of the <code>scope</code> model, for example, take only active:</p>
+<p>To modify the load, you can use an indication of the <code>scope</code> model,
+for example, take only active:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
@@ -696,15 +699,15 @@ and to add a simple link in the form.</p>
 </code></pre>
 <p>Available modifiers:</p>
 <ul>
-<li><code>modal('modalName')</code> – creates a button that calls a modal window with the name <code>modalName</code> within the current
+<li><code>modal('modalName')</code> – creates a button that calls a modal window with the name <code>modalName</code> within the current
 screen.</li>
-<li><code>right()</code> – Positioning the element on the right edge of the screen</li>
-<li><code>block()</code> – Positioning the element across the entire width of the screen</li>
-<li><code>class('class-names')</code> – rewrites the standard button classes</li>
-<li><code>link('url')</code> – adds a link for the button. Ignored when given modal</li>
-<li><code>method('methodName')</code> – when clicked, the form will be sent to the specified method within the current screen</li>
-<li><code>title('Click Me!')</code> – sets the name of the current button</li>
-<li><code>icon('icon-wallet)</code> – sets an icon for the button</li>
+<li><code>right()</code> – Positioning the element on the right edge of the screen</li>
+<li><code>block()</code> – Positioning the element across the entire width of the screen</li>
+<li><code>class('class-names')</code> – rewrites the standard button classes</li>
+<li><code>link('url')</code> – adds a link for the button. Ignored when given modal</li>
+<li><code>method('methodName')</code> – when clicked, the form will be sent to the specified method within the current screen</li>
+<li><code>title('Click Me!')</code> – sets the name of the current button</li>
+<li><code>icon('icon-wallet)</code> – sets an icon for the button</li>
 </ul>
 </body>
 

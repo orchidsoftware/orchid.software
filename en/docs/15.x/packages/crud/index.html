@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Orchid CRUD for Laravel | Orchid - Laravel Admin Panel</title>
 
 
@@ -580,7 +580,8 @@ goals. But we will assume that you have set these for your model:</p>
 </code></pre>
 <h2><a href='#defining-fields' id='defining-fields'>Defining Fields</a></h2>
 <p>Each resource contains a <code>fields</code> method. This method returns an array of fields, which generally extend the
-<code>Orchid\Screen\Field</code> class. To add a field to a resource, we can add it to the resource’s <code>fields</code> method. Typically, fields may be created using their static <code>make</code> method. This method accepts several arguments. However, you usually only
+<code>Orchid\Screen\Field</code> class. To add a field to a resource, we can add it to the resource’s <code>fields</code> method. Typically,
+fields may be created using their static <code>make</code> method. This method accepts several arguments. However, you usually only
 need to pass the field’s name.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Input</span>;
 
@@ -676,8 +677,8 @@ described in the <code>rules</code> method:</p>
 </code></pre>
 <p>Orchid CRUD also provides two built-in filters.</p>
 <ul>
-<li><code>Orchid\Crud\Filters\DefaultSorted</code> – Setting default column sorting</li>
-<li><code>Orchid\Crud\Filters\WithTrashed</code> – To display deleted records</li>
+<li><code>Orchid\Crud\Filters\DefaultSorted</code> – Setting default column sorting</li>
+<li><code>Orchid\Crud\Filters\WithTrashed</code> – To display deleted records</li>
 </ul>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Crud\Filters\<span class="hl-type">DefaultSorted</span>;
 
@@ -893,7 +894,8 @@ need to define an <code>update</code> method on the model’s corresponding poli
 you have defined a policy, don’t forget to define all of its relevant authorization methods.</p>
 </blockquote>
 <p>If you don’t want the policy to affect CRUD generation users, you may wish to authorize all actions within a given
-policy. To accomplish this, define a <code>before</code> method on the policy. This method runs before any other policy methods, allowing you to authorize the action before the intended policy method is called.</p>
+policy. To accomplish this, define a <code>before</code> method on the policy. This method runs before any other policy methods,
+allowing you to authorize the action before the intended policy method is called.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Policies;
 
 <span class="hl-keyword">use</span> App\Models\<span class="hl-type">User</span>;

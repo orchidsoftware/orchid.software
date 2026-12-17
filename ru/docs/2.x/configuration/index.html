@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Файл настройки | Orchid - Laravel Admin Panel</title>
 
 
@@ -500,7 +500,8 @@
 <h2><a href='#prefiks-platformy' id='prefiks-platformy'>Префикс платформы</a></h2>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'prefix'</span> <span class="hl-operator">=&gt;</span> <span class="hl-function">env</span>(<span class="hl-value">'DASHBOARD_PREFIX'</span>, <span class="hl-value">'dashboard'</span>),
 </code></pre>
-<p>По префиксу к графическому интерфейсу обычно можно выявить какая система установлена на веб сайте, например <code>wp-admin</code> для WordPress, что может дать возможность автоматически искать старые уязвимые версии ПО и
+<p>По префиксу к графическому интерфейсу обычно можно выявить какая система установлена на веб сайте,
+например <code>wp-admin</code> для WordPress, что может дать возможность автоматически искать старые уязвимые версии ПО и
 получать над ними контроль.</p>
 <p>Есть и другие причины, но рассматривать в этом разделе мы не будем.
 Главное ORCHID предоставляет возможность смены префикса <code>dashboard</code> на любое другое название, например <code>admin</code> или
@@ -512,9 +513,11 @@
 ],
 </code></pre>
 <p>Можете добавлять/изменять промежуточные слои (middleware) для графического интерфейса.
-На данный момент предусмотрены две группы <code>public</code>, которую может видеть не авторизованный пользователь, например, страницу “Входа” или “Востановление пароля” и <code>private</code> которую наоборот видят только авторизованные
+На данный момент предусмотрены две группы <code>public</code>, которую может видеть не авторизованный пользователь,
+например, страницу “Входа” или “Востановление пароля” и <code>private</code> которую наоборот видят только авторизованные
 пользователи.</p>
-<p>Вы можете добавить сколько угодно новых промежуточных слоёв, например, слой фильрации запросов только из белого списка IP адресов.</p>
+<p>Вы можете добавить сколько угодно новых промежуточных слоёв,
+например, слой фильрации запросов только из белого списка IP адресов.</p>
 <h2><a href='#stranica-avtorizacii' id='stranica-avtorizacii'>Страница авторизации</a></h2>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'auth'</span> <span class="hl-operator">=&gt;</span> [
     <span class="hl-value">'display'</span> <span class="hl-operator">=&gt;</span> <span class="hl-constant">true</span>,
@@ -656,7 +659,7 @@
 ],
 </code></pre>
 <p>Главная страница панели управления по умолчанию имеет только один единственный виджет, который оповещает о
-выходе новой стабильной версии ПО. Так как ORCHID не нацелен на решение конкретных проблематик, то не может
+выходе новой стабильной версии ПО. Так как ORCHID не нацелен на решение конкретных проблематик, то не может
 предоставлять какие-либо метрики (Например сколько создано записей или количество посетивших пользователей)</p>
 <p>Вы можете сами создать и добавить любые виджеты для их отображения. Более подробно смотрите раздел “Виджеты”</p>
 <h2><a href='#resursy-paneli-upravleniia' id='resursy-paneli-upravleniia'>Ресурсы панели управления</a></h2>

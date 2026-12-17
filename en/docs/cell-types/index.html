@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Cell Types | Orchid - Laravel Admin Panel</title>
 
 
@@ -445,7 +445,8 @@
                     </ul>
     </nav>
                             <head></head><body><h2><a href='#introduction' id='introduction'>Introduction</a></h2>
-<p>When working on your project, you’ll often encounter the need to present various data types such as currency, numbers, or dates. Orchid makes this task easier by providing built-in components that handle these common data types, similar to
+<p>When working on your project, you’ll often encounter the need to present various data types such as currency, numbers,
+or dates. Orchid makes this task easier by providing built-in components that handle these common data types, similar to
 popular spreadsheet software like Microsoft Excel or Apple Numbers.</p>
 <p>Orchid’s components help you avoid code duplication and allow you to effortlessly format and display your data. <strong>These
 components can be used for both <a href="/en/docs/table">table cells</a> (using the <code>TD</code> class) and <a href="/en/docs/legend">legends</a>
@@ -466,8 +467,8 @@ adjust the timezone:</p>
 <span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'created_at'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">usingComponent</span>(<span class="hl-type">DateTimeSplit</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>, <span class="hl-argument">upperFormat</span>: <span class="hl-value">'Y-m-d'</span>, <span class="hl-argument">lowerFormat</span>: <span class="hl-value">'H:i:s.uP'</span>, <span class="hl-argument">tz</span>: <span class="hl-value">'Europe/Madrid'</span>),
 </code></pre>
-<p>In the above example, we set the <code>upperFormat</code> option to <code>'Y-m-d'</code> to display the date in the format 'YYYY-MM-DD’. The
-<code>lowerFormat</code> option is set to <code>'H:i:s.uP'</code>, which shows the time in the format 'HH:MM:SS.microseconds+timezone’. Feel
+<p>In the above example, we set the <code>upperFormat</code> option to <code>'Y-m-d'</code> to display the date in the format ‘YYYY-MM-DD’. The
+<code>lowerFormat</code> option is set to <code>'H:i:s.uP'</code>, which shows the time in the format ‘HH:MM:SS.microseconds+timezone’. Feel
 free to adjust these formats and the <code>tz</code> option to suit your project’s needs.</p>
 <h3><a href='#nullable-dates-and-fallback-values' id='nullable-dates-and-fallback-values'>Nullable dates and fallback values</a></h3>
 <p><code>DateTimeSplit</code> uses Carbon to parse its value. Carbon interprets a <code>null</code> value as the current date and time, so a

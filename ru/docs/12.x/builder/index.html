@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Строитель форм | Orchid - Laravel Admin Panel</title>
 
 
@@ -517,12 +517,14 @@ $html <span class="hl-operator">=</span> $builder<span class="hl-delimeter">-&gt
     <span class="hl-keyword">protected</span> $inlineAttributes <span class="hl-operator">=</span> [];
 }
 </code></pre>
-<p>Свойство <code>view</code> определяет blade шаблон, которому будут переданы данные, в <code>attributes</code> перечисляются значения по умолчанию, а <code>inlineAttributes</code>
+<p>Свойство <code>view</code> определяет blade шаблон, которому будут переданы данные,
+в <code>attributes</code> перечисляются значения по умолчанию, а <code>inlineAttributes</code>
 определяет ключи, необходимые для указания в формате html, например:</p>
 <pre><code data-lang="html" class="notranslate">First name: <span class="hl-start-end-tag">&lt;</span><span class="hl-tag">input</span> <span class="hl-attribute">type</span><span class="hl-delimeter">=</span><span class="hl-value">"text"</span> <span class="hl-attribute">name</span><span class="hl-delimeter">=</span><span class="hl-value">"name"</span><span class="hl-start-end-tag">&gt;</span><span class="hl-start-end-tag">&lt;</span><span class="hl-tag">br</span><span class="hl-start-end-tag">&gt;</span>
 </code></pre>
 <p>В этом примере inline-атрибутами являются type и name, указанные непосредственно в теге.
-А метод <code>make()</code> служит только для быстрой и удобной инициализации, так как любая форма, которая должна добавлять или изменять данные, должна ею обладать.</p>
+А метод <code>make()</code> служит только для быстрой и удобной инициализации,
+так как любая форма, которая должна добавлять или изменять данные, должна ею обладать.</p>
 <p>Обновим только что созданный класс и добавим blade шаблон, на примере указанном выше:</p>
 <pre><code data-lang="php" class="notranslate">{{ $title }}: &lt;input {{ $attributes }}&gt;&lt;br&gt;
 </code></pre>
@@ -539,7 +541,8 @@ $html <span class="hl-operator">=</span> $input<span class="hl-delimeter">-&gt;<
 
 $html <span class="hl-operator">=</span> $input<span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>();
 </code></pre>
-<p>После обновим страницу, на ней отображается новый заголовок, вместо указанного по умолчанию, но ни placeholder, ни значение не были применены.
+<p>После обновим страницу, на ней отображается новый заголовок,
+вместо указанного по умолчанию, но ни placeholder, ни значение не были применены.
 Это потому, что они не были указаны в <code>inlineAttributes</code>, исправим это:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
  * Attributes available for a particular tag.

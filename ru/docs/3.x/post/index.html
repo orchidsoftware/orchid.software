@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Записи | Orchid - Laravel Admin Panel</title>
 
 
@@ -404,7 +404,8 @@ $post <span class="hl-operator">=</span> <span class="hl-type">Post</span><span 
 <span class="hl-constant">echo</span> $post<span class="hl-delimeter">-&gt;</span><span class="hl-function">getContent</span>(<span class="hl-value">'name'</span>);
 
 </code></pre>
-<p>Возможность хранения локализации в JSON не означает, что вы должны заполнять все значения, например запись информации о баре, может быть на русском и английском, но количество мест
+<p>Возможность хранения локализации в JSON не означает, что вы должны заполнять все значения,
+например запись информации о баре, может быть на русском и английском, но количество мест
 не изменится ни для какого языка. Соответственно, нет смысла дублировать такие параметры, а выносить их в <code>опции</code></p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// Конкретная запись</span>
 $post <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">find</span>(<span class="hl-number">42</span>);
@@ -465,7 +466,7 @@ $category<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">posts
 });
 </code></pre>
 <h2><a href='#vlozeniia' id='vlozeniia'>Вложения</a></h2>
-<p>Вложения – это файлы, относящиеся к записи.
+<p>Вложения – это файлы, относящиеся к записи.
 Эти файлы могут быть разных форматов и разрешений.</p>
 <pre><code data-lang="php" class="notranslate">$item <span class="hl-operator">=</span> <span class="hl-type">Post</span><span class="hl-delimeter">::</span><span class="hl-function">find</span>(<span class="hl-number">42</span>);
 $image<span class="hl-delimeter">-&gt;</span><span class="hl-function">attachment</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">first</span>();
@@ -474,7 +475,7 @@ $image<span class="hl-delimeter">-&gt;</span><span class="hl-function">url</span
 <h2><a href='#polnotekstovyi-poisk' id='polnotekstovyi-poisk'>Полнотекстовый поиск</a></h2>
 <p>Платформа поставляется с пакетом Scout который является абстракцией для полнотекстового поиска в ваши модели
 Eloquent.
-Так как Scout не содержит самого “драйвера” поиска, требуется поставить и указать требуемое решение, это могут быть
+Так как Scout не содержит самого “драйвера” поиска, требуется поставить и указать требуемое решение, это могут быть
 elasticsearch, algolia, sphinx или другие решение.</p>
 <p>Для использования полнотекстового поиска требуется добавить новый метод в ваш класс поведения:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**

@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Пользовательские поля | Orchid - Laravel Admin Panel</title>
 
 
@@ -496,10 +496,10 @@
 }
 </code></pre>
 <ul>
-<li><strong><code>$view</code></strong> – указывает на Blade-шаблон, который будет использоваться для отображения поля. В данном случае, это
+<li><strong><code>$view</code></strong> – указывает на Blade-шаблон, который будет использоваться для отображения поля. В данном случае, это
 шаблон <code>orchid.fields.emoji-picker</code>.</li>
-<li><strong><code>$attributes</code></strong> – задает значения атрибутов по умолчанию для поля, такие как <code>placeholder</code>, <code>class</code> и <code>type</code>.</li>
-<li><strong><code>$inlineAttributes</code></strong> – перечислены атрибуты, которые могут быть переданы непосредственно в HTML-элемент.</li>
+<li><strong><code>$attributes</code></strong> – задает значения атрибутов по умолчанию для поля, такие как <code>placeholder</code>, <code>class</code> и <code>type</code>.</li>
+<li><strong><code>$inlineAttributes</code></strong> – перечислены атрибуты, которые могут быть переданы непосредственно в HTML-элемент.</li>
 </ul>
 <p>Поля не нужно регистрировать, вы можете начать использовать их сразу, например:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">EmojiPicker</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'reaction'</span>)
@@ -532,7 +532,8 @@
     );
 <span class="hl-start-end-tag">&lt;/</span><span class="hl-tag">script</span><span class="hl-start-end-tag">&gt;</span>
 </code></pre>
-<p>Внутри блока <code>script</code> создается и сразу же регистрируется в приложении, без необходимости создания отдельного файла, <a href="https://stimulus.hotwired.dev/handbook/introduction">Stimulus</a>-контроллер, он подключается к <code>html</code> с помощью аттрибута
+<p>Внутри блока <code>script</code> создается и сразу же регистрируется в приложении, без необходимости создания отдельного файла,
+<a href="https://stimulus.hotwired.dev/handbook/introduction">Stimulus</a>-контроллер, он подключается к <code>html</code> с помощью аттрибута
 <code>data-controller</code>. Вы можете использовать все возможности Stimulus для создания своего поля.</p>
 <h2><a href='#osnovy-ispolzovaniia-stimulus' id='osnovy-ispolzovaniia-stimulus'>Основы использования Stimulus</a></h2>
 <p>Orchid использует Stimulus для добавления интерактивности элементам интерфейса. Этот легковесный фреймворк позволяет
@@ -561,8 +562,8 @@
 <li><strong>Targets</strong>: Элементы DOM, к которым нужен доступ (ищутся по <code>data-&lt;controller&gt;-target</code>).</li>
 <li>Жизненный цикл:
 <ul>
-<li><code>connect()</code> – вызывается при подключении контроллера к элементу.</li>
-<li><code>disconnect()</code> – вызывается при удалении элемента из DOM.</li>
+<li><code>connect()</code> – вызывается при подключении контроллера к элементу.</li>
+<li><code>disconnect()</code> – вызывается при удалении элемента из DOM.</li>
 </ul></li>
 <li><strong>Методы</strong>: Произвольные функции для обработки событий (например, <code>greet()</code>).</li>
 </ul>
@@ -581,7 +582,7 @@
 </ul></li>
 <li><strong>Действия:</strong>
 <ul>
-<li><code>data-action="input-&gt;emoji-picker#greet"</code> – при событии input вызывать метод greet контроллера.</li>
+<li><code>data-action="input-&gt;emoji-picker#greet"</code> – при событии input вызывать метод greet контроллера.</li>
 </ul></li>
 </ul>
 <h3><a href='#registraciia-kontrollera' id='registraciia-kontrollera'>Регистрация контроллера</a></h3>
@@ -599,8 +600,8 @@
 <li><strong>Все элементы:</strong> <code>this.&lt;target&gt;Targets</code> (массив элементов)</li>
 <li><strong>Query-селекторы:</strong>
 <ul>
-<li><code>this.element</code> – главный элемент контроллера</li>
-<li><code>this.findElement(selector)</code> – поиск внутри элемента</li>
+<li><code>this.element</code> – главный элемент контроллера</li>
+<li><code>this.findElement(selector)</code> – поиск внутри элемента</li>
 </ul></li>
 </ul>
 <h3><a href='#integraciia-storonnix-bibliotek' id='integraciia-storonnix-bibliotek'>Интеграция сторонних библиотек</a></h3>

@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Элементы формы | Orchid - Laravel Admin Panel</title>
 
 
@@ -638,12 +638,13 @@
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">canSee</span>(<span class="hl-constant">true</span>);
 </code></pre>
 <blockquote>
-<p>Заметьте, многие методы, такие как <code>canSee</code>, <code>required</code>, <code>title</code>, <code>help</code>, <code>vertical</code>, <code>horizontal</code> и многие другие, доступны почти в каждом <code>поле</code> системы.</p>
+<p>Заметьте, многие методы, такие как <code>canSee</code>, <code>required</code>, <code>title</code>, <code>help</code>, <code>vertical</code>, <code>horizontal</code> и многие другие,
+доступны почти в каждом <code>поле</code> системы.</p>
 </blockquote>
 <h3><a href='#tipy' id='tipy'>Типы</a></h3>
-<p>Input – одно из самых универсальных полей за счет указания типа, поддерживаются все <code>html</code> значения:</p>
+<p>Input – одно из самых универсальных полей за счет указания типа, поддерживаются все <code>html</code> значения:</p>
 <blockquote>
-<p><strong>Обратите внимание</strong>. Поддержка новых HTML5 атрибутов полностью зависит от используемого браузера.</p>
+<p><strong>Обратите внимание</strong>. Поддержка новых HTML5&nbsp;атрибутов полностью зависит от используемого браузера.</p>
 </blockquote>
 <p>Текстовое поле. Предназначено для ввода символов с помощью клавиатуры.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">type</span>(<span class="hl-value">'text'</span>);
@@ -707,7 +708,7 @@
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">rows</span>(<span class="hl-number">5</span>);
 </code></pre>
 <h2><a href='#checkbox' id='checkbox'>CheckBox</a></h2>
-<p>Элемент графического пользовательского интерфейса, позволяющий пользователю управлять параметром с двумя состояниями —
+<p>Элемент графического пользовательского интерфейса, позволяющий пользователю управлять параметром с двумя состояниями —
 ☑ включено и ☐ выключено.</p>
 <p>Пример записи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">CheckBox</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'free'</span>)
@@ -848,7 +849,7 @@ Enum <code>Status</code> из примера должен иметь метод 
 <p>Пример записи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Quill</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'html'</span>);
 </code></pre>
-<p>Доступно 6 групп элементов управления:</p>
+<p>Доступно 6&nbsp;групп элементов управления:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Quill</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'html'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">toolbar</span>([<span class="hl-value">"text"</span>, <span class="hl-value">"color"</span>, <span class="hl-value">"header"</span>, <span class="hl-value">"list"</span>, <span class="hl-value">"format"</span>, <span class="hl-value">"media"</span>]);
 </code></pre>
@@ -911,7 +912,8 @@ Enum <code>Status</code> из примера должен иметь метод 
         <span class="hl-value">'Units'</span>,
     ])
 </code></pre>
-<p>Не всегда значения столбцов могут совпадать с тем, что нужно отображать в заголовках, для этого вы можете написать, используя ключи:</p>
+<p>Не всегда значения столбцов могут совпадать с тем, что нужно отображать в заголовках, для этого вы можете написать,
+используя ключи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Matrix</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'options'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">columns</span>([
         <span class="hl-value">'Attribute'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'attr'</span>,
@@ -1172,7 +1174,8 @@ Grid. Этот метод позволяет точно настраивать �
     <span class="hl-comment">// ...</span>
 ])<span class="hl-delimeter">-&gt;</span><span class="hl-function">alignStart</span>();
 </code></pre>
-<p>Чтобы обеспечить выравнивание колонок по базовой линии текста и добиться согласованности в отображении содержимого, используйте метод <code>alignBaseLine</code>:</p>
+<p>Чтобы обеспечить выравнивание колонок по базовой линии текста и добиться согласованности в отображении содержимого,
+используйте метод <code>alignBaseLine</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Group</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>([
     <span class="hl-comment">// ...</span>
 ])<span class="hl-delimeter">-&gt;</span><span class="hl-function">alignBaseLine</span>();
@@ -1359,7 +1362,9 @@ $post<span class="hl-delimeter">-&gt;</span><span class="hl-function">save</span
 $post<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">links</span> <span class="hl-operator">=</span> $data[<span class="hl-value">'post'</span>][<span class="hl-value">'links'</span>] ?? [];
 $post<span class="hl-delimeter">-&gt;</span><span class="hl-function">save</span>();
 </code></pre>
-<p><code>emptyRows()</code> задаёт начальные пустые строки, <code>maxRows()</code> ограничивает их количество, <code>removableRows()</code> управляет удалением. Вложенные Repeater и KeyValue поддерживаются, но строки с такими полями нельзя дублировать через <code>cloneableRows()</code>.
+<p><code>emptyRows()</code> задаёт начальные пустые строки, <code>maxRows()</code> ограничивает их количество,
+<code>removableRows()</code> управляет удалением. Вложенные Repeater и KeyValue поддерживаются,
+но строки с такими полями нельзя дублировать через <code>cloneableRows()</code>.
 Это ограничение предотвращает потерю вложенных значений. Для табличного ввода скаляров остаётся Matrix.</p>
 <h2><a href='#perevod-atributov' id='perevod-atributov'>Перевод атрибутов</a></h2>
 <p>Поля переводят <code>title</code>, <code>placeholder</code> и <code>help</code> по умолчанию.

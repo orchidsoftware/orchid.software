@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Переход на 15.x | Orchid - Laravel Admin Panel</title>
 
 
@@ -510,14 +510,15 @@
 <p>15.x находится в разработке. До проверки изменений используйте выпущенную версию в рабочем приложении.
 Сделайте резервную копию базы и выполните обновление в отдельном окружении.</p>
 <h2><a href='#trebovaniia-i-zavisimosti' id='trebovaniia-i-zavisimosti'>Требования и зависимости</a></h2>
-<p>Нужны PHP 8.3 или новее и Laravel <code>^12.4 || ^13.47</code>. Laravel 10 и 11 больше не поддерживаются.
-После выпуска 15.0 укажите <code>orchid/platform:^15.0</code> и обновите связанные зависимости вместе.
+<p>Нужны PHP 8.3&nbsp;или новее и Laravel <code>^12.4 || ^13.47</code>. Laravel 10&nbsp;и 11&nbsp;больше не поддерживаются.
+После выпуска 15.0&nbsp;укажите <code>orchid/platform:^15.0</code> и обновите связанные зависимости вместе.
 Для проверки разрабатываемой версии используйте текущие исходники, а не ещё не выпущенный стабильный тег.</p>
 <h2><a href='#sxema-bazy-i-identifikatory' id='sxema-bazy-i-identifikatory'>Схема базы и идентификаторы</a></h2>
 <p>Для существующей базы 14.x нужна миграция данных приложения перед подключением новых моделей по умолчанию.
 Изменённые create-table миграции пакета не выполняются повторно, если Laravel уже записал их как применённые.
 <code>orchid:install</code> не преобразует существующие рабочие данные.</p>
-<p>Новая схема использует UUID для первичных ключей <code>roles</code> и <code>attachments</code>. <code>role_users.role_id</code> становится строкой, <code>attachmentable.attachment_id</code> является UUID внешним ключом, <code>attachmentable.attachmentable_id</code> становится строкой.
+<p>Новая схема использует UUID для первичных ключей <code>roles</code> и <code>attachments</code>. <code>role_users.role_id</code> становится строкой,
+<code>attachmentable.attachment_id</code> является UUID внешним ключом, <code>attachmentable.attachmentable_id</code> становится строкой.
 Pivot вложений больше не требует собственного <code>id</code>. Уникальное имя роли <code>name</code> заменяет старый <code>slug</code>.</p>
 <p>Подготовьте и проверьте прямые миграции в приложении:</p>
 <ol>
@@ -586,7 +587,8 @@ Pivot вложений больше не требует собственного
 Встроенные права пользователей и ролей называются <code>orchid.users</code> и <code>orchid.roles</code>, работа с файлами использует
 <code>orchid.attachment</code>. Собственные ключи прав определяет приложение. Меняйте регистрации вместе с назначенными правами.
 Имена переменных <code>PLATFORM_DOMAIN</code>, <code>PLATFORM_PREFIX</code> и <code>PLATFORM_FILESYSTEM_DISK</code> сохраняются.</p>
-<p>Опубликуйте ресурсы через <code>php artisan orchid:publish</code>. Сравните переопределённые представления с новой версией, прежде чем возвращать изменения. Старые файлы сборки и манифест несовместимы с ресурсами Vite.</p>
+<p>Опубликуйте ресурсы через <code>php artisan orchid:publish</code>. Сравните переопределённые представления с новой версией,
+прежде чем возвращать изменения. Старые файлы сборки и манифест несовместимы с ресурсами Vite.</p>
 <h2><a href='#presenters' id='presenters'>Presenters</a></h2>
 <p>Используйте <code>Orchid\Presenter\Presenter</code>, <code>Presentable</code> и <code>UsePresenter</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Presenters\<span class="hl-type">PostPresenter</span>;
@@ -684,12 +686,12 @@ Pivot вложений больше не требует собственного
 </tr>
 </tbody>
 </table>
-<p>Для автозагрузки по PSR-4 соблюдайте регистр в имени <code>ILike</code>. Менять URL не нужно.
-<code>WhereDateBetween</code> по-прежнему принимает <code>start</code> и <code>end</code>, а <code>WhereMinMax</code> — <code>min</code> и <code>max</code>.</p>
+<p>Для автозагрузки по PSR-4&nbsp;соблюдайте регистр в имени <code>ILike</code>. Менять URL не нужно.
+<code>WhereDateBetween</code> по-прежнему принимает <code>start</code> и <code>end</code>, а <code>WhereMinMax</code> — <code>min</code> и <code>max</code>.</p>
 <h2><a href='#filtry-na-ekrane' id='filtry-na-ekrane'>Фильтры на экране</a></h2>
 <p>Если ваш фильтр наследует <code>Filter</code>, замените импорт. Сам класс можно оставить в <code>app/Orchid/Filters</code>.</p>
-<pre><code data-lang="diff" class="notranslate"><span class="hl-deletion">-  use Orchid\Filters\Filter;</span>
-<span class="hl-addition">+  use Orchid\Screen\Filter;</span>
+<pre><code data-lang="diff" class="notranslate"><span class="diff-deletion">- use Orchid\Filters\Filter;</span>
+<span class="diff-addition">+ use Orchid\Screen\Filter;</span>
 </code></pre>
 <p>Если вы опубликовали шаблон <code>stubs/orchid/platform/filters.stub</code>, замените импорт и в нём.
 Фильтры, которые только меняют запрос, можно наследовать от <code>Orchid\Filters\QueryFilter</code>.</p>
@@ -700,7 +702,8 @@ Pivot вложений больше не требует собственного
 <code>@return Filter[]</code> на <code>@return iterable&lt;QueryFilter|class-string&lt;QueryFilter&gt;&gt;</code>.
 Такой тип допускает и экземпляры фильтров, и имена классов.</p>
 <h2><a href='#filtry-kolonok-na-ekrane' id='filtry-kolonok-na-ekrane'>Фильтры колонок на экране</a></h2>
-<p>Теперь <code>ColumnFilter</code> наследует <code>QueryFilter</code>. Группа по-прежнему применяет фильтры колонок к запросу, но выводит поля только у наследников <code>Orchid\Screen\Filter</code>.</p>
+<p>Теперь <code>ColumnFilter</code> наследует <code>QueryFilter</code>. Группа по-прежнему применяет фильтры колонок к запросу,
+но выводит поля только у наследников <code>Orchid\Screen\Filter</code>.</p>
 <p>Если вы используете <code>Where</code> или <code>Like</code> только в <code>FilterableBy</code>, оставьте эти записи.
 Чтобы показать поле в заголовке таблицы, настройте его через <code>TD::filter()</code>.</p>
 <p>Проверьте собственные фильтры колонок с методом <code>display()</code>. Их поля исчезнут из <code>Selection</code>,
@@ -754,7 +757,8 @@ Pivot вложений больше не требует собственного
     <span class="hl-keyword">return</span> [<span class="hl-value">'email'</span>];
 }
 </code></pre>
-<p>По умолчанию <code>Filter::parameters()</code> возвращает <code>[]</code>. Если фильтр должен срабатывать при каждом запросе, метод можно опустить. В <code>ColumnFilter</code> он уже реализован для указанной колонки.</p>
+<p>По умолчанию <code>Filter::parameters()</code> возвращает <code>[]</code>. Если фильтр должен срабатывать при каждом запросе,
+метод можно опустить. В <code>ColumnFilter</code> он уже реализован для указанной колонки.</p>
 <p>В существующих методах замените тип результата <code>?array</code> на <code>array</code>, а <code>return null;</code> на <code>return [];</code>.
 Проверьте фильтры, созданные командой <code>orchid:filter</code>, и файл <code>stubs/orchid/platform/filters.stub</code>,
 если вы публиковали шаблоны.</p>
@@ -795,7 +799,8 @@ $user<span class="hl-delimeter">-&gt;</span><span class="hl-function">save</span
 
 $states <span class="hl-operator">=</span> $user<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">permissions</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">toArray</span>();
 </code></pre>
-<p><code>allows()</code> проверяет право в объекте, <code>toArray()</code> возвращает массив, <code>PermissionGroup::make()-&gt;add()</code> регистрирует группы.
+<p><code>allows()</code> проверяет право в объекте, <code>toArray()</code> возвращает массив,
+<code>PermissionGroup::make()-&gt;add()</code> регистрирует группы.
 <code>Orchid::allowedPermissions()</code> заменяет <code>Dashboard::getAllowAllPermission()</code>.
 Для закодированных checkbox-полей Orchid используется <code>Permissions::fromEncodedForm()</code>.
 Удалите ссылки на удалённые контракты <code>Orchid\Access\UserInterface</code> и <code>RoleInterface</code> в собственных моделях.

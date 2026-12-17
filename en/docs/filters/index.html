@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Eloquent Filters | Orchid - Laravel Admin Panel</title>
 
 
@@ -465,7 +465,8 @@
     </nav>
                             <head></head><body><h2><a href='#introduction' id='introduction'>Introduction</a></h2>
 <p>Eloquent Filters are powerful tools for creating complex queries in Laravel. They allow you to easily manage and
-customize your search criteria. You can use Eloquent filters to filter your product catalog based on attributes, brands, and other criteria.</p>
+customize your search criteria. You can use Eloquent filters to filter your product catalog based on attributes, brands,
+and other criteria.</p>
 <p>To create a new Eloquent filter, you can use the <code>php artisan orchid:filter</code> command followed by the desired filter
 name. This command will generate a new filter class in the <code>app/Orchid/Filters</code> folder.</p>
 <p>Here’s an example of creating an <code>EmailFilter</code>:</p>
@@ -706,7 +707,7 @@ handling class. Here’s an example:</p>
     ];
 }
 </code></pre>
-<p>For range filters on a single column (for example, “price between 10 and 20”), use <code>WhereBetween</code>:</p>
+<p>For range filters on a single column (for example, “price between 10&nbsp;and 20”), use <code>WhereBetween</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'price'</span> <span class="hl-operator">=&gt;</span> \Orchid\Filters\Types\<span class="hl-type">WhereBetween</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 </code></pre>
 <p>Example: <code>?filter[price][]=10&amp;filter[price][]=20</code> applies <code>whereBetween('price', [10, 20])</code>.</p>
@@ -746,7 +747,7 @@ the specified IDs.</p>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereBetween</span>(<span class="hl-value">'id'</span>, [<span class="hl-number">1</span>,<span class="hl-number">5</span>]);
 </code></pre>
 <p>This query will apply a <code>wherebetween</code> clause to the <code>id</code> column of your model, filtering for records where the ID is
-between 1 and 5.</p>
+between 1&nbsp;and 5.</p>
 <pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[id][]=1&amp;filter[id][]=2&amp;filter[id][]=3</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</span>(<span class="hl-value">'id'</span>, [<span class="hl-number">1</span>,<span class="hl-number">2</span>,<span class="hl-number">3</span>]);
 </code></pre>
@@ -757,7 +758,7 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</sp
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'rating'</span>, <span class="hl-value">'&lt;='</span>, <span class="hl-number">5</span>);
 </code></pre>
 <p>This query will apply two separate <code>where</code> clauses to the <code>rating</code> column of your model, filtering for records where the
-rating is between 1 and 5.</p>
+rating is between 1&nbsp;and 5.</p>
 <pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?filter[rating][min]=1</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</span>(<span class="hl-value">'rating'</span>, <span class="hl-value">'&gt;='</span>, <span class="hl-number">1</span>);
 </code></pre>

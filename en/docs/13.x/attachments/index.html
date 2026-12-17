@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Attachments | Orchid - Laravel Admin Panel</title>
 
 
@@ -556,7 +556,7 @@ specific folders for each user or file type.</p>
 <p>Attachments won’t be removed after model removal automatically. In case when your attachments can’t exist without a
 model, you should remove them on model <code>deleting</code> events manually. If you delete a row from the <code>attachments</code>
 table, the file won’t be deleted. To clear your attachments, you need to use <code>delete()</code> function on the
-<code>Attachment</code> model. In that case, an additional check will proceed. If there no link to the file – it will be
+<code>Attachment</code> model. In that case, an additional check will proceed. If there no link to the file – it will be
 deleted. You can do it using <a href="https://laravel.com/docs/master/eloquent-relationships">relationships</a> and
 <a href="https://laravel.com/docs/master/eloquent#observers">observers</a>.</p>
 <p>Let’s come back to our example with <code>hero</code> relation from <a href="/en/docs/13.x/quickstart-files">“Manage file attachments”</a></p>
@@ -663,9 +663,9 @@ files.</p>
 ],
 </code></pre>
 <ul>
-<li><p><strong>disk</strong> –  The name of the storage disk that will be used to store the files. The disk should be defined in the
+<li><p><strong>disk</strong> –  The name of the storage disk that will be used to store the files. The disk should be defined in the
 <code>/config/filesystems.php</code> file.</p></li>
-<li><p><strong>generator</strong> – The generator class that defines how the files will be named, where they will be located in the
+<li><p><strong>generator</strong> – The generator class that defines how the files will be named, where they will be located in the
 storage, and how to avoid duplicating them. By default, Orchid uses the <code>\Orchid\Attachment\Engines\Generator</code>
 class, which uses a hash of the file’s contents to avoid duplicating files.</p></li>
 </ul>
@@ -678,7 +678,8 @@ to a loss of quality, especially if the images are modified multiple times with 
 settings.</p>
 <p>One way to optimize images on demand is to use a third-party package such as
 <a href="https://github.com/Intervention/imagecache">https://github.com/Intervention/imagecache</a> or its alternatives. This
-approach allows you to optimize images only when necessary and keep the original images in their original quality, which can be useful in situations where the image requirements change over time or if you want to keep the original
+approach allows you to optimize images only when necessary and keep the original images in their original quality,
+which can be useful in situations where the image requirements change over time or if you want to keep the original
 image for other purposes.</p>
 <h2><a href='#event-subscription' id='event-subscription'>Event Subscription</a></h2>
 <p>Laravel Orchid allows you to subscribe to events that are triggered when a file is uploaded. This allows you to

@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Upgrade Guide | Orchid - Laravel Admin Panel</title>
 
 
@@ -517,7 +517,7 @@ But the differences will also be, for example, the writing of nested elements wi
         <span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Sub element item 2'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'heart'</span>),
     ]),
 </code></pre>
-<p>The default for sorting has been changed from 1000 to 0:</p>
+<p>The default for sorting has been changed from 1000&nbsp;to 0:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Example screen'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'monitor'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'platform.example'</span>)
@@ -688,7 +688,8 @@ To do this, you need to download it to the service provider:</p>
 }
 </code></pre>
 <h4><a href='#route-methods' id='route-methods'>Route methods</a></h4>
-<p>Methods not used have been removed. It is no longer possible to access screens via the <code>PUT|PATCH|DELETE</code> methods, the call must use <code>GET|POSTS</code> to receive/send data.</p>
+<p>Methods not used have been removed. It is no longer possible to access screens via the <code>PUT|PATCH|DELETE</code> methods,
+the call must use <code>GET|POSTS</code> to receive/send data.</p>
 <pre><code data-lang="php" class="notranslate">Method           | <span class="hl-constant">URI</span>                                  | Name
 -----------------+--------------------------------------+--------------
 <span class="hl-constant">GET</span>|<span class="hl-constant">HEAD</span>|<span class="hl-constant">POST</span>    | dashboard/idea/{method?}             | platform<span class="hl-delimeter">.</span>idea

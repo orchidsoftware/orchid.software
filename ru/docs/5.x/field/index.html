@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Элементы формы | Orchid - Laravel Admin Panel</title>
 
 
@@ -417,18 +417,19 @@
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">help</span>(<span class="hl-value">'Article title'</span>);
 </code></pre>
 <blockquote>
-<p>Заметьте многие методы такие как <code>canSee</code>,<code>required</code>,<code>title</code>,<code>help</code>,<code>vertical</code>,<code>horizontal</code>; и многие другие, доступны почти каждым <code>полям</code> системы и являются не обязательными</p>
+<p>Заметьте многие методы такие как <code>canSee</code>,<code>required</code>,<code>title</code>,<code>help</code>,<code>vertical</code>,<code>horizontal</code>; и многие другие,
+доступны почти каждым <code>полям</code> системы и являются не обязательными</p>
 </blockquote>
 <p>Одно из самых универсальных полей за счет указания типа, поддерживаются почти все <code>html</code> значения:</p>
 <ul>
-<li><strong>text</strong> – Текстовое поле. Предназначено для ввода символов с помощью клавиатуры.</li>
-<li><strong>file</strong> –  Поле для ввода имени файла, который пересылается на сервер.</li>
-<li><strong>hidden</strong> – Скрытое поле.</li>
-<li><strong>color</strong> – Виджет для выбора цвета.</li>
-<li><strong>email</strong> – Для адресов электронной почты.</li>
-<li><strong>number</strong> – Ввод чисел.</li>
-<li><strong>range</strong> – Ползунок для выбора чисел в указанном диапазоне.</li>
-<li><strong>url</strong> – Для веб-адресов.</li>
+<li><strong>text</strong> – Текстовое поле. Предназначено для ввода символов с помощью клавиатуры.</li>
+<li><strong>file</strong> –  Поле для ввода имени файла, который пересылается на сервер.</li>
+<li><strong>hidden</strong> – Скрытое поле.</li>
+<li><strong>color</strong> – Виджет для выбора цвета.</li>
+<li><strong>email</strong> – Для адресов электронной почты.</li>
+<li><strong>number</strong> – Ввод чисел.</li>
+<li><strong>range</strong> – Ползунок для выбора чисел в указанном диапазоне.</li>
+<li><strong>url</strong> – Для веб-адресов.</li>
 </ul>
 <h3><a href='#textarea' id='textarea'>Textarea</a></h3>
 <p>Поле <code>textarea</code> представляет собой элемент формы для создания области, в которую можно вводить несколько строк
@@ -444,7 +445,7 @@
 </code></pre>
 <h3><a href='#checkbox' id='checkbox'>Checkbox</a></h3>
 <p>Элемент графического пользовательского интерфейса, позволяющий пользователю управлять параметром с двумя
-состояниями — ☑ включено и ☐ выключено.</p>
+состояниями — ☑ включено и ☐ выключено.</p>
 <p>Пример записи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">CheckBox</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'free'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">value</span>(<span class="hl-number">1</span>)
@@ -497,7 +498,9 @@
 <h3><a href='#markdown-redaktor' id='markdown-redaktor'>Markdown редактор</a></h3>
 <p><picture alt='Markdown'><img src="/img/ui/markdown.png" alt="Markdown"></picture>
 <picture alt='Markdown2'><img src="/img/ui/markdown2.png" alt="Markdown2"></picture></p>
-<p>Редактор для облегчённого языка разметки, созданный с целью написания максимально читаемого и удобного для правки текста, но пригодного для преобразования в языки для продвинутых публикаций</p>
+<p>Редактор для облегчённого языка разметки,
+созданный с целью написания максимально читаемого и удобного для правки текста,
+но пригодного для преобразования в языки для продвинутых публикаций</p>
 <p>Пример записи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">SimpleMDE</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'markdown'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'О чём вы хотите рассказать?'</span>)
@@ -514,10 +517,10 @@
 </code></pre>
 <p>Доступны следующие языки:</p>
 <ul>
-<li>Markup – <code>markup</code>, <code>html</code>, <code>xml</code>, <code>svg</code>, <code>mathml</code></li>
-<li>CSS – <code>css</code></li>
-<li>C-like – <code>clike</code></li>
-<li>JavaScript – <code>javascript</code>, <code>js</code></li>
+<li>Markup – <code>markup</code>, <code>html</code>, <code>xml</code>, <code>svg</code>, <code>mathml</code></li>
+<li>CSS – <code>css</code></li>
+<li>C-like – <code>clike</code></li>
+<li>JavaScript – <code>javascript</code>, <code>js</code></li>
 </ul>
 <p>Поддерживается указание количество строк:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Code</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'code'</span>)
@@ -648,7 +651,8 @@
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'user'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">fromModel</span>(<span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>, <span class="hl-value">'email'</span>, <span class="hl-value">'uuid'</span>)
 </code></pre>
-<p>Возможны ситуации когда необходимо добавить некоторое значение которое означает, что поле не выбрано, для этого можно использовать метод <code>empty</code>:</p>
+<p>Возможны ситуации когда необходимо добавить некоторое значение которое означает, что поле не выбрано,
+для этого можно использовать метод <code>empty</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// Для массива</span>
 <span class="hl-type">Select</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'user'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">options</span>([
@@ -680,7 +684,8 @@
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">fromModel</span>(<span class="hl-type">Idea</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>, <span class="hl-value">'name'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'Выберите свою идею'</span>),
 </code></pre>
-<p>Для модификации загрузки можно использовать указание на <code>scope</code> модели, например, взять только активные:</p>
+<p>Для модификации загрузки можно использовать указание на <code>scope</code> модели,
+например, взять только активные:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
@@ -731,14 +736,14 @@
 </code></pre>
 <p>Доступные модификаторы:</p>
 <ul>
-<li><code>modal('modalName')</code> – создает кнопку вызывающую модальное окно с именем <code>modalName</code> в рамках текущего экрана</li>
-<li><code>right()</code> – Позиционирования элемента по правому краю экрана</li>
-<li><code>block()</code> – Позиционирование элемента по всей ширине экрана</li>
-<li><code>class('class-names')</code> – переписывает стандартные классы для кнопки</li>
-<li><code>link('url')</code> – добавляет ссылку для кнопки. Игнорируется при заданном modal</li>
-<li><code>method('methodName')</code> – при клике форма будет отправлена на заданный метод в рамках текущего экрана</li>
-<li><code>title('Click Me!')</code> – задает название текущей кнопки</li>
-<li><code>icon('icon-wallet)</code> – задает иконку для кнопки</li>
+<li><code>modal('modalName')</code> – создает кнопку вызывающую модальное окно с именем <code>modalName</code> в рамках текущего экрана</li>
+<li><code>right()</code> – Позиционирования элемента по правому краю экрана</li>
+<li><code>block()</code> – Позиционирование элемента по всей ширине экрана</li>
+<li><code>class('class-names')</code> – переписывает стандартные классы для кнопки</li>
+<li><code>link('url')</code> – добавляет ссылку для кнопки. Игнорируется при заданном modal</li>
+<li><code>method('methodName')</code> – при клике форма будет отправлена на заданный метод в рамках текущего экрана</li>
+<li><code>title('Click Me!')</code> – задает название текущей кнопки</li>
+<li><code>icon('icon-wallet)</code> – задает иконку для кнопки</li>
 </ul>
 </body>
 

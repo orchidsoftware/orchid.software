@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Вложения | Orchid - Laravel Admin Panel</title>
 
 
@@ -503,7 +503,8 @@ $attachment <span class="hl-operator">=</span> (<span class="hl-constant">new</s
 <p>Благодаря хешу, вложения не загружаются повторно. Вместо этого создаётся ссылка в базе данных на необходимый физический
 файл, позволяя эффективно использовать ресурсы. Файл будет удалён только тогда, когда все ссылки будут уничтожены.</p>
 <h2><a href='#udalenie-vlozenii' id='udalenie-vlozenii'>Удаление вложений</a></h2>
-<p>При удалении модели ее вложения не удаляются автоматически. В случае если вложение не должно существовать без модели, его нужно удалить непосредственно перед удалением модели. Если удалить запись о вложении в таблице <code>attachments</code>, файл
+<p>При удалении модели ее вложения не удаляются автоматически. В случае если вложение не должно существовать без модели,
+его нужно удалить непосредственно перед удалением модели. Если удалить запись о вложении в таблице <code>attachments</code>, файл
 не будет удален. Очищать вложения нужно через функцию <code>delete()</code> модели <code>Attachment</code>. В этом случае произойдет проверка
 на существование других ссылок на файл и если их нет, то файл удалится. Это легко можно сделать используя
 <a href="https://laravel.com/docs/master/eloquent-relationships">отношения</a> и
@@ -573,9 +574,9 @@ $attachment <span class="hl-operator">=</span> (<span class="hl-constant">new</s
 ],
 </code></pre>
 <ul>
-<li><p><strong>disk</strong> – имя хранилища, используемое для хранения файлов. Все настройки которого должны быть определены в
+<li><p><strong>disk</strong> – имя хранилища, используемое для хранения файлов. Все настройки которого должны быть определены в
 <code>/config/filesystems.php</code>.</p></li>
-<li><p><strong>generator</strong> – класс, который определяет, как будут называться загружаемые файлы и в каких каталогах они будут
+<li><p><strong>generator</strong> – класс, который определяет, как будут называться загружаемые файлы и в каких каталогах они будут
 находиться, а также как избежать их дублирования.</p></li>
 </ul>
 <h2><a href='#podpiska-na-sobytie-zagruzki' id='podpiska-na-sobytie-zagruzki'>Подписка на событие загрузки</a></h2>
@@ -600,7 +601,8 @@ $attachment <span class="hl-operator">=</span> (<span class="hl-constant">new</s
 }
 </code></pre>
 <p>Когда событие <code>UploadFileEvent</code> срабатывает, вызывается анонимная функция, зарегистрированная с помощью <code>Event::listen</code>.
-Внутри этой функции вы можете определить свою логику для обработки события, такую как обработка загруженного файла, выполнение проверок или запуск дополнительных действий.</p>
+Внутри этой функции вы можете определить свою логику для обработки события, такую как обработка загруженного файла,
+выполнение проверок или запуск дополнительных действий.</p>
 </body>
 
                                                                         </main>

@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Быстрый старт для начинающих | Orchid - Laravel Admin Panel</title>
 
 
@@ -548,7 +548,8 @@
 </code></pre>
 <p>Главным отличием экрана от контроллера, является определённая заранее структура, которая обслуживает
 только одну страницу, определяя данные и события.</p>
-<p>Как и контроллер, экран нужно регистрировать в файле маршрутов, определим его в файле для панели администрирования <code>routes/platform.php</code>:</p>
+<p>Как и контроллер, экран нужно регистрировать в файле маршрутов,
+определим его в файле для панели администрирования <code>routes/platform.php</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Screens\<span class="hl-type">EmailSenderScreen</span>;
 
 <span class="hl-type">Route</span><span class="hl-delimeter">::</span><span class="hl-function">screen</span>(<span class="hl-value">'email'</span>, <span class="hl-type">EmailSenderScreen</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">name</span>(<span class="hl-value">'platform.email'</span>);
@@ -610,7 +611,8 @@
     ];
 }
 </code></pre>
-<p>Теперь наша страница имеет некоторые элементы, но не производит действий, чтобы определить их необходимо создать новый публичный метод и указать ссылку на него в <code>commandBar</code>:</p>
+<p>Теперь наша страница имеет некоторые элементы, но не производит действий,
+чтобы определить их необходимо создать новый публичный метод и указать ссылку на него в <code>commandBar</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Screens;
 
 <span class="hl-keyword">use</span> App\<span class="hl-type">User</span>;
@@ -728,7 +730,8 @@
 </code></pre>
 <p>После этого мы имеем возможность отправлять email сообщения на адреса.</p>
 <blockquote>
-<p><strong>Обратите внимание</strong>, по умолчанию включен <code>smtp</code> драйвер для отправки почты, вы можете изменить его в <code>.env</code> файле на <code>log</code> для проверки.</p>
+<p><strong>Обратите внимание</strong>, по умолчанию включен <code>smtp</code> драйвер для отправки почты,
+вы можете изменить его в <code>.env</code> файле на <code>log</code> для проверки.</p>
 </blockquote>
 <p>Так как наша утилита вымышленная, мы можем пофантазировать и представить, что наш босс попросил ставить заголовок
 наших сообщений вида “Новости кампании за июль”, но иметь возможность менять его. Для этого добавим ключ в метод
@@ -746,7 +749,8 @@
 }
 </code></pre>
 <p>Теперь в поле с именем <code>subject</code> автоматически подстанавливается значение из результата.</p>
-<p>Все это время для отображения экрана приходилось в браузере указывать явную страницу, добавим новый пункт в меню, для этого
+<p>Все это время для отображения экрана приходилось в браузере указывать явную страницу, добавим новый пункт в меню,
+для этого
 в файле по адресу <code>app/Orchid/PlatformProvider.php</code> добавим объявление:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
  * <span class="hl-keyword">@return</span> <span class="hl-type">ItemMenu</span>[]
@@ -764,7 +768,8 @@
 }
 </code></pre>
 <p>Теперь наша утилита отображается в левом меню и активна при посещении.
-Навигация может осуществляться не только посредством переходов из меню, но и через хлебные крошки, чтобы добавить их к нашему экрану необходимо в <code>routes/breadcrumbs.php</code> добавить новое объявление по имени
+Навигация может осуществляться не только посредством переходов из меню, но и через хлебные крошки,
+чтобы добавить их к нашему экрану необходимо в <code>routes/breadcrumbs.php</code> добавить новое объявление по имени
 маршрута:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Breadcrumbs</span><span class="hl-delimeter">::</span><span class="hl-keyword"><span class="hl-function">for</span></span>(<span class="hl-value">'platform.email'</span>, <span class="hl-keyword">function</span> (<span class="hl-injection">$trail</span>) {
     $trail<span class="hl-delimeter">-&gt;</span><span class="hl-keyword"><span class="hl-function">parent</span></span>(<span class="hl-value">'platform.index'</span>);

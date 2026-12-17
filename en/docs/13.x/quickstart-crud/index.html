@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Data Management | Orchid - Laravel Admin Panel</title>
 
 
@@ -418,7 +418,8 @@
                                                         <head></head><body><p>This guide provides a minimal set for creating and editing models using the platform. In the current example, we
 will create admin pages for the blog.</p>
 <blockquote>
-<p><strong>Note.</strong> This tutorial is an important part of the tutorial, but if your application needs a simple CRUD, consider <a href="https://github.com/orchidsoftware/crud">using a dedicated package for this</a>.</p>
+<p><strong>Note.</strong> This tutorial is an important part of the tutorial, but if your application needs a simple CRUD,
+consider <a href="https://github.com/orchidsoftware/crud">using a dedicated package for this</a>.</p>
 </blockquote>
 <p>At this stage, it is advisable that you already familiarize yourself with the basics of the concept of
 <a href="/en/docs/13.x/screens">screens</a> and watch “<a href="/en/docs/13.x/quickstart">Quick start for
@@ -520,7 +521,8 @@ php artisan orchid:screen PostListScreen
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">name</span>(<span class="hl-value">'platform.post.list'</span>);
 </code></pre>
 <p>Now the screens are available for viewing at the address <code>/admin/post</code> and <code>/admin/posts</code>.
-The resulting screens currently have no data, no actions, edit the <code>PostEditScreen</code> for viewing by adding the name, description and required fields:</p>
+The resulting screens currently have no data, no actions, edit the <code>PostEditScreen</code> for viewing by adding the name,
+description and required fields:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Screens;
 
 <span class="hl-keyword">use</span> App\Models\<span class="hl-type">Post</span>;

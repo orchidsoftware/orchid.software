@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Управление вложенными файлами | Orchid - Laravel Admin Panel</title>
 
 
@@ -385,7 +385,8 @@
 ];
 <span class="hl-comment">//..</span>
 </code></pre>
-<p>Для записи данных в новую колонку, необходимо добавить подходящее поле в наш экран создания/редактирования, возьмем <code>Cropper</code> позволяющий обрезать изображение:</p>
+<p>Для записи данных в новую колонку, необходимо добавить подходящее поле в наш экран создания/редактирования,
+возьмем <code>Cropper</code> позволяющий обрезать изображение:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// app/Orchid/Screens/PostEditScreen.php</span>
 
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">layout</span>(): <span class="hl-keyword">array</span>
@@ -419,21 +420,24 @@
 }
 </code></pre>
 <blockquote>
-<p><strong>Примечание.</strong> Если в ходе загрузки файла, вы не увидели свое изображение в конечном результате, пожалуйста проверьте настройки <code>upload_max_filesize</code> и <code>post_max_size</code>, возможно требуется увеличить эти значения.</p>
+<p><strong>Примечание.</strong> Если в ходе загрузки файла, вы не увидели свое изображение в конечном результате,
+пожалуйста проверьте настройки <code>upload_max_filesize</code> и <code>post_max_size</code>, возможно требуется увеличить эти значения.</p>
 </blockquote>
-<p>Для такого поля дополнительно указали ширину и высоту, для возможности быть уверенными в том, что пропорции отображены пользователю. После сохранения записи с изображением в колонку базы данных будет записан
+<p>Для такого поля дополнительно указали ширину и высоту, для возможности быть уверенными в том,
+что пропорции отображены пользователю. После сохранения записи с изображением в колонку базы данных будет записан
 полный <code>url</code> адрес до изображения, например:</p>
 <pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//localhost:8000/storage/2019/08/02/0f92ef693c26f3c1dbe2e3792abac9254ee98310.png</span>
 </code></pre>
 <blockquote>
-<p><strong>Примечание.</strong> Cсылка на изображение формируется из <code>url</code> адреса указанного в вашем файле конфигурации, что при локальной разработки через встроенный веб-сервер требуется указание порта.</p>
+<p><strong>Примечание.</strong> Cсылка на изображение формируется из <code>url</code> адреса указанного в вашем файле конфигурации,
+что при локальной разработки через встроенный веб-сервер требуется указание порта.</p>
 </blockquote>
 <p>Это самая простая запись, но что если вы решите использовать <code>https</code> или сменить домен?
 Для этого лучше использовать относительную запись:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Cropper</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'post.hero'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">targetRelativeUrl</span>(),
 </code></pre>
-<p>Еще один вариант записи – использовать <a href="https://laravel.com/docs/master/eloquent-relationships">отношения</a>, для
+<p>Еще один вариант записи – использовать <a href="https://laravel.com/docs/master/eloquent-relationships">отношения</a>, для
 этого
 поле <code>Cropper</code> будет записывать номер загруженного файла:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Cropper</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'post.hero'</span>)

@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Таблицы | Orchid - Laravel Admin Panel</title>
 
 
@@ -712,7 +712,7 @@
 <span class="hl-keyword">class</span> <span class="hl-type">OrderShortInformation</span> <span class="hl-keyword">extends</span> <span class="hl-template">Component</span>
 {
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__construct</span>(<span class="hl-injection">
-        <span class="hl-keyword">public</span> readonly <span class="hl-type">Order</span> $order
+        <span class="hl-keyword">public</span> <span class="hl-keyword">readonly</span> <span class="hl-type">Order</span> $order
     </span>) {}
 
     <span class="hl-comment">/**
@@ -749,7 +749,7 @@
 </code></pre>
 <p>В качестве первого аргумента компонент получит всю строку, а не только данные ячейки.</p>
 <p>Поэтому, если вы используете deep injection в своем компоненте, важно указать имя переменной.</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__construct</span>(<span class="hl-injection"><span class="hl-type">Application</span> $application, <span class="hl-type">Order</span> $order, <span class="hl-keyword">int</span> $limit <span class="hl-operator">=</span> <span class="hl-number">300</span></span>)
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__construct</span>(<span class="hl-injection"><span class="hl-type">Application</span> $application, <span class="hl-type">Order</span> $order, <span class="hl-keyword">int</span> $limit <span class="hl-operator">=</span> <span class="hl-number"><span class="hl-number">300</span></span></span>)
 {
     <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">order</span> <span class="hl-operator">=</span> $order;
     <span class="hl-comment">// ...</span>
@@ -761,7 +761,8 @@
 ]);
 </code></pre>
 <h2><a href='#komponent-znacenie' id='komponent-znacenie'>Компонент - Значение</a></h2>
-<p>Это очень похоже на использование компонента выше, только предыдущий пример получает объект. Но это не всегда нужно, иногда нужно обработать только значение.</p>
+<p>Это очень похоже на использование компонента выше, только предыдущий пример получает объект. Но это не всегда нужно,
+иногда нужно обработать только значение.</p>
 <p>Для этого нужно добавить новый метод, который бы по умолчанию получал только значение ячейки без дополнительной
 информации. Например, я хочу отображать значения определенного формата:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\View\Components;
@@ -785,8 +786,8 @@
      */</span>
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__construct</span>(<span class="hl-injection">
         <span class="hl-type">float</span>   $value,
-        <span class="hl-keyword">int</span>     $decimals <span class="hl-operator">=</span> <span class="hl-number">0</span>,
-        ?<span class="hl-keyword">string</span> $decimal_separator <span class="hl-operator">=</span> ".",
+        <span class="hl-keyword">int</span>     $decimals <span class="hl-operator">=</span> <span class="hl-number"><span class="hl-number">0</span></span>,
+        ?<span class="hl-keyword">string</span> $decimal_separator <span class="hl-operator">=</span> "<span class="hl-delimeter">.</span>",
         ?<span class="hl-keyword">string</span> $thousands_separator <span class="hl-operator">=</span> ","
     </span>) {
         <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">value</span> <span class="hl-operator">=</span> <span class="hl-function">number_format</span>($value, $decimals, $decimal_separator, $thousands_separator);
@@ -896,7 +897,8 @@ blade;
 }
 </code></pre>
 <h2><a href='#rassirenie-kolonok' id='rassirenie-kolonok'>Расширение колонок</a></h2>
-<p>Работая с однотипными данными, часто требуется и обрабатывать их одинаковым образом. Для того чтобы не дублировать код, в слоях имеется возможность расширять класс <code>TD</code> собственными методами. Для этого необходимо в сервис-провайдере
+<p>Работая с однотипными данными, часто требуется и обрабатывать их одинаковым образом. Для того чтобы не дублировать код,
+в слоях имеется возможность расширять класс <code>TD</code> собственными методами. Для этого необходимо в сервис-провайдере
 зарегистрировать функцию замыкания.</p>
 <p>Пример регистрации:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// AppServiceProvider.php</span>

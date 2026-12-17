@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Элементы формы | Orchid - Laravel Admin Panel</title>
 
 
@@ -575,15 +575,18 @@
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>);
 </code></pre>
 <h2><a href='#polzovatelskoe-oformlenie' id='polzovatelskoe-oformlenie'>Пользовательское оформление</a></h2>
-<p>Пустые и невыразительные поля для ввода могут запутывать пользователя, но вы можете помочь с помощью указания заголовка.</p>
+<p>Пустые и невыразительные поля для ввода могут запутывать пользователя,
+но вы можете помочь с помощью указания заголовка.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'First name'</span>);
 </code></pre>
-<p>Когда требуется более подробно описать предназначение поля, тогда можно использовать подсказку:</p>
+<p>Когда требуется более подробно описать предназначение поля,
+тогда можно использовать подсказку:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">help</span>(<span class="hl-value">'What is your name?'</span>);
 </code></pre>
-<p>Если описание поля очень специфическое и требуется большое описание, можно использовать тултип, который будет показан в качестве всплывающего окна:</p>
+<p>Если описание поля очень специфическое и требуется большое описание,
+можно использовать тултип, который будет показан в качестве всплывающего окна:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">popover</span>(<span class="hl-value">'Tooltip - hint that user opens himself.'</span>);
 </code></pre>
@@ -593,7 +596,8 @@
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">horizontal</span>();
 </code></pre>
 <h3><a href='#obiazatelnoe-dlia-zapolneniia' id='obiazatelnoe-dlia-zapolneniia'>Обязательное для заполнения</a></h3>
-<p>Иногда вам может потребоваться указать поле обязательным к заполнению, для этого необходимо вызвать метод <code>required</code>:</p>
+<p>Иногда вам может потребоваться указать поле обязательным к заполнению,
+для этого необходимо вызвать метод <code>required</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">type</span>(<span class="hl-value">'text'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">required</span>();
@@ -609,7 +613,7 @@
 <h3><a href='#tipy' id='tipy'>Типы</a></h3>
 <p>Одно из самых универсальных полей за счет указания типа, поддерживаются  все <code>html</code> значения:</p>
 <blockquote>
-<p><strong>Обратите внимание</strong>. Поддержка новых HTML5 атрибутов полностью зависит от используемого браузера.</p>
+<p><strong>Обратите внимание</strong>. Поддержка новых HTML5&nbsp;атрибутов полностью зависит от используемого браузера.</p>
 </blockquote>
 <p>Текстовое поле. Предназначено для ввода символов с помощью клавиатуры.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">type</span>(<span class="hl-value">'text'</span>);
@@ -676,7 +680,7 @@ Mozilla</a>.</p>
 </code></pre>
 <h2><a href='#checkbox' id='checkbox'>CheckBox</a></h2>
 <p>Элемент графического пользовательского интерфейса, позволяющий пользователю управлять параметром с двумя
-состояниями — ☑ включено и ☐ выключено.</p>
+состояниями — ☑ включено и ☐ выключено.</p>
 <p>Пример записи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">CheckBox</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'free'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">value</span>(<span class="hl-number">1</span>)
@@ -754,7 +758,8 @@ Mozilla</a>.</p>
 <p><strong>Примечание.</strong> Обратите внимание на точку в конце имени. Она необходима для того, чтобы показать ожидаемость
 массива. Как если бы это был <code>HTML</code> код <code>&lt;input name='ideas[]'&gt;</code></p>
 </blockquote>
-<p>Для модификации загрузки можно использовать указание на <code>scope</code> модели, например, взять только активные:</p>
+<p>Для модификации загрузки можно использовать указание на <code>scope</code> модели,
+например, взять только активные:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
@@ -874,7 +879,8 @@ Mozilla</a>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Quill</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'html'</span>);
 </code></pre>
 <h2><a href='#markdown-redaktor' id='markdown-redaktor'>Markdown редактор</a></h2>
-<p>Редактор для облегчённого языка разметки, созданный с целью написания максимально читаемого и удобного для правки текста, но пригодного для преобразования в
+<p>Редактор для облегчённого языка разметки,
+созданный с целью написания максимально читаемого и удобного для правки текста, но пригодного для преобразования в
 языки для продвинутых публикаций.</p>
 <p><picture alt='Markdown'><img src="/img/ui/markdown.png" alt="Markdown"></picture>
 <picture alt='Markdown2'><img src="/img/ui/markdown2.png" alt="Markdown2"></picture></p>
@@ -891,7 +897,8 @@ Mozilla</a>.</p>
         <span class="hl-value">'Units'</span>,
     ])
 </code></pre>
-<p>Не всегда значения столбцов могут совпадать с тем, что нужно отображать в заголовках, для этого вы можете написать, используя ключи:</p>
+<p>Не всегда значения столбцов могут совпадать с тем, что нужно отображать в заголовках,
+для этого вы можете написать, используя ключи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Matrix</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'options'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">columns</span>([
         <span class="hl-value">'Attribute'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'attr'</span>,
@@ -925,10 +932,10 @@ Mozilla</a>.</p>
 </code></pre>
 <p>Доступны следующие языки:</p>
 <ul>
-<li>Markup – <code>markup</code>, <code>html</code>, <code>xml</code>, <code>svg</code>, <code>mathml</code></li>
-<li>CSS – <code>css</code></li>
-<li>C-like – <code>clike</code></li>
-<li>JavaScript – <code>javascript</code>, <code>js</code></li>
+<li>Markup – <code>markup</code>, <code>html</code>, <code>xml</code>, <code>svg</code>, <code>mathml</code></li>
+<li>CSS – <code>css</code></li>
+<li>C-like – <code>clike</code></li>
+<li>JavaScript – <code>javascript</code>, <code>js</code></li>
 </ul>
 <p>Поддерживается указание количества строк:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Code</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'code'</span>)
@@ -1047,11 +1054,11 @@ Mozilla</a>.</p>
 </code></pre>
 <p>Доступные модификаторы:</p>
 <ul>
-<li><code>right()</code> – позиционирование элемента по правому краю экрана.</li>
-<li><code>block()</code> – позиционирование элемента по всей ширине экрана.</li>
-<li><code>class('class-names')</code> – переписывает стандартные классы для кнопки.</li>
-<li><code>method('methodName')</code> – при клике форма будет отправлена на заданный метод в рамках текущего экрана.</li>
-<li><code>icon('icon-wallet)</code> – задает иконку для кнопки.</li>
+<li><code>right()</code> – позиционирование элемента по правому краю экрана.</li>
+<li><code>block()</code> – позиционирование элемента по всей ширине экрана.</li>
+<li><code>class('class-names')</code> – переписывает стандартные классы для кнопки.</li>
+<li><code>method('methodName')</code> – при клике форма будет отправлена на заданный метод в рамках текущего экрана.</li>
+<li><code>icon('icon-wallet)</code> – задает иконку для кнопки.</li>
 </ul>
 </body>
 

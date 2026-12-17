@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Меню | Orchid - Laravel Admin Panel</title>
 
 
@@ -357,9 +357,12 @@
                 </li>
                     </ul>
     </nav>
-                            <head></head><body><p>ORCHID включает в себя простой в использовании механизм для создания настраиваемых меню (навигации), с использованием drag &amp; drop и поддержкой локализации.</p>
+                            <head></head><body><p>ORCHID включает в себя простой в использовании механизм для создания настраиваемых меню (навигации),
+с использованием drag &amp; drop и поддержкой локализации.</p>
 <h2><a href='#konfiguraciia' id='konfiguraciia'>Конфигурация</a></h2>
-<p>Большинство меню отображаются в верхней части сайта, но расположение может отличаться для разных приложений, количество меню ограничено и определяется в файле конфигурации <code>config/press.php</code></p>
+<p>Большинство меню отображаются в верхней части сайта,
+но расположение может отличаться для разных приложений,
+количество меню ограничено и определяется в файле конфигурации <code>config/press.php</code></p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'menu'</span> <span class="hl-operator">=&gt;</span> [
     <span class="hl-value">'header'</span>  <span class="hl-operator">=&gt;</span> <span class="hl-value">'Top Menu'</span>,
     <span class="hl-value">'sidebar'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'Sidebar Menu'</span>,
@@ -367,7 +370,8 @@
 ],
 </code></pre>
 <h2><a href='#model' id='model'>Модель</a></h2>
-<p>Класс Menu – обычная модель <code>Eloquent</code>, ей доступны все его возможности, например, что бы вывести только родительские пункты меню с дочерними ссылками
+<p>Класс Menu – обычная модель <code>Eloquent</code>, ей доступны все его возможности,
+например, что бы вывести только родительские пункты меню с дочерними ссылками
 и учётом локализации необходимо:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> Orchid\Press\Models\Menu;
 

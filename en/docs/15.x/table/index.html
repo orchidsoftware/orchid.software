@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Table | Orchid - Laravel Admin Panel</title>
 
 
@@ -486,8 +486,10 @@
                     </ul>
     </nav>
                             <head></head><body><p>With the table layout, you can easily display large amounts of data in a structured and organized manner. Simply specify
-the fields you want to include in the table, and the table layout will take care of the rest, including sorting, filtering, and pagination. You can also customize the appearance of the table by setting various options, such as the
-table headings, row value, and more. Whether you are displaying a list of users, products, orders, or any other data, the table layout is a powerful and flexible tool for presenting your data in a clear and concise way.</p>
+the fields you want to include in the table, and the table layout will take care of the rest, including sorting,
+filtering, and pagination. You can also customize the appearance of the table by setting various options, such as the
+table headings, row value, and more. Whether you are displaying a list of users, products, orders, or any other data,
+the table layout is a powerful and flexible tool for presenting your data in a clear and concise way.</p>
 <p>To create a new table layout, you can use the following Artisan command:</p>
 <pre><code data-lang="php" class="notranslate">php artisan orchid:table PatientListLayout
 </code></pre>
@@ -672,7 +674,7 @@ processing.</p>
 <span class="hl-keyword">class</span> <span class="hl-type">OrderShortInformation</span> <span class="hl-keyword">extends</span> <span class="hl-template">Component</span>
 {
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__construct</span>(<span class="hl-injection">
-        <span class="hl-keyword">public</span> readonly <span class="hl-type">Order</span> $order
+        <span class="hl-keyword">public</span> <span class="hl-keyword">readonly</span> <span class="hl-type">Order</span> $order
     </span>) {}
 
     <span class="hl-comment">/**
@@ -709,7 +711,7 @@ processing.</p>
 </code></pre>
 <p>The component will receive the entire row as its first argument, not just the cell data.</p>
 <p>Therefore, if you are using a deep injection in your component, it is essential to specify the variable’s name.</p>
-<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__construct</span>(<span class="hl-injection"><span class="hl-type">Application</span> $application, <span class="hl-type">Order</span> $order, <span class="hl-keyword">int</span> $limit <span class="hl-operator">=</span> <span class="hl-number">300</span></span>)
+<pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__construct</span>(<span class="hl-injection"><span class="hl-type">Application</span> $application, <span class="hl-type">Order</span> $order, <span class="hl-keyword">int</span> $limit <span class="hl-operator">=</span> <span class="hl-number"><span class="hl-number">300</span></span></span>)
 {
     <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">order</span> <span class="hl-operator">=</span> $order;
     <span class="hl-comment">// ...</span>
@@ -745,8 +747,8 @@ cell, use <code>usingComponent</code> instead.</p>
      */</span>
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__construct</span>(<span class="hl-injection">
         <span class="hl-type">float</span>   $value,
-        <span class="hl-keyword">int</span>     $decimals <span class="hl-operator">=</span> <span class="hl-number">0</span>,
-        ?<span class="hl-keyword">string</span> $decimal_separator <span class="hl-operator">=</span> ".",
+        <span class="hl-keyword">int</span>     $decimals <span class="hl-operator">=</span> <span class="hl-number"><span class="hl-number">0</span></span>,
+        ?<span class="hl-keyword">string</span> $decimal_separator <span class="hl-operator">=</span> "<span class="hl-delimeter">.</span>",
         ?<span class="hl-keyword">string</span> $thousands_separator <span class="hl-operator">=</span> ","
     </span>) {
         <span class="hl-this-keyword">$this</span><span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">value</span> <span class="hl-operator">=</span> <span class="hl-function">number_format</span>($value, $decimals, $decimal_separator, $thousands_separator);

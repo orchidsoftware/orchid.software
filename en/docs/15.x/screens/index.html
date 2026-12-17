@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Screens | Orchid - Laravel Admin Panel</title>
 
 
@@ -601,7 +601,7 @@ address, a whole group registered. For clarity, you can run the <code>route:list
 dashboard/idea/{method?}      | orchid<span class="hl-delimeter">.</span>idea
 dashboard/idea/edit/{method?} | orchid<span class="hl-delimeter">.</span>idea<span class="hl-delimeter">.</span>edit
 </code></pre>
-<p><code>{method?}</code> – means an optional argument that may go further. Correspondingly, the name “edit” in the address falls
+<p><code>{method?}</code> – means an optional argument that may go further. Correspondingly, the name “edit” in the address falls
 under it. The result will be a redirect to “dashboard/idea/”. To avoid this, make sure to order your routes correctly.</p>
 <h2><a href='#querying-data' id='querying-data'>Querying Data</a></h2>
 <p>The <code>query</code> method of a screen is used to load data from the database or other sources. This data is then passed to the
@@ -682,7 +682,8 @@ the same name.</p>
 <p>In this example, we have declared a public property called $message. When a <code>GET</code> request is made to the screen, the
 <code>query</code> method is executed, and the value of the message key in the returned array is assigned to the <code>message</code>
 property.</p>
-<p>Then, in the <code>name</code> method, we return the value of the $message property. This means that when the screen is displayed, the page title will contain the words “Hello World!”</p>
+<p>Then, in the <code>name</code> method, we return the value of the $message property. This means that when the screen is displayed,
+the page title will contain the words “Hello World!”</p>
 <p>Using public properties in this way is a useful way to pass data between different methods of a screen class, and can be
 especially helpful when building complex screens with multiple layouts and views.</p>
 <h2><a href='#screen-actions' id='screen-actions'>Screen Actions</a></h2>
@@ -776,7 +777,7 @@ route. The <code>method</code> property must be specified in the attributes usin
     <span class="hl-start-end-tag">&lt;</span><span class="hl-tag">button</span> <span class="hl-attribute">type</span><span class="hl-delimeter">=</span><span class="hl-value">"submit"</span><span class="hl-start-end-tag">&gt;</span>Say "Hello, World!"<span class="hl-start-end-tag">&lt;/</span><span class="hl-tag">button</span><span class="hl-start-end-tag">&gt;</span>
 <span class="hl-start-end-tag">&lt;/</span><span class="hl-tag">form</span><span class="hl-start-end-tag">&gt;</span>
 </code></pre>
-<p>This will send a <code>POST</code> request to the 'orchid.screens.users’ screen with a method attribute of <code>hello</code>, which will
+<p>This will send a <code>POST</code> request to the ‘orchid.screens.users’ screen with a method attribute of <code>hello</code>, which will
 trigger the corresponding method on the server-side.</p>
 <p>You can also use this with the UI buttons:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\Actions\<span class="hl-type">Button</span>;
@@ -791,7 +792,8 @@ trigger the corresponding method on the server-side.</p>
 <p>Separation of logic and presentation is one of the design principles with Laravel Orchid. One of the elements of the
 presentation are “Layouts” (layouts), which can be displayed in various variations. If you try to explain briefly, it
 turns out that this is a <code>view</code> on steroids.</p>
-<p>In most cases, we use the same type of elements to form a page. For example, imagine a block that displays the name, signature, and profile avatar:</p>
+<p>In most cases, we use the same type of elements to form a page. For example, imagine a block that displays the name,
+signature, and profile avatar:</p>
 <pre><code data-lang="html" class="notranslate"><span class="hl-start-end-tag">&lt;</span><span class="hl-tag">div</span> <span class="hl-attribute">class</span><span class="hl-delimeter">=</span><span class="hl-value">"d-sm-flex flex-row flex-wrap text-center text-sm-left align-items-center"</span><span class="hl-start-end-tag">&gt;</span>
     <span class="hl-start-end-tag">&lt;</span><span class="hl-tag">span</span> <span class="hl-attribute">class</span><span class="hl-delimeter">=</span><span class="hl-value">"thumb-sm avatar m-r-xs"</span><span class="hl-start-end-tag">&gt;</span>
         <span class="hl-start-end-tag">&lt;</span><span class="hl-tag">img</span> <span class="hl-attribute">src</span><span class="hl-delimeter">=</span><span class="hl-value">"/avatar/maria.jpg"</span> <span class="hl-attribute">class</span><span class="hl-delimeter">=</span><span class="hl-value">"bg-light"</span> <span class="hl-attribute">alt</span><span class="hl-delimeter">=</span><span class="hl-value">"Maria"</span> <span class="hl-start-end-tag">/&gt;</span>
@@ -843,8 +845,8 @@ configurable design. To pass custom parameters to your layout you can use the cl
 <span class="hl-keyword">class</span> <span class="hl-type">ReusableLayout</span> <span class="hl-keyword">extends</span> <span class="hl-template">Rows</span>
 {
     <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">__construct</span>(<span class="hl-injection">
-        <span class="hl-keyword">private</span> readonly <span class="hl-keyword">string</span> $prefix,
-        <span class="hl-keyword">private</span> readonly <span class="hl-keyword">string</span> $title
+        <span class="hl-keyword">private</span> <span class="hl-keyword">readonly</span> <span class="hl-keyword">string</span> $prefix,
+        <span class="hl-keyword">private</span> <span class="hl-keyword">readonly</span> <span class="hl-keyword">string</span> $title
     </span>) {}
 
     <span class="hl-comment">/**

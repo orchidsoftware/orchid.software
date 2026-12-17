@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Platform Menu | Orchid - Laravel Admin Panel</title>
 
 
@@ -537,9 +537,9 @@ required to be displayed.</p>
 item to a specific place.
 There are several such places:</p>
 <ul>
-<li><strong>registerMainMenu</strong> – The menu displayed on each page on the left side.</li>
-<li><strong>registerSystemMenu</strong> – The menu that forms the navigation on the system page.</li>
-<li><strong>registerProfileMenu</strong> – The menu displayed when you click on the profile.</li>
+<li><strong>registerMainMenu</strong> – The menu displayed on each page on the left side.</li>
+<li><strong>registerSystemMenu</strong> – The menu that forms the navigation on the system page.</li>
+<li><strong>registerProfileMenu</strong> – The menu displayed when you click on the profile.</li>
 </ul>
 <h2><a href='#options' id='options'>Options</a></h2>
 <p>Basic use:</p>
@@ -559,7 +559,8 @@ changed manually by means of the <code>slug</code> method.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">ItemMenu</span><span class="hl-delimeter">::</span><span class="hl-function">label</span>(<span class="hl-value">'Example'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'route.idea'</span>);
 </code></pre>
 <p>To determine the link activity, use the <a href="https://github.com/dwightwatson/active">dwightwatson/active</a> package
-Link activity, when using <code>route</code> and<code>url</code> is set automatically, but it is acceptable to change with the help of explicit instructions:</p>
+Link activity, when using <code>route</code> and<code>url</code> is set automatically,
+but it is acceptable to change with the help of explicit instructions:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">ItemMenu</span><span class="hl-delimeter">::</span><span class="hl-function">label</span>(<span class="hl-value">'Example'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'route.idea'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">active</span>(<span class="hl-value">'route.idea*'</span>);
@@ -605,7 +606,8 @@ depending on the availability of rights or other circumstances, for this:</p>
     });
 </code></pre>
 <h2><a href='#nested-menu' id='nested-menu'>Nested menu</a></h2>
-<p>To be able to create a submenu, you need to add the main item and specify its unique name using the <code>slug</code> method, then you can add other elements to the new item.</p>
+<p>To be able to create a submenu, you need to add the main item and specify its unique name using the <code>slug</code> method,
+then you can add other elements to the new item.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">ItemMenu</span><span class="hl-delimeter">::</span><span class="hl-function">label</span>(<span class="hl-value">'My menu'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">slug</span>(<span class="hl-value">'Idea'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">childs</span>();

@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Концепция экранов | Orchid - Laravel Admin Panel</title>
 
 
@@ -510,7 +510,8 @@
 каждый элемент имеет свойства, которые влияют на его внешний вид и поведение.</p>
 <p>Проще говоря, то, что пользователь видит на странице и какие действия совершает, описывается в одном классе под
 названием “Экран”. Он не знает откуда берутся данные, это может быть: база данных, API или любые другие внешние
-источники. Построение внешнего вида основано на предоставленных <code>шаблонах</code> (Layouts) и всё, что вам нужно сделать, это лишь определить какие данные будут показаны в том или ином шаблоне.</p>
+источники. Построение внешнего вида основано на предоставленных <code>шаблонах</code> (Layouts) и всё, что вам нужно сделать,
+это лишь определить какие данные будут показаны в том или ином шаблоне.</p>
 <p><picture alt='Screens'><img src="/img/docs-archive/9da4398f0689ed84-screens.jpg" alt="Screens"></picture></p>
 <h2><a href='#sozdanie' id='sozdanie'>Создание</a></h2>
 <p>Вы можете создать новый экран выполнив Artisan команду:</p>
@@ -572,7 +573,7 @@
 </code></pre>
 <h2><a href='#registraciia-v-marsrutax' id='registraciia-v-marsrutax'>Регистрация в маршрутах</a></h2>
 <p>Прежде чем, быть доступными по прямому URL адресу экраны, так же как и контроллеры, необходимо зарегистрировать в
-файле маршрутов <code>/routes/platform.php</code>. Записанные в него маршруты будут проходить через 'middleware’ указанные в
+файле маршрутов <code>/routes/platform.php</code>. Записанные в него маршруты будут проходить через ‘middleware’ указанные в
 <code>private</code> <a href="/ru/docs/7.x/configuration">конфигурации</a>. Зарегистрировать каждый экран можно с помощью метода <code>screen</code> у
 <code>Route</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Screens\<span class="hl-type">Idea</span>;
@@ -605,7 +606,7 @@
 dashboard/idea/{method?}/{argument?}      | platform<span class="hl-delimeter">.</span>idea
 dashboard/idea/edit/{method?}/{argument?} | platform<span class="hl-delimeter">.</span>idea<span class="hl-delimeter">.</span>edit
 </code></pre>
-<p>{method?} – означает не обязательный аргумент который может идти далее.
+<p>{method?} – означает не обязательный аргумент который может идти далее.
 Соотвественно под него попадает имя “edit” в адресе.
 В итоге будет редирект на “dashboard/idea/”</p>
 <h2><a href='#polucenie-dannyx' id='polucenie-dannyx'>Получение данных</a></h2>

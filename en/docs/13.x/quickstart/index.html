@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Quick Start for Beginners | Orchid - Laravel Admin Panel</title>
 
 
@@ -626,7 +626,8 @@ This method takes two arguments: the url of the screen, and the class name of th
 corresponding URL. In this case, since we registered the route as <code>/admin/task</code>, we can visit the screen by going
 to <code>http://your-app.test/admin/task</code> in the browser.</p>
 <p>When you visit the screen for the first time, it will likely be empty, as we have not yet defined any content or
-layout for the page. To fill the screen with elements, we will need to define the data and events for the screen, and use them to render the content of the page.</p>
+layout for the page. To fill the screen with elements, we will need to define the data and events for the screen,
+and use them to render the content of the page.</p>
 <p>To add a name and description to our screen, we will need to update the <code>name</code> and <code>description</code> methods as
 follows:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
@@ -724,7 +725,8 @@ name, with the label “Name”.</p>
 <p>If you visit the screen in the browser, you will notice that the modal window is not displayed, even though we have
 defined it in the <code>layout</code> method. This is because the modal is hidden by default, and must be called in order to
 be displayed.</p>
-<p>To call the modal window, we can add a button to the screen that will trigger the modal when clicked. To do this, we can use the <code>commandBar</code> method of the screen class, which defines the basic actions that are available on the
+<p>To call the modal window, we can add a button to the screen that will trigger the modal when clicked. To do this,
+we can use the <code>commandBar</code> method of the screen class, which defines the basic actions that are available on the
 screen.</p>
 <p>To add a button that calls the modal window, we can update the <code>commandBar</code> method as follows:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\Actions\<span class="hl-type">ModalToggle</span>;
@@ -751,7 +753,8 @@ modal.</p>
 behavior of the button.</p>
 <h3><a href='#creating-the-task' id='creating-the-task'>Creating the Task</a></h3>
 <p>To handle the submission of the modal window form, we will need to define a method that will be called when the
-form is sent to the server. This method can be used to validate the form data, save the new task to the database, and perform any other necessary actions.</p>
+form is sent to the server. This method can be used to validate the form data, save the new task to the database,
+and perform any other necessary actions.</p>
 <p>To define the method that will be called when the form is submitted, we can update the screen class as follows:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Models\<span class="hl-type">Task</span>;
 <span class="hl-keyword">use</span> Illuminate\Http\<span class="hl-type">Request</span>;

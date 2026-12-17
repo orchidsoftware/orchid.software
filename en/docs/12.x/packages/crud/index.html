@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Laravel Orchid CRUD | Orchid - Laravel Admin Panel</title>
 
 
@@ -476,7 +476,8 @@
 <p>Laravel Orchid has provided a unique experience for writing applications. Still, sometimes a simple CRUD needs to
 be done when it might seem overkill.
 Therefore, we have created a new package aimed at developers who want to quickly create a user interface for
-eloquent models with functions such as creating, reading, updating, and deleting.</p>
+eloquent models with functions such as creating,
+reading, updating, and deleting.</p>
 <p>You can describe the entire process using one file. And when you need more options, it’s easy to switch to using
 the platform.
 All fields, filters, and traits are compatible.</p>
@@ -547,7 +548,8 @@ goals. But we will assume that you have set these for your model:</p>
 <h2><a href='#defining-fields' id='defining-fields'>Defining Fields</a></h2>
 <p>Each resource contains a <code>fields</code> method. This method returns an array of fields, which generally extend the
 <code>Orchid\Screen\Field</code> class. To add a field to a resource, we can add it to the resource’s <code>fields</code> method.
-Typically, fields may be created using their static <code>make</code> method. This method accepts several arguments; however, you usually only need to pass the field’s name.</p>
+Typically, fields may be created using their static <code>make</code> method. This method accepts several arguments; however,
+you usually only need to pass the field’s name.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Input</span>;
 
 <span class="hl-comment">/**
@@ -587,7 +589,8 @@ method. Typically, columns may be created using their static <code>make</code> m
 <p>The CRUD generation package is entirely based on the table layer. You can <a href="/en/docs/12.x/table">read more about this on the
 documentation page</a>.</p>
 <h2><a href='#defining-legend' id='defining-legend'>Defining Legend</a></h2>
-<p>Each resource contains a <code>legend</code> method. It determines how the model will look when viewed. To add to a resource, we can add it to the resource’s <code>legend</code> method. Typically, columns may be created using their static <code>make</code>
+<p>Each resource contains a <code>legend</code> method. It determines how the model will look when viewed. To add to a resource,
+we can add it to the resource’s <code>legend</code> method. Typically, columns may be created using their static <code>make</code>
 method.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-type">Sight</span>;
 
@@ -652,8 +655,8 @@ rendered and, if necessary, swapped out for the viewed model.</p>
 </code></pre>
 <p>We already offer some prepared filters:</p>
 <ul>
-<li><code>Orchid\Crud\Filters\DefaultSorted</code> – Setting default column sorting</li>
-<li><code>Orchid\Crud\Filters\WithTrashed</code> – To display deleted records</li>
+<li><code>Orchid\Crud\Filters\DefaultSorted</code> – Setting default column sorting</li>
+<li><code>Orchid\Crud\Filters\WithTrashed</code> – To display deleted records</li>
 </ul>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
 {
@@ -756,7 +759,8 @@ resource. By default, all resources are available to every user.</p>
 }
 </code></pre>
 <p>It is necessary to give the right to manage it to the user.
-To click on the profile in the left column, go to the system page, and then to the page with users, you can issue them a mandate or assign a role. After that, they will be displayed in the left menu.</p>
+To click on the profile in the left column, go to the system page, and then to the page with users,
+you can issue them a mandate or assign a role. After that, they will be displayed in the left menu.</p>
 <h2><a href='#actions' id='actions'>Actions</a></h2>
 <p>Actions may be generated using the <code>orchid:action</code> Artisan command:</p>
 <pre><code data-lang="shell" class="notranslate">php artisan orchid:action CustomAction

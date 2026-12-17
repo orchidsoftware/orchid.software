@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Концепция экранов | Orchid - Laravel Admin Panel</title>
 
 
@@ -504,7 +504,7 @@
 </code></pre>
 <h2><a href='#registraciia-v-marsrutax' id='registraciia-v-marsrutax'>Регистрация в маршрутах</a></h2>
 <p>Прежде чем быть доступными по прямому URL адресу, экраны, так же как и контроллеры, необходимо зарегистрировать в
-файле маршрутов <code>/routes/platform.php</code>. Записанные в него маршруты будут проходить через 'middleware’, указанные в
+файле маршрутов <code>/routes/platform.php</code>. Записанные в него маршруты будут проходить через ‘middleware’, указанные в
 <code>private</code> <a href="/ru/docs/13.x/configuration">конфигурации</a>. Зарегистрировать каждый экран можно с помощью метода <code>screen</code> у
 <code>Route</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Screens\<span class="hl-type">Idea</span>;
@@ -537,7 +537,7 @@
 dashboard/idea/{method?}      | platform<span class="hl-delimeter">.</span>idea
 dashboard/idea/edit/{method?} | platform<span class="hl-delimeter">.</span>idea<span class="hl-delimeter">.</span>edit
 </code></pre>
-<p><code>{method?}</code> – означает необязательный аргумент, который может идти далее.
+<p><code>{method?}</code> – означает необязательный аргумент, который может идти далее.
 Соответственно под него попадает имя “edit” в адресе.
 В итоге будет редирект на “dashboard/idea/”</p>
 <h2><a href='#polucenie-dannyx' id='polucenie-dannyx'>Получение данных</a></h2>
@@ -661,7 +661,8 @@ dashboard/idea/edit/{method?} | platform<span class="hl-delimeter">.</span>idea<
 <p>Разделение логики и презентации является одним из принципов разработки с Orchid. Одним из элементов презентации
 являются “Layouts” (макеты/слои), которые могут отображаться в различных вариациях. Если попытаться объяснить
 коротко, то получится, что это <code>view</code> на стероидах.</p>
-<p>Для формирования страницы в большинстве случаев мы используем однотипные элементы. Например, представим блок, который отображает имя, подпись и аватар профиля:</p>
+<p>Для формирования страницы в большинстве случаев мы используем однотипные элементы. Например, представим блок,
+который отображает имя, подпись и аватар профиля:</p>
 <pre><code data-lang="php" class="notranslate">&lt;div class=<span class="hl-value">"d-sm-flex flex-row flex-wrap text-center text-sm-left align-items-center"</span>&gt;
  &lt;span class=<span class="hl-value">"thumb-sm avatar m-r-xs"</span>&gt;
         &lt;img src=<span class="hl-value">"/avatar/maria.jpg"</span> class=<span class="hl-value">"bg-light"</span> alt=<span class="hl-value">"Maria"</span>&gt;
@@ -674,7 +675,8 @@ dashboard/idea/edit/{method?} | platform<span class="hl-delimeter">.</span>idea<
 </code></pre>
 <p>Простое отображение блока с профилем может фигурировать на десятках страниц и если они скопированы, то поддержание
 их внешнего вида может потребовать много времени. Поэтому прорабатываются различные варианты повторного
-использования. Это называется компонентным подходом. Вне зависимости от способа доставки и уровня ответственности, практикуется как в <code>Blade</code> так и в <code>React/Vue/Angular</code>.</p>
+использования. Это называется компонентным подходом. Вне зависимости от способа доставки и уровня ответственности,
+практикуется как в <code>Blade</code> так и в <code>React/Vue/Angular</code>.</p>
 <p>Именно из таких компонентов и состоят слои платформы. Явным отличием является только то, что необходимо оперировать
 именно классами, создавая которые Вы явно определяете, что принятый параметр <code>avatar</code> будет вставлен в теге
 <code>&lt;img&gt;</code>, без необходимости каждый раз править исходный код.</p>

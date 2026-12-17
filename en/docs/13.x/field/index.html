@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Form Elements | Orchid - Laravel Admin Panel</title>
 
 
@@ -565,10 +565,12 @@ To hide a form element, you can use the <code>canSee()</code> method and pass a 
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">canSee</span>(<span class="hl-constant">false</span>);
 </code></pre>
 <blockquote>
-<p>Note that many methods, such as <code>canSee</code>, <code>required</code>, <code>title</code>, <code>help</code>, <code>vertical</code>, <code>horizontal</code> and many others, are available in almost every <code>field</code> of the system.</p>
+<p>Note that many methods, such as <code>canSee</code>, <code>required</code>, <code>title</code>, <code>help</code>, <code>vertical</code>, <code>horizontal</code> and many others,
+are available in almost every <code>field</code> of the system.</p>
 </blockquote>
 <h3><a href='#types-of-input' id='types-of-input'>Types of Input</a></h3>
-<p>One of the most universal fields is the <code>input</code> field, which allows you to specify a variety of types such as text, file, hidden, color, email, number, range, and url. The type attribute determines the kind of input field you want
+<p>One of the most universal fields is the <code>input</code> field, which allows you to specify a variety of types such as text,
+file, hidden, color, email, number, range, and url. The type attribute determines the kind of input field you want
 to create and the kind of data it will accept. Here are some examples of using the <code>type</code> method:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">type</span>(<span class="hl-value">'text'</span>);
 </code></pre>
@@ -594,7 +596,7 @@ to create and the kind of data it will accept. Here are some examples of using t
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">type</span>(<span class="hl-value">'url'</span>);
 </code></pre>
 <blockquote>
-<p><strong>Please note</strong>. Please note that support for new HTML5 attributes such as <code>color</code> and <code>range</code> is dependent on
+<p><strong>Please note</strong>. Please note that support for new HTML5&nbsp;attributes such as <code>color</code> and <code>range</code> is dependent on
 the browser being used. You can learn more about attribute types at <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Input">Mozilla’s
 website</a>.</p>
 </blockquote>
@@ -609,7 +611,8 @@ included. Here is an example of using a mask to enforce a standard phone number 
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">mask</span>(<span class="hl-value">'(999) 999-9999'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'Phone number'</span>);
 </code></pre>
-<p>You can also pass an array of options to the <code>mask()</code> method to customize the behavior of the mask. For example, you can use the <code>numericInput</code> option to specify that only numeric characters should be accepted:</p>
+<p>You can also pass an array of options to the <code>mask()</code> method to customize the behavior of the mask. For example,
+you can use the <code>numericInput</code> option to specify that only numeric characters should be accepted:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Input</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'price'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">title</span>(<span class="hl-value">'Price'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">mask</span>([
@@ -746,7 +749,8 @@ methods:</p>
 <p><strong>Note.</strong> Note the dot at the end of the name. It is necessary in order to show the expectedness of the array. As
 if it were <code>HTML</code> code <code>&lt;input name='ideas[]'&gt;</code></p>
 </blockquote>
-<p>To modify the load, you can use the reference to the <code>scope</code> model, for example, take only active:</p>
+<p>To modify the load, you can use the reference to the <code>scope</code> model,
+for example, take only active:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
@@ -893,7 +897,7 @@ include in the list using the <code>listIdentifiers()</code> method:</p>
 <p>Example:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Quill</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'html'</span>);
 </code></pre>
-<p>There are 6 groups of controls available:</p>
+<p>There are 6&nbsp;groups of controls available:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Quill</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'html'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">toolbar</span>([<span class="hl-value">"text"</span>, <span class="hl-value">"color"</span>, <span class="hl-value">"header"</span>, <span class="hl-value">"list"</span>, <span class="hl-value">"format"</span>, <span class="hl-value">"media"</span>]);
 </code></pre>
@@ -986,10 +990,10 @@ write using the keys:</p>
 </code></pre>
 <p>The following languages are available:</p>
 <ul>
-<li>Markup – <code>markup</code>, <code>html</code>, <code>xml</code>, <code>svg</code>, <code>mathml</code></li>
-<li>CSS – <code>css</code></li>
-<li>C-like – <code>clike</code></li>
-<li>JavaScript – <code>javascript</code>, <code>js</code></li>
+<li>Markup – <code>markup</code>, <code>html</code>, <code>xml</code>, <code>svg</code>, <code>mathml</code></li>
+<li>CSS – <code>css</code></li>
+<li>C-like – <code>clike</code></li>
+<li>JavaScript – <code>javascript</code>, <code>js</code></li>
 </ul>
 <p>The number of lines is supported:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Code</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'code'</span>)
@@ -1150,11 +1154,11 @@ And to add a simple link in the form.</p>
 </code></pre>
 <p>Available modifiers:</p>
 <ul>
-<li><code>right()</code> – Positioning the element on the right edge of the screen</li>
-<li><code>block()</code> – Positioning the element across the entire width of the screen</li>
-<li><code>class('class-names')</code> – rewrites the standard button classes</li>
-<li><code>method('methodName')</code> – when clicked, the form will be sent to the specified method within the current screen</li>
-<li><code>icon('icon-wallet')</code> – sets an icon for the button</li>
+<li><code>right()</code> – Positioning the element on the right edge of the screen</li>
+<li><code>block()</code> – Positioning the element across the entire width of the screen</li>
+<li><code>class('class-names')</code> – rewrites the standard button classes</li>
+<li><code>method('methodName')</code> – when clicked, the form will be sent to the specified method within the current screen</li>
+<li><code>icon('icon-wallet')</code> – sets an icon for the button</li>
 </ul>
 <h2><a href='#dropdown' id='dropdown'>Dropdown</a></h2>
 <p>You can easily create a DropDown action button combining all other actions.

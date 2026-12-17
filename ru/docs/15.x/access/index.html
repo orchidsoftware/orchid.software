@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Права доступа | Orchid - Laravel Admin Panel</title>
 
 
@@ -524,7 +524,8 @@ $user<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">permissio
 $user<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">permissions</span><span class="hl-delimeter">-&gt;</span><span class="hl-function">toArray</span>();
 </code></pre>
 <p><code>count()</code> считает разрешённые ключи. <code>isEmpty()</code> проверяет отсутствие любых назначений, включая запреты.
-Это не массив и не изменяемая коллекция Laravel. Для изменения получите карту через <code>toArray()</code>, обновите её, присвойте обратно и сохраните модель. При расширении <code>casts()</code> сохраняйте родительское приведение Permissions.</p>
+Это не массив и не изменяемая коллекция Laravel. Для изменения получите карту через <code>toArray()</code>, обновите её,
+присвойте обратно и сохраните модель. При расширении <code>casts()</code> сохраняйте родительское приведение Permissions.</p>
 <p><code>Orchid::allowedPermissions()</code> возвращает объект Permissions со всеми зарегистрированными разрешениями.
 В авторизованном обработчике формы прав Orchid используйте
 <code>Permissions::fromEncodedForm($request-&gt;input('permissions', []))</code> для декодирования ключей флажков.

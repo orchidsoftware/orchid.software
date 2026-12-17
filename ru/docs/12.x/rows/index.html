@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Строки | Orchid - Laravel Admin Panel</title>
 
 
@@ -416,8 +416,9 @@
                     </ul>
     </nav>
                             <head></head><body><p>Макет строк служит минимальным набором, который чаще всего используется.
-Его цель – объединять все необходимые элементы форм.</p>
-<p>Строки поддерживают короткую запись без создания отдельного класса, например, когда требуется показать одно – два поля.</p>
+Его цель – объединять все необходимые элементы форм.</p>
+<p>Строки поддерживают короткую запись без создания отдельного класса,
+например, когда требуется показать одно – два поля.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Support\Facades\<span class="hl-type">Layout</span>;
 <span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Input</span>;
 
@@ -525,7 +526,8 @@
 слой для определения разрешений, который используется сразу на экране редактирования пользователей и ролей. Но
 иногда необходимо применить один и тот же набор полей с разными значениями. Рассмотрим пример, когда нужно указать
 адрес.</p>
-<p>Такой набор будет и для клиента, и для заказчика, и появится дважды на одной и той же форме (например, в заказе, доставке и накладной). Для решения этой ситуации не нужно создавать и описывать практически одинаковые макеты.
+<p>Такой набор будет и для клиента, и для заказчика, и появится дважды на одной и той же форме (например, в заказе,
+доставке и накладной). Для решения этой ситуации не нужно создавать и описывать практически одинаковые макеты.
 Вместо этого давайте добавим логику к одному единственному слою.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Layouts;
 

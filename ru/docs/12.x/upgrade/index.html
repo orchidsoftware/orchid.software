@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Руководство по обновлению | Orchid - Laravel Admin Panel</title>
 
 
@@ -513,7 +513,8 @@ often»(«выпускайте раньше, выпускайте чаще»)
 к основным выпускам. Это означает, что мы не будем ждать произвольное количество месяцев, чтобы накопить большие
 изменения
 и выпустить следующую основную версию. Благодаря частому выпуску основных версий новые функции будут доступны
-раньше, а обновление на свежую версию будет намного проще.</p>
+раньше,
+а обновление на свежую версию будет намного проще.</p>
 <blockquote>
 <p>Мы пытаемся задокументировать все возможные критические изменения. Некоторые из этих изменений относятся к
 внутренним обращениям, поэтому только часть этих изменений может фактически повлиять на ваше приложение.</p>
@@ -542,7 +543,8 @@ composer.json:</p>
 }
 </code></pre>
 <h3><a href='#ikonki' id='ikonki'>Иконки</a></h3>
-<p>Значки теперь могут быть полностью заменены и не загружаются принудительно. Чтобы продолжить их использование, измените файл конфигурации:</p>
+<p>Значки теперь могут быть полностью заменены и не загружаются принудительно. Чтобы продолжить их использование,
+измените файл конфигурации:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'icons'</span> <span class="hl-operator">=&gt;</span> [
     <span class="hl-value">'orc'</span> <span class="hl-operator">=&gt;</span> \Orchid\IconPack\<span class="hl-type">Path</span><span class="hl-delimeter">::</span><span class="hl-function">getFolder</span>(),
 ],
@@ -665,7 +667,7 @@ composer.json:</p>
         <span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Sub element item 2'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'heart'</span>),
     ]),
 </code></pre>
-<p>Значение по умолчанию для сортировки изменено с 1000 на 0:</p>
+<p>Значение по умолчанию для сортировки изменено с 1000&nbsp;на 0:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Menu</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'Example screen'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">icon</span>(<span class="hl-value">'monitor'</span>)
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">route</span>(<span class="hl-value">'platform.example'</span>)
@@ -717,7 +719,7 @@ composer.json:</p>
 }
 </code></pre>
 <h3><a href='#stimulus' id='stimulus'>Stimulus</a></h3>
-<p>Фреймворк Stimulus обновлен до версии 2.0. Обратная совместимость сохранена, но в именах контроллеров избавлены от
+<p>Фреймворк Stimulus обновлен до версии 2.0. Обратная совместимость сохранена, но в именах контроллеров избавлены от
 префиксов:</p>
 <pre><code data-lang="js" class="notranslate"><span class="hl-comment">&lt;!--  before: --&gt;</span>
 <span class="hl-start-end-tag">&lt;</span><span class="hl-tag">div</span> <span class="hl-attribute">data-controller</span><span class="hl-delimeter">=</span><span class="hl-value">"fields--checkbox"</span><span class="hl-start-end-tag">&gt;</span>
@@ -876,7 +878,8 @@ document.<span class="hl-property"><span class="hl-function">addEventListener</s
 <h3><a href='#soobshhenie-o-relize' id='soobshhenie-o-relize'>Сообщение о релизе</a></h3>
 <p>Системное сообщение проинформировало пользователей о выпуске новой версии пакета. Но у них нет возможности
 обновиться без помощи разработчика.
-Это раздражало больше, чем поддерживало программное обеспечение в актуальном состоянии. По этому он был удалён, если вы использовали его (По умолчанию только на первом экране), то следует удалить его вызов так же как и <code>blade</code>
+Это раздражало больше, чем поддерживало программное обеспечение в актуальном состоянии. По этому он был удалён,
+если вы использовали его (По умолчанию только на первом экране), то следует удалить его вызов так же как и <code>blade</code>
 шаблон. Пример вызова в экране:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">return</span> [
     <span class="hl-value">'status'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Dashboard</span><span class="hl-delimeter">::</span><span class="hl-function">checkUpdate</span>(),

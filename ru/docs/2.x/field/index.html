@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Поля | Orchid - Laravel Admin Panel</title>
 
 
@@ -494,13 +494,14 @@
     <span class="hl-value">'markdown'</span>     <span class="hl-operator">=&gt;</span> Orchid\Platform\Fields\Types\<span class="hl-type">SimpleMDEField</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>,
 ],
 </code></pre>
-<p>Поля и поведения указываются отдельно, что позволяет использовать лишь ключ, например в записи мы хотим wysing редактор, а значением будет класс.
+<p>Поля и поведения указываются отдельно, что позволяет использовать лишь ключ,
+например в записи мы хотим wysing редактор, а значением будет класс.
 Это позволяет менять редактор с tinymce на summernote или ckeditor почти в один клик.</p>
 <blockquote>
 <p>Не стесняйтесь добавлять свои поля, например, для использования удобного редактора для вас или любых компонентов.</p>
 </blockquote>
 <h2><a href='#input' id='input'>Input</a></h2>
-<p>Input – является одним из разносторонних элементов формы и позволяет создавать разные части интерфейса и
+<p>Input – является одним из разносторонних элементов формы и позволяет создавать разные части интерфейса и
 обеспечивать взаимодействие с пользователем.
 Главным образом input предназначен для создания текстовых полей.</p>
 <p>Пример записи:</p>
@@ -515,7 +516,7 @@
 ];
 </code></pre>
 <blockquote>
-<p>Заметьте многие параметры такие как max, required,title, help и многие другие, доступны почти каждым <code>полям</code>
+<p>Заметьте многие параметры такие как max, required, title, help и многие другие, доступны почти каждым <code>полям</code>
 системы и являются не обязательными</p>
 </blockquote>
 <h2><a href='#wysiwyg' id='wysiwyg'>Wysiwyg</a></h2>
@@ -535,7 +536,9 @@
 <p>Для отображения в редакторе верхней панели и меню, в котором доступны функции полноэкранного режима и просмотр html
 кода, нужно установить атрибут <code>theme('modern')</code>.</p>
 <h2><a href='#markdown' id='markdown'>Markdown</a></h2>
-<p>Редактор для облегчённого языка разметки, созданный с целью написания максимально читаемого и удобного для правки текста, но пригодного для преобразования в языки для продвинутых публикаций</p>
+<p>Редактор для облегчённого языка разметки,
+созданный с целью написания максимально читаемого и удобного для правки текста,
+но пригодного для преобразования в языки для продвинутых публикаций</p>
 <p>Пример записи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">return</span> [
     <span class="hl-value">'body'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Field</span><span class="hl-delimeter">::</span><span class="hl-function">tag</span>(<span class="hl-value">'markdown'</span>)
@@ -566,7 +569,7 @@
 </code></pre>
 <h2><a href='#checkbox' id='checkbox'>Checkbox</a></h2>
 <p>Элемент графического пользовательского интерфейса, позволяющий пользователю управлять параметром с двумя
-состояниями — ☑ включено и ☐ выключено.</p>
+состояниями — ☑ включено и ☐ выключено.</p>
 <p>Пример записи:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">return</span> [
     <span class="hl-value">'free'</span> <span class="hl-operator">=&gt;</span> <span class="hl-type">Field</span><span class="hl-delimeter">::</span><span class="hl-function">tag</span>(<span class="hl-value">'checkbox'</span>)

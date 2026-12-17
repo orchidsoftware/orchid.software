@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Manage to file attachments | Orchid - Laravel Admin Panel</title>
 
 
@@ -452,7 +452,8 @@ in which we will store information about the main image in our blog post:</p>
 ];
 <span class="hl-comment">//..</span>
 </code></pre>
-<p>To write data to a new column, you need to add a suitable field to our create/edit screen, take <code>Cropper</code> to crop the image:</p>
+<p>To write data to a new column, you need to add a suitable field to our create/edit screen,
+take <code>Cropper</code> to crop the image:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// app/Orchid/Screens/PostEditScreen.php</span>
 
 <span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">layout</span>(): <span class="hl-keyword">array</span>
@@ -486,7 +487,8 @@ in which we will store information about the main image in our blog post:</p>
 }
 </code></pre>
 <blockquote>
-<p><strong>Note.</strong> If during the file upload, you did not see your image in the end result, please check the <code>upload_max_filesize</code> and <code>post_max_size settings</code>, you may need to increase these values.</p>
+<p><strong>Note.</strong> If during the file upload, you did not see your image in the end result,
+please check the <code>upload_max_filesize</code> and <code>post_max_size settings</code>, you may need to increase these values.</p>
 </blockquote>
 <p>For such a field, the width and height were additionally indicated, in order to be sure the proportions are
 displayed to the user. After saving the record with the image, the full <code>url</code> address to the image will be written
@@ -494,7 +496,8 @@ to the database column, for example:</p>
 <pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//localhost:8000/storage/2019/08/02/0f92ef693c26f3c1dbe2e3792abac9254ee98310.png</span>
 </code></pre>
 <blockquote>
-<p><strong>Note.</strong> The link to the image is formed from the <code>url</code> address specified in your configuration file, that for local development through the built-in web server, a port indication is required.</p>
+<p><strong>Note.</strong> The link to the image is formed from the <code>url</code> address specified in your configuration file,
+that for local development through the built-in web server, a port indication is required.</p>
 </blockquote>
 <p>This is the easiest entry, but what if you decide to use <code>https</code> or change the domain?
 To do this, it is better to use a relative notation:</p>

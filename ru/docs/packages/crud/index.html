@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Laravel Orchid CRUD | Orchid - Laravel Admin Panel</title>
 
 
@@ -496,7 +496,8 @@
                             <head></head><body><h2><a href='#vvedenie' id='vvedenie'>Введение</a></h2>
 <p>Laravel Orchid предоставляет уникальный опыт написания приложений. Тем не менее, иногда необходимо выполнить простой
 CRUD, тогда это может показаться излишним. Поэтому мы создали новый пакет, предназначенный для разработчиков, которые
-хотят быстро создать пользовательский интерфейс для моделей Eloquent с такими функциями, как создание, чтение, обновление и удаление.</p>
+хотят быстро создать пользовательский интерфейс для моделей Eloquent с такими функциями, как создание, чтение,
+обновление и удаление.</p>
 <p>Весь процесс можно описать одним файлом. А когда вам нужно больше возможностей, вы можете легко переключиться на
 использование платформы. Все поля, фильтры и признаки совместимы.</p>
 <h2><a href='#ustanovka' id='ustanovka'>Установка</a></h2>
@@ -565,7 +566,8 @@ Eloquent соответствует ресурс:</p>
 </code></pre>
 <h2><a href='#opredelenie-polei' id='opredelenie-polei'>Определение полей</a></h2>
 <p>Каждый ресурс содержит метод <code>fields</code>. Этот метод возвращает массив полей, которые обычно расширяют класс
-<code>Orchid\Screen\Field</code> класс. Чтобы добавить поле к ресурсу, мы можем добавить его в метод <code>fields</code> ресурса. Как правило, поля могут быть созданы с использованием их статического метода <code>make</code>. Этот метод принимает несколько аргументов;
+<code>Orchid\Screen\Field</code> класс. Чтобы добавить поле к ресурсу, мы можем добавить его в метод <code>fields</code> ресурса. Как правило,
+поля могут быть созданы с использованием их статического метода <code>make</code>. Этот метод принимает несколько аргументов;
 однако обычно вам нужно передать только имя поля.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\Fields\<span class="hl-type">Input</span>;
 
@@ -672,8 +674,8 @@ Eloquent соответствует ресурс:</p>
 </code></pre>
 <p>Мы предлагаем несколько готовых фильтров:</p>
 <ul>
-<li><code>Orchid\Crud\Filters\DefaultSorted</code> – Настройка сортировки столбцов по умолчанию</li>
-<li><code>Orchid\Crud\Filters\WithTrashed</code> – Для отображения удаленных записей</li>
+<li><code>Orchid\Crud\Filters\DefaultSorted</code> – Настройка сортировки столбцов по умолчанию</li>
+<li><code>Orchid\Crud\Filters\WithTrashed</code> – Для отображения удаленных записей</li>
 </ul>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">filters</span>(): <span class="hl-keyword">array</span>
 {
@@ -838,7 +840,7 @@ Eloquent соответствует ресурс:</p>
 </code></pre>
 <h2><a href='#politiki' id='politiki'>Политики</a></h2>
 <p>Чтобы ограничить, какие пользователи могут просматривать, создавать, обновлять или удалять ресурсы, используются
-<a href="https://laravel.com/docs/authorization#creating-policies">политики авторизации</a> Laravel. Политики — это простые классы
+<a href="https://laravel.com/docs/authorization#creating-policies">политики авторизации</a> Laravel. Политики — это простые классы
 PHP, которые организуют логику авторизации для конкретной модели или ресурса. Например, если ваше приложение является
 блогом, у вас может быть модель <code>Post</code> и соответствующий класс <code>PostPolicy</code>.</p>
 <p>Если CRUD обнаружит, что политика была зарегистрирована для модели, он автоматически проверит соответствующие методы

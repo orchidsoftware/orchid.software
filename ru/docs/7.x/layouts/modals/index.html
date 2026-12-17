@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Модальные окна | Orchid - Laravel Admin Panel</title>
 
 
@@ -524,7 +524,8 @@
                 </li>
                     </ul>
     </nav>
-                            <head></head><body><p>Эмуляция модального диалогового окна, появляющегося поверх основного содержимого страницы
+                            <head></head><body><p>Эмуляция модального диалогового окна,
+появляющегося поверх основного содержимого страницы
 в ответ на действия пользователя.</p>
 <p><picture alt='Modals'><img src="/img/layouts/modals.png" alt="Modals"></picture></p>
 <h2><a href='#opisanie-raboty' id='opisanie-raboty'>Описание работы</a></h2>
@@ -536,7 +537,7 @@
 <h2><a href='#kogda-ispolzovat' id='kogda-ispolzovat'>Когда использовать</a></h2>
 <p>В модальное окно нужно выносить второстепенное содержимое страниц, которое требуется только в некоторых случаях.
 Как правило, это настройки, создание новых документов, заполнение небольших форм, пошаговый мастер. Например, для
-ввода адреса — при клике по ссылке открывается модальное окно.</p>
+ввода адреса — при клике по ссылке открывается модальное окно.</p>
 <h2><a href='#ispolzovanie' id='ispolzovanie'>Использование</a></h2>
 <p>Модальные окна поддерживают короткий синтаксис через вызов статического метода, что не требует создания отдельного
 класса:</p>
@@ -584,8 +585,8 @@
 <h3><a href='#imena-knopok' id='imena-knopok'>Имена кнопок</a></h3>
 <p>Модальное окно имеет два действия:</p>
 <ul>
-<li>Цветная кнопка — действие по умолчанию, сохраняет проделанную работу или подтверждает вызванную ранее команду.</li>
-<li>Кнопка отмены — закрывает окно без сохранения введенных данных.</li>
+<li>Цветная кнопка — действие по умолчанию, сохраняет проделанную работу или подтверждает вызванную ранее команду.</li>
+<li>Кнопка отмены — закрывает окно без сохранения введенных данных.</li>
 </ul>
 <p>Вы можете установить собственные названия для них:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">Layout</span><span class="hl-delimeter">::</span><span class="hl-function">modal</span>(<span class="hl-value">'exampleModals'</span>, [
@@ -652,7 +653,8 @@
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">asyncParameters</span>(<span class="hl-value">'Hello world!'</span>);
 </code></pre>
 <blockquote>
-<p><strong>Обратите внимание</strong>, при использовании собственных шаблонов в содержимом окна используются динамические данные, которых нет в первоначальной загрузке. Для исключения возможных ошибок необходимо делать проверку на
+<p><strong>Обратите внимание</strong>, при использовании собственных шаблонов в содержимом окна используются динамические данные,
+которых нет в первоначальной загрузке. Для исключения возможных ошибок необходимо делать проверку на
 существование переменных. В шаблонизаторе <code>Blade</code> это может выглядеть как: <code>{{ $variable ?? '' }}</code>.</p>
 </blockquote>
 </body>

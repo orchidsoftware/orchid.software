@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Фильтры | Orchid - Laravel Admin Panel</title>
 
 
@@ -534,7 +534,8 @@
 </tbody>
 </table>
 <p>Используйте одно и то же имя в атрибутах модели, в <code>TD::make()</code> и в URL.
-Точка в <code>profile.city</code> обозначает переход к связанной модели, а <code>-&gt;</code> в <code>metadata-&gt;city</code> — <a href="/ru/docs/15.x/filters#znaceniia-json">ключ внутри JSON</a>.</p>
+Точка в <code>profile.city</code> обозначает переход к связанной модели,
+а <code>-&gt;</code> в <code>metadata-&gt;city</code> — <a href="/ru/docs/15.x/filters#znaceniia-json">ключ внутри JSON</a>.</p>
 <p>В разделе <a href="/ru/docs/15.x/filters#avtomaticeskaia-http-filtraciia-i-sortirovka">«Автоматическая HTTP фильтрация и сортировка»</a>
 показано, как разрешить эти параметры в модели.</p>
 <h2><a href='#klassiceskii-filtr' id='klassiceskii-filtr'>Классический фильтр</a></h2>
@@ -618,7 +619,8 @@
 <pre><code data-lang="shell" class="notranslate">php artisan orchid:selection MailingSelection
 </code></pre>
 <p>В сгенерированном методе <code>filters()</code> аннотация <code>@return iterable&lt;QueryFilter|class-string&lt;QueryFilter&gt;&gt;</code>
-разрешает возвращать экземпляры фильтров и имена классов. Включим в группу оба фильтра, поскольку <code>Orchid\Screen\Filter</code> наследует <code>QueryFilter</code>.</p>
+разрешает возвращать экземпляры фильтров и имена классов. Включим в группу оба фильтра,
+поскольку <code>Orchid\Screen\Filter</code> наследует <code>QueryFilter</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Orchid\Layouts;
 
 <span class="hl-keyword">use</span> App\Orchid\Filters\<span class="hl-type">EmailFilter</span>;
@@ -642,7 +644,8 @@
 
 <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
-<p>Чтобы применить только фильтры группы, вызовите <code>filterOnly()</code>. Поиск по почте продолжит работать, а фильтры колонок и сортировка модели из URL применяться не будут.</p>
+<p>Чтобы применить только фильтры группы, вызовите <code>filterOnly()</code>. Поиск по почте продолжит работать,
+а фильтры колонок и сортировка модели из URL применяться не будут.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">filterOnly</span>(<span class="hl-type">MailingSelection</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();
 </code></pre>
 <p>Чтобы показать поле поиска, добавьте ту же группу на <a href="/ru/docs/15.x/screens">экран</a>.</p>
@@ -663,7 +666,8 @@
 <code>FilterableBy</code> модели, не добавляйте его в группу, иначе условие попадёт в запрос дважды.</p>
 <h2><a href='#avtomaticeskaia-http-filtraciia-i-sortirovka' id='avtomaticeskaia-http-filtraciia-i-sortirovka'>Автоматическая HTTP фильтрация и сортировка</a></h2>
 <p>Чтобы модель реагировала на параметры HTTP-запроса, добавьте трейт <code>Filterable</code> и укажите доступные колонки.
-В атрибуте <code>FilterableBy</code> для каждой колонки задайте класс фильтра, а в <code>SortableBy</code> перечислите колонки, по которым можно сортировать записи.</p>
+В атрибуте <code>FilterableBy</code> для каждой колонки задайте класс фильтра, а в <code>SortableBy</code> перечислите колонки,
+по которым можно сортировать записи.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
@@ -712,7 +716,7 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereLike
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">whereIn</span>(<span class="hl-value">'user_id'</span>, [<span class="hl-number">1</span>, <span class="hl-number">2</span>, <span class="hl-number">3</span>]);
 </code></pre>
 <p>Фильтр <code>WhereIn</code> также принимает массив, например <code>?filter[user_id][]=1&amp;filter[user_id][]=2</code>.
-Для точного совпадения используйте <code>Where</code>, а для поиска без учёта регистра в PostgreSQL — <code>ILike</code>.</p>
+Для точного совпадения используйте <code>Where</code>, а для поиска без учёта регистра в PostgreSQL — <code>ILike</code>.</p>
 <p>А если мы хотим найти публикации с рейтингом не ниже четырёх, созданные с начала года?
 У <code>WhereMinMax</code> и <code>WhereDateBetween</code> можно указать обе границы или любую из них.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">// ?filter[rating][min]=4&amp;filter[created_at][start]=2026-01-01</span>
@@ -739,13 +743,14 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</span>(<span class="hl-value">'content'</span>, <span class="hl-value">'desc'</span>);
 </code></pre>
 <p>Чтобы отсортировать записи по нескольким колонкам, передайте <code>?sort[]=-rating&amp;sort[]=id</code>.
-Первыми будут записи с наибольшим рейтингом, а при одинаковом рейтинге — с меньшим ID.
-Если колонка повторяется, первое упоминание задаёт её место, а последнее — направление.
+Первыми будут записи с наибольшим рейтингом, а при одинаковом рейтинге — с меньшим ID.
+Если колонка повторяется, первое упоминание задаёт её место, а последнее — направление.
 Если порядок ещё не задан, сработает <code>defaultSort('id')</code>.</p>
 <p>Чтобы сортировать пользователей по городу, добавьте <code>profile.city</code> в атрибут <code>SortableBy</code> модели <code>User</code>.</p>
 <pre><code data-lang="php" class="notranslate">#[<span class="hl-function">SortableBy</span>([<span class="hl-value">'name'</span>, <span class="hl-value">'profile.city'</span>])]
 </code></pre>
-<p>Параметр <code>?sort=profile.city</code> упорядочит пользователей по городу в алфавитном порядке, а <code>?sort=-profile.city</code> — в обратном. Пользователи без профиля останутся в списке.</p>
+<p>Параметр <code>?sort=profile.city</code> упорядочит пользователей по городу в алфавитном порядке,
+а <code>?sort=-profile.city</code> — в обратном. Пользователи без профиля останутся в списке.</p>
 <p>Сортировка поддерживает прямые связи <code>HasOne</code> и неполиморфные связи <code>BelongsTo</code>.
 Если у пользователя несколько профилей, определите связь <code>profile()</code> через <code>latestOfMany()</code>,
 чтобы фильтр, сортировка и таблица использовали один и тот же профиль.</p>
@@ -759,7 +764,8 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</
 <pre><code data-lang="php" class="notranslate"><span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'content'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filter</span>();
 </code></pre>
 <h3><a href='#zagruzka-sviazei' id='zagruzka-sviazei'>Загрузка связей</a></h3>
-<p>Допустим, у статей есть комментарии. Чтобы читатель мог запросить автора каждого комментария, перечислите доступные связи в атрибуте <code>Includable</code>.</p>
+<p>Допустим, у статей есть комментарии. Чтобы читатель мог запросить автора каждого комментария,
+перечислите доступные связи в атрибуте <code>Includable</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Models;
 
 <span class="hl-keyword">use</span> Illuminate\Database\Eloquent\<span class="hl-type">Model</span>;
@@ -780,8 +786,8 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</
     <span class="hl-keyword">return</span> <span class="hl-type">Article</span><span class="hl-delimeter">::</span><span class="hl-function">filter</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">paginate</span>();
 }
 </code></pre>
-<pre><code data-lang="txt" class="notranslate">GET /articles?include=comments
-GET /articles?include=author,comments.author
+<pre><code data-lang="http" class="notranslate"><span class="hl-keyword">GET</span> /articles?include=comments
+<span class="hl-keyword">GET</span> /articles?include=author,comments.author
 </code></pre>
 <p>Разделяйте связи запятыми, а вложенные связи указывайте через точку. Во втором примере вместе
 со статьями загрузятся их авторы, комментарии и авторы комментариев. Если разрешить только
@@ -816,10 +822,12 @@ $article<span class="hl-delimeter">-&gt;</span><span class="hl-function">loadInc
 <p>По запросу <code>?filter[name]=Alex&amp;sort=-posts_count</code> вы получите пользователей, чьи имена содержат
 Alex. Первыми будут пользователи с наибольшим количеством публикаций.</p>
 <p>Каждый аргумент заменяет соответствующий список модели только для этого запроса. Пропустите
-аргумент, чтобы сохранить список модели, или передайте <code>[]</code>, чтобы его отключить. Например, <code>filter(sortableBy: ['posts_count'])</code> сохраняет фильтры модели и разрешает сортировку только
+аргумент, чтобы сохранить список модели, или передайте <code>[]</code>, чтобы его отключить. Например,
+<code>filter(sortableBy: ['posts_count'])</code> сохраняет фильтры модели и разрешает сортировку только
 по количеству публикаций.</p>
 <h3><a href='#peredaca-http-zaprosa' id='peredaca-http-zaprosa'>Передача HTTP-запроса</a></h3>
-<p>По умолчанию <code>filter()</code> использует текущий HTTP-запрос Laravel. Чтобы выбрать другой запрос, передайте его в <code>HttpFilter</code>. Orchid читает значения фильтров и порядок сортировки при вызове
+<p>По умолчанию <code>filter()</code> использует текущий HTTP-запрос Laravel. Чтобы выбрать другой запрос,
+передайте его в <code>HttpFilter</code>. Orchid читает значения фильтров и порядок сортировки при вызове
 <code>filter()</code>, поэтому учитывает изменения, внесённые после создания <code>HttpFilter</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Filters\<span class="hl-type">HttpFilter</span>;
 
@@ -858,9 +866,9 @@ $posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span
     <span class="hl-delimeter">-&gt;</span><span class="hl-function">render</span>(<span class="hl-keyword">fn</span> (<span class="hl-injection"><span class="hl-type">User</span> $user</span>) <span class="hl-operator">=&gt;</span> <span class="hl-function">e</span>($user<span class="hl-delimeter">-&gt;</span><span class="hl-delimeter">metadata</span>[<span class="hl-value">'city'</span>] ?? <span class="hl-value">''</span>));
 </code></pre>
 <p>Для элемента массива укажите его индекс. Например, <code>metadata-&gt;interests-&gt;0</code> в нашем примере
-соответствует первому интересу пользователя — <code>music</code>.</p>
+соответствует первому интересу пользователя — <code>music</code>.</p>
 <h4><a href='#vlozennye-kliuci-json' id='vlozennye-kliuci-json'>Вложенные ключи JSON</a></h4>
-<p>Теперь представим, что город — часть почтового адреса. В колонке <code>metadata</code> он хранится внутри объекта <code>address</code>.</p>
+<p>Теперь представим, что город — часть почтового адреса. В колонке <code>metadata</code> он хранится внутри объекта <code>address</code>.</p>
 <pre><code data-lang="json" class="notranslate">{
     "<span class="hl-value">address</span>": {
         "<span class="hl-value">city</span>": "<span class="hl-json-value">Paris</span>",
@@ -868,7 +876,7 @@ $posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span
     }
 }
 </code></pre>
-<p>Теперь путь к городу проходит через <code>address</code> и выглядит так — <code>metadata-&gt;address-&gt;city</code>.
+<p>Теперь путь к городу проходит через <code>address</code> и выглядит так — <code>metadata-&gt;address-&gt;city</code>.
 С помощью <code>filterOnly()</code> разрешим поиск и сортировку только по городу. Остальные настройки модели
 не применяются. Если пропустить <code>sortableBy</code>, Orchid проигнорирует сортировку из URL.</p>
 <pre><code data-lang="php" class="notranslate">$users <span class="hl-operator">=</span> <span class="hl-type">User</span><span class="hl-delimeter">::</span><span class="hl-function">query</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">filterOnly</span>(
@@ -917,7 +925,8 @@ $posts <span class="hl-operator">=</span> <span class="hl-type">Post</span><span
 родителя с соответствующим атрибутом. Объявление в дочерней модели заменяет весь список.
 <code>#[FilterableBy([])]</code>, <code>#[SortableBy([])]</code> или <code>#[Includable([])]</code> явно отключает унаследованный список.
 Если объявления нет во всей иерархии, список пуст. Автоматического объединения нет.</p>
-<p>Свойства <code>$allowedFilters</code> и <code>$allowedSorts</code> больше не читаются. Перенесите и переопределения в дочерних моделях, иначе начнут действовать атрибуты родителя. См. <a href="/ru/docs/15.x/upgrade">руководство по переходу на 15.x</a>.
+<p>Свойства <code>$allowedFilters</code> и <code>$allowedSorts</code> больше не читаются. Перенесите и переопределения в дочерних моделях,
+иначе начнут действовать атрибуты родителя. См. <a href="/ru/docs/15.x/upgrade">руководство по переходу на 15.x</a>.
 Списки URL-параметров не заменяют авторизацию и ограничения доступа к данным клиента.</p>
 </body>
 

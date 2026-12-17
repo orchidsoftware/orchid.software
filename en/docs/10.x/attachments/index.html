@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Attachments | Orchid - Laravel Admin Panel</title>
 
 
@@ -470,12 +470,13 @@ $attachment <span class="hl-operator">=</span> (<span class="hl-constant">new</s
 </code></pre>
 <h2><a href='#duplicate-uploaded-files' id='duplicate-uploaded-files'>Duplicate uploaded  files</a></h2>
 <p>Thanks to the hash, attachments are not upload again; instead, a link is created in the database to the required
-physical file, allowing efficient use of resources. The file will be deleted only when all links are destroyed.</p>
+physical file,
+allowing efficient use of resources. The file will be deleted only when all links are destroyed.</p>
 <h2><a href='#remove' id='remove'>Remove</a></h2>
 <p>Attachments won’t be removed after model removal automatically. In case when your attachments can’t exist without a
 model, you should remove them on model <code>deleting</code> events manually. If you delete a row from the <code>attachments</code>
 table, the file won’t be deleted. To clear your attachments, you need to use <code>delete()</code> function on the
-<code>Attachment</code> model. In that case, an additional check will proceed. If there no link to the file – it will be
+<code>Attachment</code> model. In that case, an additional check will proceed. If there no link to the file – it will be
 deleted. You can do it using <a href="https://laravel.com/docs/master/eloquent-relationships">relationships</a> and
 <a href="https://laravel.com/docs/master/eloquent#observers">observers</a>.</p>
 <p>Let’s come back to our example with <code>hero</code> relation from <a href="/en/docs/10.x/quickstart-files">“Manage file attachments”</a></p>
@@ -541,13 +542,14 @@ to access the filesystem to delete a file (The database won’t do it for us).</
 ],
 </code></pre>
 <ul>
-<li><p><strong>disk</strong> – storage name used to store files. The entire settings of which should be defined in
+<li><p><strong>disk</strong> – storage name used to store files. The entire settings of which should be defined in
 <code>/config/filesystems.php</code>.</p></li>
-<li><p><strong>generator</strong> – a class that defines how the uploaded files will be named and in which directories they will be
+<li><p><strong>generator</strong> – a class that defines how the uploaded files will be named and in which directories they will be
 located and how to avoid duplicating them.</p></li>
 </ul>
 <h2><a href='#event-subscription' id='event-subscription'>Event subscription</a></h2>
-<p>Different file processing options may require additional processing, such as video compression, This is possible thanks to an event that you can subscribe to using standard tools and perform a task in the
+<p>Different file processing options may require additional processing, such as video compression,
+This is possible thanks to an event that you can subscribe to using standard tools and perform a task in the
 background:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">namespace</span> App\Providers;
 

@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Configuration | Orchid - Laravel Admin Panel</title>
 
 
@@ -457,12 +457,14 @@ the command <code>php artisan config:clear</code> to do this.</p>
 <h2><a href='#domain' id='domain'>Domain</a></h2>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'domain'</span> <span class="hl-operator">=&gt;</span> <span class="hl-function">env</span>(<span class="hl-value">'DASHBOARD_DOMAIN'</span>, <span class="hl-keyword"><span class="hl-constant">null</span></span>),
 </code></pre>
-<p>For many projects, the address of the location of the administration panel plays an important role. For example, the application is located at <code>example.com</code>, and the platform is at <code>admin.example.com</code> or on a third-party domain.</p>
+<p>For many projects, the address of the location of the administration panel plays an important role. For example,
+the application is located at <code>example.com</code>, and the platform is at <code>admin.example.com</code> or on a third-party domain.</p>
 <p>To specify the address you would like to use for the platform, you can set the <code>domain</code> parameter in the
 configuration file:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'domain'</span> <span class="hl-operator">=&gt;</span> <span class="hl-value">'admin.example.com'</span>,
 </code></pre>
-<p>It is important to note that your web server settings must be configured correctly for this to work. For example, if you are using Apache, you will need to set up a virtual host for the domain you specified in the configuration
+<p>It is important to note that your web server settings must be configured correctly for this to work. For example,
+if you are using Apache, you will need to set up a virtual host for the domain you specified in the configuration
 file.</p>
 <h2><a href='#prefix' id='prefix'>Prefix</a></h2>
 <pre><code data-lang="php" class="notranslate"><span class="hl-value">'prefix'</span> <span class="hl-operator">=&gt;</span> <span class="hl-function">env</span>(<span class="hl-value">'DASHBOARD_PREFIX'</span>, <span class="hl-value">'admin'</span>),
@@ -486,7 +488,8 @@ sure to update any links or redirects that reference the old prefix.</p>
 <p>The <code>middleware</code> parameter allows you to add or change the middleware (intermediate layers) used for the admin
 panel. By default, the platform comes with two groups of middleware: <code>public</code> and <code>private</code>.</p>
 <p>The <code>public</code> middleware is applied to routes that can be accessed by an unauthorized user, such as the login page.
-The <code>private</code> middleware, on the other hand, is applied to routes that can only be accessed by authorized users, such as the dashboard page.</p>
+The <code>private</code> middleware, on the other hand, is applied to routes that can only be accessed by authorized users,
+such as the dashboard page.</p>
 <p>You can add as many new middleware as you like. For example, you can add a middleware that filters requests from a
 specific IP address range or a middleware that checks for a valid API token.</p>
 <h2><a href='#login-page' id='login-page'>Login Page</a></h2>

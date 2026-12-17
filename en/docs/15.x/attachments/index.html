@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Attachments | Orchid - Laravel Admin Panel</title>
 
 
@@ -589,7 +589,7 @@ folders for each user or file type.</p>
 <p>Attachments won’t be removed after model removal automatically. In case when your attachments can’t exist without a
 model, you should remove them on model <code>deleting</code> events manually. If you delete a row from the <code>attachments</code> table, the
 file won’t be deleted. To clear your attachments, you need to use <code>delete()</code> function on the <code>Attachment</code> model. In that
-case, an additional check will proceed. If there no link to the file – it will be deleted. You can do it using
+case, an additional check will proceed. If there no link to the file – it will be deleted. You can do it using
 <a href="https://laravel.com/docs/master/eloquent-relationships">relationships</a> and
 <a href="https://laravel.com/docs/master/eloquent#observers">observers</a>.</p>
 <p>Let’s come back to our example with <code>hero</code> relation from <a href="/en/docs/15.x/quickstart-files">“Manage file attachments”</a></p>
@@ -603,7 +603,8 @@ case, an additional check will proceed. If there no link to the file – it will
         <span class="hl-delimeter">-&gt;</span><span class="hl-function">withDefault</span>();
 }
 </code></pre>
-<p>If you call your relation like function <code>$post-&gt;hero()</code> it will return <code>Illuminate\Database\Eloquent\Builder</code> class, that also has <code>delete()</code> function. But, it will execute an SQL query. If you call your relation like attribute
+<p>If you call your relation like function <code>$post-&gt;hero()</code> it will return <code>Illuminate\Database\Eloquent\Builder</code> class,
+that also has <code>delete()</code> function. But, it will execute an SQL query. If you call your relation like attribute
 <code>$post-&gt;hero</code> it will return model class. <code>Attachment</code> model class.</p>
 <pre><code data-lang="php" class="notranslate">$post<span class="hl-delimeter">-&gt;</span><span class="hl-function">hero</span>()<span class="hl-delimeter">-&gt;</span><span class="hl-function">delete</span>();
 </code></pre>
@@ -695,10 +696,11 @@ available.</p>
 ],
 </code></pre>
 <ul>
-<li><p><strong>disk</strong> – The name of the storage disk that will be used to store the files. The disk should be defined in the
+<li><p><strong>disk</strong> – The name of the storage disk that will be used to store the files. The disk should be defined in the
 <code>/config/filesystems.php</code> file.</p></li>
-<li><p><strong>generator</strong> – The generator class that defines how the files will be named, where they will be located in the
-storage, and how to avoid duplicating them. By default, Orchid uses the <code>\Orchid\Attachment\Engines\Generator</code> class, which uses a hash of the file’s contents to avoid duplicating files.</p></li>
+<li><p><strong>generator</strong> – The generator class that defines how the files will be named, where they will be located in the
+storage, and how to avoid duplicating them. By default, Orchid uses the <code>\Orchid\Attachment\Engines\Generator</code> class,
+which uses a hash of the file’s contents to avoid duplicating files.</p></li>
 </ul>
 <p>You can modify these settings to suit your needs, for example, you can change the disk and generator to customize the
 way files are handled and stored.</p>
@@ -739,10 +741,10 @@ validations, or triggering additional actions.</p>
 <blockquote>
 <p><strong>Note.</strong> File upload validation is not enforced by default.</p>
 </blockquote>
-<p>By design, the attachment system imposes no restrictions on file extensions, MIME types, or sizes — giving you full
+<p>By design, the attachment system imposes no restrictions on file extensions, MIME types, or sizes — giving you full
 flexibility.</p>
 <p>Uploaded files are stored on the configured disk (typically outside <code>/public</code>) and are not meant to be executed as code.</p>
-<p>For security, define your own upload rules — for example, via Laravel validation in controllers/routes, access
+<p>For security, define your own upload rules — for example, via Laravel validation in controllers/routes, access
 restrictions for trusted users only, or server-level file execution protections.</p>
 <h2><a href='#identifiers-and-authorization-in-15x' id='identifiers-and-authorization-in-15x'>Identifiers and authorization in 15.x</a></h2>
 <p>New installations use UUID attachment IDs. Treat attachment keys as strings in validation, relations, and JSON payloads;

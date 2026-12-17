@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Отображение данных | Orchid - Laravel Admin Panel</title>
 
 
@@ -511,10 +511,12 @@
     </nav>
                             <head></head><body><p>Пакет имеет широкий набор различных полей для заполнения и редактирования контента, но сложно построить
 профессиональную систему, состоящую только из одних форм. Конечно, можно написать собственное <code>html</code> представление
-в экране, но это может потребовать времени и некоторых навыков в дизайне. Мы постарались позаботиться об этом с помощью
+в экране,
+но это может потребовать времени и некоторых навыков в дизайне. Мы постарались позаботиться об этом с помощью
 комплексного решения.</p>
 <h2><a href='#trafaret' id='trafaret'>Трафарет</a></h2>
-<p>Трафареты – это готовые наборы для отображения обыденных элементов на экране пользователя, состоящие из <code>blade/html</code> представления и обязательного интерфейса который абстрагирован от источника информации.</p>
+<p>Трафареты – это готовые наборы для отображения обыденных элементов на экране пользователя,
+состоящие из <code>blade/html</code> представления и обязательного интерфейса который абстрагирован от источника информации.</p>
 <p>Например, у нас представлен следующий <code>blade</code> шаблон:</p>
 <pre><code data-lang="php" class="notranslate">Hello {{ $name }}
 </code></pre>
@@ -549,7 +551,7 @@
 <p>И использовать повторно для множества обьектов, не изменяя его каждый раз.
 Именно по такому принципу формируеться логика трафаретов.</p>
 <h2><a href='#predstaviteli-presenter' id='predstaviteli-presenter'>Представители (Presenter)</a></h2>
-<p>Представитель – это класс только для чтения, который оборачивает другой объект для того, чтобы расширить его
+<p>Представитель – это класс только для чтения, который оборачивает другой объект для того, чтобы расширить его
 функционал. Предоставлет гибкую альтернативу практике наследования с целью расширения функциональности, так же
 передает вызовы методов объекту, который был обернут, если их нет.</p>
 <p>Возьмём предыдущий пример, с методом <code>name</code> для пользователя и организации, запись дополнительных методов не лучшее

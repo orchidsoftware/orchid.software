@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Системные требования | Orchid - Laravel Admin Panel</title>
 
 
@@ -463,7 +463,9 @@
     </nav>
                             <head></head><body><p>Данное руководство содержит подробные системные требования для установки</p>
 <h2><a href='#trebovaniia-k-brauzeru' id='trebovaniia-k-brauzeru'>Требования к браузеру</a></h2>
-<p>Панель администрирования (без дополнительных модулей), совместима и полностью функциональна во всех современных браузерах, поддерживающих CSS и JavaScript (Возможны незначительные изменения внешнего вида).</p>
+<p>Панель администрирования (без дополнительных модулей),
+совместима и полностью функциональна во всех современных браузерах,
+поддерживающих CSS и JavaScript (Возможны незначительные изменения внешнего вида).</p>
 <ul>
 <li>Microsoft Edge</li>
 <li>Firefox</li>
@@ -475,13 +477,15 @@
 1920×1080 (Full HD)</p>
 <h2><a href='#server-bazy-dannyx' id='server-bazy-dannyx'>Сервер базы данных</a></h2>
 <h3><a href='#mysql' id='mysql'>MySQL</a></h3>
-<p>Требуемая версия MySQL 5.7.8 или выше с InnoDB в качестве основного механизма хранения данных, так же требует расширения базы данных PDO.</p>
+<p>Требуемая версия MySQL 5.7.8&nbsp;или выше с InnoDB в качестве основного механизма хранения данных
+, так же требует расширения базы данных PDO.</p>
 <h3><a href='#postgresql' id='postgresql'>PostgreSQL</a></h3>
-<p>Требуется PostgreSQL 9.3 или новее.</p>
+<p>Требуется PostgreSQL 9.3&nbsp;или новее.</p>
 <h3><a href='#mariadb' id='mariadb'>Mariadb</a></h3>
-<p>Требуется Mariadb 10.3.2 или новее.</p>
+<p>Требуется Mariadb 10.3.2&nbsp;или новее.</p>
 <h3><a href='#drugie-servery-baz-dannyx' id='drugie-servery-baz-dannyx'>Другие серверы баз данных</a></h3>
-<p>Некоторые предоставленные не так абстрагированы от кода, специфичного для MySQL/PostgreSQL, как хотелось бы всем. Запуск и использование на других серверах возможен, но может потребоваться
+<p>Некоторые предоставленные не так абстрагированы от кода, специфичного для MySQL/PostgreSQL,
+как хотелось бы всем. Запуск и использование на других серверах возможен, но может потребоваться
 изменение работы некоторых функций.</p>
 <h2><a href='#php' id='php'>PHP</a></h2>
 <p>ORCHID требует минимум PHP <code>7.1.3</code> для запуска и работы. Так же необходимы расширения</p>
@@ -498,13 +502,15 @@
 <h2><a href='#veb-server' id='veb-server'>Веб сервер</a></h2>
 <p>ORCHID работает на любом веб-сервере с версией PHP версии <code>7.0</code> или выше.</p>
 <p>Многие хостинг-провайдеры предлагают возможность выбора версии PHP.
-Версия PHP по умолчанию может быть меньше 7.0, поэтому проверьте панель управления вашего хоста, чтобы узнать, какая версия PHP поддерживается в настоящее время, и измените ее, что бы соответствовать требования.</p>
+Версия PHP по умолчанию может быть меньше 7.0, поэтому проверьте панель управления вашего хоста,
+чтобы узнать, какая версия PHP поддерживается в настоящее время, и измените ее, что бы соответствовать требования.</p>
 <p>Если вы хотите создавать и разрабатывать сайты ORCHID на своем компьютере, вы можете установить все необходимое
 локально.</p>
 <h3><a href='#apache' id='apache'>Apache</a></h3>
 <p>В Laravel есть файл <code>public/.htaccess</code>, который используется для отображения ссылок без указания
 фронт-контроллера <code>index.php</code> в запрашиваемом адресе.
-Перед началом работы Laravel с сервером Apache, убедитесь, что модуль <code>mod_rewrite</code> включен, он необходим для корректной обработки файла .htaccess.</p>
+Перед началом работы Laravel с сервером Apache, убедитесь, что модуль <code>mod_rewrite</code> включен,
+он необходим для корректной обработки файла .htaccess.</p>
 <p>Если поставляемый с Laravel файл <code>.htaccess</code> не работает с вашим сервером Apache, то попробуйте альтернативу:</p>
 <pre><code data-lang="php" class="notranslate">Options +FollowSymLinks
 RewriteEngine On
@@ -521,10 +527,12 @@ RewriteRule ^ index<span class="hl-delimeter">.</span>php [<span class="hl-const
 }
 </code></pre>
 <h3><a href='#vstroennyi-veb-server-php-tolko-dlia-razrabotki' id='vstroennyi-veb-server-php-tolko-dlia-razrabotki'>Встроенный веб-сервер PHP (только для разработки)</a></h3>
-<p>Встроенный веб-сервер PHP включен как инструмент CLI в PHP версии 5.4.0 и выше.</p>
+<p>Встроенный веб-сервер PHP включен как инструмент CLI в PHP версии 5.4.0&nbsp;и выше.</p>
 <p>Веб-сервер PHP был разработан для помощи в разработке приложений.
-Он также может быть полезен для целей тестирования или демонстраций приложений, которые запускаются в контролируемых средах.
-Он не предназначен для полнофункционального веб-сервера, поэтому он не должен использоваться в качестве производственного сервера для публичного использования.</p>
+Он также может быть полезен для целей тестирования или демонстраций приложений,
+которые запускаются в контролируемых средах.
+Он не предназначен для полнофункционального веб-сервера,
+поэтому он не должен использоваться в качестве производственного сервера для публичного использования.</p>
 </body>
 
                                                                         </main>

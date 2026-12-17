@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Установка платформы | Orchid - Laravel Admin Panel</title>
 
 
@@ -451,7 +451,7 @@
 Это можно сделать с помощью инструмента управления зависимостями Composer, выполнив в терминале команду <code>composer create-project</code>:</p>
 <pre><code data-lang="php" class="notranslate">composer create-project laravel/laravel orchid-project <span class="hl-value">"9.*"</span> --prefer-dist
 </code></pre>
-<p>Или, если вы предпочитаете установщик Laravel:</p>
+<p>Или, если вы предпочитаете установщик Laravel:</p>
 <pre><code data-lang="php" class="notranslate">laravel <span class="hl-constant">new</span> <span class="hl-type">orchid</span>-project
 </code></pre>
 <p>Для получения дополнительной информации о том, как установить Laravel, используйте <a href="https://laravel.com/docs/installation">Официальное руководство по
@@ -460,7 +460,8 @@
 <p><strong>У вас нет Composer?</strong> Его легко установить, следуя инструкциям на странице
 <a href="https://getcomposer.org/download/">загрузки</a>.</p>
 </blockquote>
-<p>Это создаст новый каталог <code>orchid-project</code>, загрузит в него зависимости и сгенерирует основные каталоги и файлы, которые понадобятся для начала работы.
+<p>Это создаст новый каталог <code>orchid-project</code>, загрузит в него зависимости и сгенерирует основные каталоги и файлы,
+которые понадобятся для начала работы.
 Другими словами, установит ваш новый проект фреймворка.</p>
 <h2><a href='#ne-zabyvaite' id='ne-zabyvaite'>Не забывайте</a></h2>
 <ul>
@@ -496,7 +497,8 @@
 <p>Откройте браузер и перейдите к <code>http://localhost:8000/admin</code>. Если все работает, вы увидите страницу входа в панель
 управления. Позже, когда вы закончите работу, остановите сервер, нажав <code>Ctrl+C</code> в используемом терминале.</p>
 <blockquote>
-<p><strong>Примечание.</strong> Если используемая среда выполнения настроена на другой домен (например orchid.loc), то панель администратора будет недоступна. В этом случае требуется указать используемый домен в файле конфигурации
+<p><strong>Примечание.</strong> Если используемая среда выполнения настроена на другой домен (например orchid.loc),
+то панель администратора будет недоступна. В этом случае требуется указать используемый домен в файле конфигурации
 <code>config/platform.php</code>
 или в <code>.env</code>. Это позволяет делать доступной панель администратора на другом домене или поддомене, например
 <code>platform.example.com</code>.</p>
@@ -515,7 +517,7 @@
 php artisan view:clear
 </code></pre>
 <h2><a href='#obnovlenie-resursov' id='obnovlenie-resursov'>Обновление ресурсов</a></h2>
-<p>Чтобы обеспечить обновление ресурсов при загрузке новой версии, вы можете добавить хук Composer в файл
+<p>Чтобы обеспечить обновление ресурсов при загрузке новой версии, вы можете добавить хук Composer в файл
 <code>composer.json</code> файл вашего проекта для автоматической публикации последних ресурсов:</p>
 <pre><code data-lang="json" class="notranslate">"<span class="hl-value">scripts</span>": {
     "<span class="hl-value">post-update-cmd</span>": [

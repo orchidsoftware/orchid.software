@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Макеты экрана | Orchid - Laravel Admin Panel</title>
 
 
@@ -408,7 +408,8 @@
 </code></pre>
 <p>Простое отображение блока с профилем может фигурировать на десятках страниц и если они скопированы, то поддерживать
 их внешний вид может потребовать много времени, по этому прорабатываются различные варианты повторного
-использования. Это называется компонентным подходом, вне зависимости от способа доставки и уровня ответственности, практикуется как в <code>Blade</code> так и в <code>React/Vue/Angular</code>.</p>
+использования. Это называется компонентным подходом, вне зависимости от способа доставки и уровня ответственности,
+практикуется как в <code>Blade</code> так и в <code>React/Vue/Angular</code>.</p>
 <p>Именно из таких компонентов и состоят слои платформы, явным отличием является только, что необходимо оперировать
 именно классами, создавая которые вы явно определяете, что принятый параметр <code>avatar</code> будет вставлен в теге
 <code>&lt;img&gt;</code>, без необходимости каждый раз править исходный код.</p>
@@ -474,7 +475,7 @@
 </code></pre>
 <h3><a href='#dostupnye-metody' id='dostupnye-metody'>Доступные методы</a></h3>
 <ul>
-<li><p>Метод <code>align()</code> горизонтальное выравнивание текста, принимает значения: 'left’, 'center’, 'right’</p></li>
+<li><p>Метод <code>align()</code> горизонтальное выравнивание текста, принимает значения: ‘left’, ‘center’, ‘right’</p></li>
 <li><p>Метод <code>set($key, $name)</code> основной метод устанавливает имя ключа из массива и отображаемое название.</p></li>
 <li><p>Метод <code>render(function ($item) { return $item-&gt;id})</code> возможность генерации ячейки согласно функции. В $item
 передаются данные текущей строки.</p></li>
@@ -565,7 +566,8 @@
     }
 }
 </code></pre>
-<p>Строки поддерживают короткую запись без создания отдельного класса, например, когда требуется показать одно – два поля</p>
+<p>Строки поддерживают короткую запись без создания отдельного класса,
+например, когда требуется показать одно – два поля</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">layout</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [
@@ -705,7 +707,8 @@
 }
 </code></pre>
 <h2><a href='#taby' id='taby'>Табы</a></h2>
-<p>Табы поддерживают короткий синтаксис через вызов статического метода, что не требует создания отдельного класса:</p>
+<p>Табы поддерживают короткий синтаксис через вызов статического метода,
+что не требует создания отдельного класса:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">layout</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [
@@ -775,7 +778,8 @@
 }
 </code></pre>
 <h2><a href='#polzovatelskii-sablon' id='polzovatelskii-sablon'>Пользовательский шаблон</a></h2>
-<p>Вполне ожидаемая ситуация, когда необходимо отобразить собственный шаблон, для этого:</p>
+<p>Вполне ожидаемая ситуация, когда необходимо отобразить собственный шаблон,
+для этого:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">public</span> <span class="hl-keyword">function</span> <span class="hl-function">layout</span>(): <span class="hl-keyword">array</span>
 {
     <span class="hl-keyword">return</span> [

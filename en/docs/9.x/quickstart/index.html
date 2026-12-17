@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Quick Start for beginners | Orchid - Laravel Admin Panel</title>
 
 
@@ -443,7 +443,8 @@ you practice and remember.</p>
     }
 }
 </code></pre>
-<p>The screen’s main difference from the controller is the structure defined in advance, which serves only one-page defining data and events.</p>
+<p>The screen’s main difference from the controller is the structure defined in advance,
+which serves only one-page defining data and events.</p>
 <p>Like the controller, the screen needs to register in the route file.
 Define it in the file for the admin panel <code>routes/platform.php</code>:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Screens\<span class="hl-type">EmailSenderScreen</span>;
@@ -624,10 +625,12 @@ To define them, you need to create a new public method and specify a link to it 
 </code></pre>
 <p>After that, can to send email messages to addresses.</p>
 <blockquote>
-<p><strong>Note</strong> that by default, the <code>SMTP</code> driver enabled for sending mail, You can change it in the <code>.env</code> file to <code>log</code> for verification.</p>
+<p><strong>Note</strong> that by default, the <code>SMTP</code> driver enabled for sending mail,
+You can change it in the <code>.env</code> file to <code>log</code> for verification.</p>
 </blockquote>
 <p>We can dream up and imagine that our boss asked us to put our messages like “Campaign news for July” but change it.
-To do this, add the key to the <code>query</code> method with the name of our element:</p>
+To do this,
+add the key to the <code>query</code> method with the name of our element:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
  * Query data.
  *
@@ -660,7 +663,8 @@ in the file at <code>app/Orchid/PlatformProvider.php</code> we add the declarati
 }
 </code></pre>
 <p>Now our utility is displayed on the left menu and is active when visiting.
-Navigation is carried out not only through transitions from the menu but also through breadcrumbs, to add them to our screen, you need to append your route with <code>-&gt;breadcrumbs(...)</code> in <code>routes/platform.php</code>.</p>
+Navigation is carried out not only through transitions from the menu but also through breadcrumbs,
+to add them to our screen, you need to append your route with <code>-&gt;breadcrumbs(...)</code> in <code>routes/platform.php</code>.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\Orchid\Screens\<span class="hl-type">EmailSenderScreen</span>;
 <span class="hl-keyword">use</span> Tabuna\Breadcrumbs\<span class="hl-type">Trail</span>;
 

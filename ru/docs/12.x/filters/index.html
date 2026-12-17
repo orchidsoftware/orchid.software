@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Фильтры | Orchid - Laravel Admin Panel</title>
 
 
@@ -422,7 +422,8 @@
 Например, если вы хотите отфильтровать каталог продуктов по атрибутам, брендам и т.п.
 Выборка значений основана на параметрах Http запросов.</p>
 <blockquote>
-<p>Это не является готовым решением или универсальным средством, вы должны расширить структуру для своих конкретных приложений.</p>
+<p>Это не является готовым решением или универсальным средством,
+вы должны расширить структуру для своих конкретных приложений.</p>
 </blockquote>
 <h2><a href='#avtomaticeskaia-http-filtraciia-i-sortirovka' id='avtomaticeskaia-http-filtraciia-i-sortirovka'>Автоматическая HTTP фильтрация и сортировка</a></h2>
 <p>Для реагирования на HTTP параметры, модель должна включать в себя <code>Filterable</code>, а так же определение доступных
@@ -498,7 +499,8 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">where</sp
 <blockquote>
 <p><strong>Примечание.</strong> Фильтр соответствует модели <code>cast</code> . Он работает с типами <code>bool</code>,<code>datetime</code> и <code>string</code> (и их
 псевдонимами).
-Чтобы использовать в фильтре число в качестве подстроки (используя <code>like</code>  вместо точного совпадения), убедитесь, что оно приведено к <code>string</code>.</p>
+Чтобы использовать в фильтре число в качестве подстроки (используя <code>like</code>  вместо точного совпадения), убедитесь,
+что оно приведено к <code>string</code>.</p>
 </blockquote>
 <p>Как будет реагировать сортировка:</p>
 <pre><code data-lang="php" class="notranslate">http:<span class="hl-comment">//example.com/demo?sort=content.ru.name</span>
@@ -507,7 +509,8 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</
 http:<span class="hl-comment">//example.com/demo?sort=-content.ru.name</span>
 $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</span>(<span class="hl-value">'content-&gt;ru-&gt;name'</span>, <span class="hl-value">'desc'</span>);
 </code></pre>
-<p>Отличным способом будет использовать такую сортировку в таблицах. Для того чтобы заголовки колонки стали активными, используйте:</p>
+<p>Отличным способом будет использовать такую сортировку в таблицах. Для того чтобы заголовки колонки стали активными,
+используйте:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> Orchid\Screen\<span class="hl-constant"><span class="hl-type">TD</span></span>;
 
 <span class="hl-type">TD</span><span class="hl-delimeter">::</span><span class="hl-function">make</span>(<span class="hl-value">'name'</span>)<span class="hl-delimeter">-&gt;</span><span class="hl-function">sort</span>();
@@ -563,7 +566,8 @@ $model<span class="hl-delimeter">-&gt;</span><span class="hl-function">orderBy</
 <blockquote>
 <p><strong>Примечание.</strong> Вы можете использовать одни и те же фильтры для разных моделей.</p>
 </blockquote>
-<p>Для использования фильтров в собственных моделях, требуется подключить трейт <code>Orchid\Filter\Filterable</code> и передавать в функцию <code>filtersApply</code> массив классов:</p>
+<p>Для использования фильтров в собственных моделях,
+требуется подключить трейт <code>Orchid\Filter\Filterable</code> и передавать в функцию <code>filtersApply</code> массив классов:</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-keyword">use</span> App\<span class="hl-type">Model</span>;
 
 <span class="hl-type">Model</span><span class="hl-delimeter">::</span><span class="hl-function">filtersApply</span>([<span class="hl-type">Filter</span><span class="hl-delimeter">::</span><span class="hl-keyword">class</span>])<span class="hl-delimeter">-&gt;</span><span class="hl-function">simplePaginate</span>();

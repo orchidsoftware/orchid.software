@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Сущности системы управления содержимым | Orchid - Laravel Admin Panel</title>
 
 
@@ -360,7 +360,7 @@
                             <head></head><body><p>Сущность является основной частью системы управления содержимым ORCHID, вместо того, чтобы генерировать CRUD для
 каждой модели
 можно выбрать любой объект в отдельном типе, и легко управлять им. Сущность применяются только к
-моделям на основе 'Post’, так как она является базовой для типичных данных.</p>
+моделям на основе ‘Post’, так как она является базовой для типичных данных.</p>
 <p>Вам необходимо описать поля которые хотите получить и в каком виде, а её CRUD построиться сам.
 Так же можно указать валидацию, или модули (См. Раздел формы).</p>
 <p><picture alt='Entities'><img src="/img/scheme/entities.jpg" alt="Entities"></picture></p>
@@ -440,9 +440,12 @@ php artisan orchid:entity-many
 }
 
 </code></pre>
-<p>Вы можете расширить тип данных всеми доступными методами, чтобы добавить к нему новую функциональность, которая соответствует вашему приложению.</p>
+<p>Вы можете расширить тип данных всеми доступными методами,
+чтобы добавить к нему новую функциональность, которая соответствует вашему приложению.</p>
 <h2><a href='#modifikaciia-setki' id='modifikaciia-setki'>Модификация сетки</a></h2>
-<p>Данные, которые вы хотите отобразить в сетке, можно изменить, передав массив с именем и функцией вместо значения ключа, где переданный параметр является исходным срезом данных.</p>
+<p>Данные, которые вы хотите отобразить в сетке, можно изменить,
+передав массив с именем и функцией вместо значения ключа,
+где переданный параметр является исходным срезом данных.</p>
 <pre><code data-lang="php" class="notranslate"><span class="hl-comment">/**
  * Grid View for post type.
  */</span>

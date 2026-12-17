@@ -16,7 +16,7 @@
     <meta name="msapplication-TileColor" content="#272531">
     <meta name="theme-color" content="#272531">
 
-    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-hUWZtGpR.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-D_RvdY5j.css" /><script type="module" src="https://orchid.software/build/assets/app-hUWZtGpR.js"></script>
+    <link rel="preload" as="style" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><link rel="modulepreload" as="script" href="https://orchid.software/build/assets/app-GZubJFdh.js" /><link rel="stylesheet" href="https://orchid.software/build/assets/app-CqNLgsNY.css" /><script type="module" src="https://orchid.software/build/assets/app-GZubJFdh.js"></script>
     <title>Сортировка и фильтрация в таблице | Orchid - Laravel Admin Panel</title>
 
 
@@ -445,7 +445,7 @@
                             </div>
 
 
-                                                        <head></head><body><p>Это руководство — продолжение учебника <a href="/ru/docs/15.x/quickstart-crud">“Управление данными”</a>, в котором мы будем помогать
+                                                        <head></head><body><p>Это руководство — продолжение учебника <a href="/ru/docs/15.x/quickstart-crud">“Управление данными”</a>, в котором мы будем помогать
 пользователю быстрее находить информацию в таблицах.</p>
 <p>Сортировка в таблице полностью основана на автоматическом распознавании HTTP-запроса и применяется к моделям
 Eloquent. Для того чтобы включить её, необходимо добавить трейт <code>Filterable</code> и определить разрешённые колонки:</p>
@@ -500,8 +500,8 @@ Eloquent. Для того чтобы включить её, необходимо
 </code></pre>
 <p>Теперь порядок записей зависит от параметра <code>sort</code> в адресной строке. Попробуйте открыть обе ссылки.</p>
 <ul>
-<li><code>http://localhost:8000/admin/posts?sort=id</code> — записи по возрастанию ID.</li>
-<li><code>http://localhost:8000/admin/posts?sort=-id</code> — записи по убыванию ID.</li>
+<li><code>http://localhost:8000/admin/posts?sort=id</code> — записи по возрастанию ID.</li>
+<li><code>http://localhost:8000/admin/posts?sort=-id</code> — записи по убыванию ID.</li>
 </ul>
 <p>Если убрать параметр <code>sort</code>, сработает <code>defaultSort('id')</code> и записи снова будут отсортированы по возрастанию ID.</p>
 <p>Для того чтобы отобразить в графическом интерфейсе возможность сортировки, мы должны вызвать метод <code>sort</code> для
