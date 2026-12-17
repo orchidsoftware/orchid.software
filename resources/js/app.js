@@ -76,6 +76,8 @@ function initSearch() {
     docsearch({
         container: '#docsearch',
         appId: 'WEIYZINI7T',
+        // DocSearch uses a public browser key to search the documentation index.
+        // nosemgrep: generic.secrets.security.detected-generic-api-key.detected-generic-api-key
         apiKey: '9be258641d8c46c9fcc1482b3d4375a2',
         indices: [{
             name: 'orchid_software',

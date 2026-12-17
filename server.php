@@ -12,7 +12,10 @@ $uri = urldecode(
 // This file allows us to emulate Apache's "mod_rewrite" functionality from the
 // built-in PHP web server. This provides a convenient way to test a Laravel
 // application without having installed a "real" web server software here.
-if ($uri !== '/' && file_exists(__DIR__.'/public'.$uri)) {
+$public = __DIR__.'/public';
+$path = str_contains($uri, "\0") ? false : realpath($public.$uri);
+
+if ($path !== false && str_starts_with($path, $public.DIRECTORY_SEPARATOR)) {
     return false;
 }
 
